@@ -529,33 +529,43 @@ const CATEGORIES = [
     colorVar: '--error',
     roomFocus: 'iso',
     hasAutoSyncDemo: true,
-    hint: '기존 20년차 자재 철거와 폐기물 반출을 한 곳에서 따로 관리합니다. 필름으로 유지하는 항목은 철거 체크를 빼세요!',
+    hint: '기존 20년차 자재 철거를 항목별로 원하는 것만 따로 체크하세요. 필름 유지 항목은 철거를 뺄 수 있습니다.',
     groups: [
       {
         id: 'floor_demo', title: '기존 원목마루 철거', type: 'radio',
         items: [
-          { id: 'none', label: '마루 철거 안 함 (기존 바닥 유지)', short: '', sub: '바닥 공사를 하지 않을 때 선택', price: 0, weeks: 0.0, tag: '미철거' },
+          { id: 'none', label: '마루 철거 안 함', short: '', sub: '바닥 공사를 하지 않을 때 선택', price: 0, weeks: 0.0, tag: '미철거' },
           { id: 'maru_std', label: '원목마루 기계 철거 (강마루·타일용)', short: '원목마루 철거', sub: '20년차 본드 시공 원목마루 기계 철거 + 기본 정리', price: 110, weeks: 0.2, tag: '마루/타일용' },
           { id: 'vinyl_sand', label: '원목마루 철거 + 정밀 샌딩 (장판용)', short: '원목철거·샌딩', sub: '장판 시공 시 바닥 요철 방지를 위한 정밀 연삭·샌딩 포함', price: 155, weeks: 0.3, tag: '장판 필수' }
         ]
       },
       {
-        id: 'bath_demo', title: '욕실 철거 (거실 · 안방)', type: 'radio',
+        id: 'bath_main_demo', title: '거실 욕실 철거', type: 'radio',
         items: [
-          { id: 'none', label: '욕실 철거 안 함', short: '', sub: '욕실 공사를 하지 않을 때 선택', price: 0, weeks: 0.0, tag: '미철거' },
-          { id: 'overlay_both', label: '욕실 2칸 부분철거 (덧방용 · 도기/천장)', short: '욕실2 부분철거', sub: '기존 타일 유지 + 변기·세면대·욕조·천장 부분 철거', price: 55, weeks: 0.1, tag: '덧방용' },
-          { id: 'full_main_only', label: '거실욕실 올철거 + 안방욕실 부분철거', short: '거실올철거+안방부분', sub: '거실 타일·방수층 전체 철거 + 안방 덧방 부분 철거', price: 95, weeks: 0.2, tag: '혼합' },
-          { id: 'full_both', label: '욕실 2칸 전체 올철거 (타일·욕조·방수층)', short: '욕실2 올철거', sub: '거실·안방 20년차 타일과 방수층 전체 철거', price: 125, weeks: 0.25, tag: '올철거' }
+          { id: 'none', label: '거실욕실 철거 안 함', short: '', sub: '거실욕실 미시공 시 선택', price: 0, weeks: 0.0, tag: '미철거' },
+          { id: 'overlay', label: '거실욕실 부분철거 (덧방용 · 도기/천장)', short: '거실욕실 부분철거', sub: '기존 타일 유지 + 변기·세면대·욕조·천장 철거', price: 30, weeks: 0.05, tag: '덧방용' },
+          { id: 'full', label: '거실욕실 올철거 (타일·욕조·방수층)', short: '거실욕실 올철거', sub: '20년차 기존 타일과 방수층 전체 철거', price: 70, weeks: 0.15, tag: '올철거' }
         ]
       },
       {
-        id: 'addons', title: '공정별 개별 철거 · 폐기물 (필요한 것만 선택)', type: 'check',
+        id: 'bath_master_demo', title: '안방 욕실 철거', type: 'radio',
         items: [
-          { id: 'door_frame', label: '기존 문짝 · 체리 문틀 철거 (5짝)', short: '문·문틀 철거', sub: '9mm 문선·ABS도어 교체 시 선택 (필름 시 미선택)', price: 35, weeks: 0.05 },
+          { id: 'none', label: '안방욕실 철거 안 함', short: '', sub: '안방욕실 미시공 시 선택', price: 0, weeks: 0.0, tag: '미철거' },
+          { id: 'overlay', label: '안방욕실 부분철거 (덧방용 · 도기/천장)', short: '안방욕실 부분철거', sub: '기존 타일 유지 + 도기·천장 부분 철거', price: 25, weeks: 0.05, tag: '덧방용' },
+          { id: 'full', label: '안방욕실 올철거 (타일·방수층)', short: '안방욕실 올철거', sub: '20년차 타일·방수층 전체 철거', price: 55, weeks: 0.1, tag: '올철거' }
+        ]
+      },
+      {
+        id: 'addons', title: '공정별 개별 철거 · 폐기물 (복수 선택)', type: 'check',
+        items: [
+          { id: 'door_frame', label: '기존 문짝 · 체리 문틀 철거 (5짝)', short: '문·문틀 철거', sub: '9mm 문선·도어 교체 시 선택 (필름 시 미선택)', price: 35, weeks: 0.05 },
           { id: 'molding_base', label: '기존 갈매기 천장몰딩 · 체리 걸레받이 철거', short: '몰딩·걸레받이 철거', sub: '평몰딩·마이너스몰딩·걸레받이 교체 시 선택', price: 25, weeks: 0.05 },
-          { id: 'kitchen_sink', label: '기존 싱크대 · 상부장 · 주방타일 철거', short: '싱크대 철거', sub: '주방 전체 교체 시 선택 (4년차 필름 유지 시 미선택)', price: 50, weeks: 0.1 },
-          { id: 'sash_full', label: '기존 샷시 전체 철거', short: '샷시 철거', sub: '창호 전체 교체 시 선택 (샷시 필름 시 미선택)', price: 80, weeks: 0.1 },
-          { id: 'entry_shoe', label: '기존 신발장 · 현관 바닥타일 철거', short: '현관·신발장 철거', sub: '신발장 신규 제작·현관 타일 교체 시 선택', price: 30, weeks: 0.05 },
+          { id: 'kitchen_sink', label: '기존 싱크대 · 상부장 철거', short: '싱크대 철거', sub: '주방 전체 교체 시 선택 (4년차 필름 유지 시 미선택)', price: 40, weeks: 0.1 },
+          { id: 'kitchen_tile', label: '기존 주방 벽타일 철거', short: '주방타일 철거', sub: '미드웨이 타일 교체 시 선택', price: 15, weeks: 0.05 },
+          { id: 'sash_partial', label: '기존 외창 부분 철거', short: '외창 철거', sub: '외창만 부분 교체 시 선택', price: 40, weeks: 0.05 },
+          { id: 'sash_full', label: '기존 샷시 전체 철거', short: '샷시 전체철거', sub: '창호 전체 교체 시 선택 (샷시 필름 시 미선택)', price: 80, weeks: 0.1 },
+          { id: 'entry_shoe', label: '기존 신발장 철거', short: '신발장 철거', sub: '신발장 신규 제작 시 선택 (필름 시 미선택)', price: 15, weeks: 0.05 },
+          { id: 'entry_tile', label: '기존 현관 바닥타일 철거', short: '현관타일 철거', sub: '현관 600/1200각 타일 교체 시 선택', price: 15, weeks: 0.05 },
           { id: 'light_box', label: '기존 형광등 · 등박스 · 우물천장 철거', short: '등박스·조명 철거', sub: '20년차 천장 등박스 및 노후 등기구 철거', price: 25, weeks: 0.05 },
           { id: 'old_closet', label: '기존 노후 붙박이장 · 창고장 철거', short: '기존장 철거', sub: '안방·작은방 기존 장 철거 및 폐기', price: 35, weeks: 0.05 },
           { id: 'old_artwall', label: '기존 거실 아트월 · 가벽 철거', short: '아트월·가벽 철거', sub: '거실 기존 대리석/목공 아트월 철거', price: 40, weeks: 0.05 },
@@ -570,11 +580,12 @@ const CATEGORIES = [
     group: '창호·필름',
     colorVar: '--chart-1',
     roomFocus: 'master',
-    hint: '순수 창호 시공·필름·유리 비용입니다. 창호 전체 교체 시 위 「철거 · 폐기물」에서 샷시 철거를 체크하세요.',
+    hint: '창호 본체 작업 없이 안방 유리 교체나 외부 실리콘 보수만 단독으로 체크할 수도 있습니다.',
     groups: [
       {
         id: 'main', title: '창호 본체 작업', type: 'radio',
         items: [
+          { id: 'keep', label: '창호 본체 유지 (아래 유리·단열 보수만 선택)', short: '', sub: '프레임 필름/교체 없이 유리 교체·실리콘만 할 때 선택', price: 0, weeks: 0.0, tag: '본체 유지', style: 'old' },
           { id: 'film', label: '기존 샷시 필름 리폼', short: '샷시 필름', sub: '3M·현대 보닥 무광 화이트/크림 전체 래핑 + 내부 코킹', price: 180, weeks: 0.3, tag: '실속', style: 'film' },
           { id: 'partial', label: '외창만 부분 교체 (KCC) + 내부 필름', short: '외창 부분교체', sub: '확장 거실·방 외창 고단열 교체 + 내부 창틀 필름', price: 700, weeks: 0.7, tag: '절충', style: 'new_std' },
           { id: 'full_kcc', label: '전체 교체 · KCC 뉴프라임', short: 'KCC 전체교체', sub: '확장 33평 전체 창호·로이복층유리 시공 + 사다리차', price: 1200, weeks: 1.0, tag: '표준 교체', style: 'new_std', includesAllGlass: true },
@@ -582,7 +593,7 @@ const CATEGORIES = [
         ]
       },
       {
-        id: 'addons', title: '유리 교체 · 단열 보수 (개별 선택)', type: 'check',
+        id: 'addons', title: '유리 교체 · 단열 보수 (복수 선택)', type: 'check',
         items: [
           { id: 'master_glass', label: '안방 유리 교체 (무늬필름 → 맑은 로이유리)', short: '안방 유리교체', sub: '안방 분합창 복층유리 교체 (프레임 유지 · 기존유리 회수 포함)', price: 45, weeks: 0.05 },
           { id: 'silicone', label: '외부 실리콘 코킹 재시공', short: '외부 실리콘', sub: '20년차 노후 외부 코킹 누수·외풍 차단', price: 35, weeks: 0.05 },
@@ -597,12 +608,12 @@ const CATEGORIES = [
     group: '주방',
     colorVar: '--chart-2',
     roomFocus: 'kitchen',
-    hint: '4년차 싱크대를 살려 필름만 하거나, 원하는 항목(사각볼·수전·후드·상판)만 골라 바꿀 수 있습니다. (순수 시공비)',
+    hint: '4년차 싱크대를 살려 필름만 하거나, 싱크볼·수전·후드·상판·벽타일 중 원하는 항목만 골라 조합하세요.',
     groups: [
       {
         id: 'main', title: '씽크대 본체', type: 'radio',
         items: [
-          { id: 'keep_clean', label: '4년차 싱크대 그대로 유지 (본체 작업 없음)', short: '씽크대 유지', sub: '아래 개별 교체 항목(수전·후드 등)만 선택 가능', price: 0, weeks: 0.0, tag: '유지', style: 'old_4yr' },
+          { id: 'keep_clean', label: '4년차 싱크대 그대로 유지 (아래 개별 항목만 선택)', short: '씽크대 유지', sub: '본체 작업 없이 수전·후드·상판 등만 골라 변경', price: 0, weeks: 0.0, tag: '유지', style: 'old_4yr' },
           { id: 'film', label: '4년차 유지 + 전체 필름 리폼', short: '씽크대 필름', sub: '45° 사선 주방 도어·측판 무광 PET 질감 래핑', price: 130, weeks: 0.3, tag: '가성비 1위', style: 'film' },
           { id: 'replace_hi', label: '전체 교체 · 무광 PET (인조대리석 상판)', short: 'PET+인조대리석', sub: '45° 사선 주방 맞춤 제작 · 실속 교체', price: 495, weeks: 0.7, tag: '실속 교체', style: 'new_pet' },
           { id: 'replace_eng', label: '전체 교체 · 무광 PET (엔지니어드스톤)', short: 'PET+엔지니어드', sub: '사선 맞춤 제작 + 칸스톤/오로라 계열 상판', price: 615, weeks: 0.8, tag: '요즘 표준', style: 'new_pet' },
@@ -610,12 +621,14 @@ const CATEGORIES = [
         ]
       },
       {
-        id: 'addons', title: '주방 세부 업그레이드 (개별 선택)', type: 'check',
+        id: 'addons', title: '주방 세부 업그레이드 (복수 선택)', type: 'check',
         items: [
-          { id: 'sink_faucet', label: '백조 사각싱크볼 + 무광니켈 거위목 수전', short: '사각볼·수전', sub: '체감 만족도 높은 주방 핵심 업그레이드', price: 65, weeks: 0.05 },
+          { id: 'sink_bowl', label: '백조 사각싱크볼 교체 (850~860)', short: '사각싱크볼', sub: '기존 원형/라운드볼 → 엠보 사각싱크볼 교체', price: 40, weeks: 0.05 },
+          { id: 'faucet', label: '무광니켈 거위목 수전 교체', short: '거위목 수전', sub: '폭포/일반 겸용 디자인 주방 수전', price: 25, weeks: 0.0 },
           { id: 'hood', label: '빌트인 히든 후드 교체 (하츠 등)', short: '히든후드', sub: '노출 후드 → 깔끔한 매립형 후드', price: 45, weeks: 0.05 },
           { id: 'countertop', label: '상판만 엔지니어드스톤(칸스톤) 교체', short: '상판교체', sub: '4년차 하부장 유지하면서 상판만 업그레이드', price: 160, weeks: 0.15 },
           { id: 'midway', label: '주방 벽(미드웨이) 600각 타일/판넬 시공', short: '주방벽 타일', sub: '깔끔한 600각 타일 또는 인테리어 판넬 마감', price: 50, weeks: 0.1 },
+          { id: 'dishwasher', label: '식기세척기장 리폼 · 인덕션 타공', short: '식세기장 리폼', sub: '기존 하부장 600mm 식세기 맞춤 리폼', price: 35, weeks: 0.05 },
           { id: 'fridge_cab', label: '냉장고장 / 키큰장 추가 제작', short: '냉장고장', sub: '빌트인 냉장고 맞춤 수납장', price: 110, weeks: 0.1 }
         ]
       }
@@ -623,25 +636,37 @@ const CATEGORIES = [
   },
   {
     id: 'floor',
-    name: '바닥재 (장판 · 강마루 · 타일)',
+    name: '바닥재 (거실·주방 / 방 분리 선택)',
     group: '바닥',
     colorVar: '--chart-3',
     roomFocus: 'iso',
-    hint: '실시공 약 25평 순수 자재·시공비입니다. 기존 원목마루 철거·샌딩비는 맨 위 「철거 · 폐기물」 섹션에서 별도 선택합니다.',
+    hint: '거실·주방과 침실 3개의 바닥재를 각각 다르게 조합할 수 있습니다! (예: 거실 포세린 + 방 5T장판 / 거실 강마루 + 방 장판 · 3D 즉시 반영)',
     groups: [
       {
-        id: 'main', title: '바닥 마감재 (순수 자재·시공비)', type: 'radio',
+        id: 'living', title: '거실 · 주방 바닥 (약 13평 · 순수 시공비)', type: 'radio',
         items: [
-          { id: 'vinyl_22', label: '2.2T 국민 장판 (LX 지아자연애)', short: '2.2T 장판', sub: '가성비 표준 · 물청소 용이', price: 120, isVinyl: true, weeks: 0.25, tag: '실속', style: 'vinyl_thin' },
-          { id: 'vinyl_32', label: '3.2T 펫/키즈 장판 (소리잠/명가)', short: '3.2T 장판', sub: '생활소음 저감·미끄럼방지', price: 195, isVinyl: true, weeks: 0.25, tag: '아이·반려', style: 'vinyl_mid' },
-          { id: 'vinyl_50', label: '4.5~5.0T 프리미엄 장판 (LX 엑스컴포트)', short: '5.0T 엑스컴포트', sub: '스톤/타일 질감 + 쿠션감 · 장판 1위', price: 330, isVinyl: true, weeks: 0.3, tag: '장판 1위', style: 'vinyl_prem' },
-          { id: 'gangmaru_wide', label: '광폭 강마루 (나투스진 그란데 / 마뷸러스)', short: '광폭 강마루', sub: '사하라·오크 대형판재 · 요즘 33평 1위', price: 385, isVinyl: false, weeks: 0.35, tag: '트렌드 1위', style: 'gangmaru' },
-          { id: 'porcelain_combo', label: '거실·주방 600각 포세린 + 방3 강마루', short: '포세린+강마루', sub: '호텔식 타일 + 침실 마루 조합', price: 640, isVinyl: false, weeks: 0.65, tag: '고급 마감', style: 'porcelain' },
-          { id: 'hardwood', label: '프리미엄 원목마루 재시공', short: '원목마루', sub: '천연 오크 브러시드 원목', price: 890, isVinyl: false, weeks: 0.55, tag: '하이엔드', style: 'hardwood' }
+          { id: 'keep', label: '거실·주방 바닥 유지', short: '', sub: '기존 원목마루 유지', price: 0, isVinyl: false, weeks: 0.0, tag: '유지', style: 'old_hardwood' },
+          { id: 'vinyl_22', label: '2.2T 장판 (LX 지아자연애)', short: '거실 2.2T장판', sub: '가성비 표준 · 물청소 용이', price: 65, isVinyl: true, weeks: 0.15, tag: '실속', style: 'vinyl_thin' },
+          { id: 'vinyl_32', label: '3.2T 펫/키즈 장판 (소리잠/명가)', short: '거실 3.2T장판', sub: '생활소음 저감·미끄럼방지', price: 105, isVinyl: true, weeks: 0.15, tag: '아이·반려', style: 'vinyl_mid' },
+          { id: 'vinyl_50', label: '4.5~5.0T 프리미엄 장판 (LX 엑스컴포트)', short: '거실 5.0T장판', sub: '스톤/타일 질감 + 쿠션감 · 장판 1위', price: 175, isVinyl: true, weeks: 0.2, tag: '장판 1위', style: 'vinyl_prem' },
+          { id: 'gangmaru_wide', label: '광폭 강마루 (나투스진 그란데 / 마뷸러스)', short: '거실 광폭강마루', sub: '사하라·오크 대형판재 · 요즘 33평 1위', price: 205, isVinyl: false, weeks: 0.2, tag: '트렌드 1위', style: 'gangmaru' },
+          { id: 'porcelain', label: '600각 포세린 타일', short: '거실 포세린타일', sub: '호텔식 대형 타일 마감 (방은 마루/장판 따로 조합 가능!)', price: 460, isVinyl: false, weeks: 0.5, tag: '고급 마감', style: 'porcelain' },
+          { id: 'hardwood', label: '프리미엄 원목마루', short: '거실 원목마루', sub: '천연 오크 브러시드 원목', price: 470, isVinyl: false, weeks: 0.35, tag: '하이엔드', style: 'hardwood' }
         ]
       },
       {
-        id: 'addons', title: '바닥 밑작업 추가 (개별 선택)', type: 'check',
+        id: 'rooms', title: '침실 3개 바닥 (약 12평 · 순수 시공비)', type: 'radio',
+        items: [
+          { id: 'keep', label: '방 3개 바닥 유지', short: '', sub: '기존 원목마루 유지', price: 0, isVinyl: false, weeks: 0.0, tag: '유지', style: 'old_hardwood' },
+          { id: 'vinyl_22', label: '2.2T 장판 (LX 지아자연애)', short: '방 2.2T장판', sub: '실속 장판 마감', price: 55, isVinyl: true, weeks: 0.1, tag: '실속', style: 'vinyl_thin' },
+          { id: 'vinyl_32', label: '3.2T 펫/키즈 장판 (소리잠/명가)', short: '방 3.2T장판', sub: '쿠션감 있는 3.2T 장판', price: 90, isVinyl: true, weeks: 0.1, tag: '아이·반려', style: 'vinyl_mid' },
+          { id: 'vinyl_50', label: '4.5~5.0T 프리미엄 장판 (LX 엑스컴포트)', short: '방 5.0T장판', sub: '거실과 동일하게 5.0T 통일', price: 155, isVinyl: true, weeks: 0.15, tag: '장판 1위', style: 'vinyl_prem' },
+          { id: 'gangmaru_wide', label: '광폭 강마루 (나투스진 그란데 / 마뷸러스)', short: '방 광폭강마루', sub: '따뜻한 우드 강마루 마감', price: 180, isVinyl: false, weeks: 0.15, tag: '트렌드 1위', style: 'gangmaru' },
+          { id: 'hardwood', label: '프리미엄 원목마루', short: '방 원목마루', sub: '천연 오크 원목마루', price: 420, isVinyl: false, weeks: 0.25, tag: '하이엔드', style: 'hardwood' }
+        ]
+      },
+      {
+        id: 'addons', title: '바닥 밑작업 추가 (복수 선택)', type: 'check',
         items: [
           { id: 'leveling', label: '바닥 평탄화 / 셀프레벨링 보수', short: '바닥 평탄화', sub: '20년차 원목마루 철거 후 장판 울음 방지 (장판 권장)', price: 45, weeks: 0.1 },
           { id: 'door_trim', label: '방문 하단 대패 리폼', short: '문하단 리폼', sub: '5T 두꺼운 장판 시공 시 문 걸림 해소', price: 15, weeks: 0.0 }
@@ -651,23 +676,32 @@ const CATEGORIES = [
   },
   {
     id: 'wall',
-    name: '도배 · 벽면 마감',
+    name: '도배 · 벽면 마감 (거실 / 방 분리)',
     group: '도배·목공',
     colorVar: '--chart-4',
     roomFocus: 'iso',
-    hint: '확장 33평 기준. 기존 벽지 박리는 도배 품에 기본 포함되며, 거실만 디아망 조합도 가능합니다.',
+    hint: '거실·주방과 침실 3개 벽면 자재를 각각 다르게 고를 수 있습니다! (예: 거실 디아망 + 방 일반실크)',
     groups: [
       {
-        id: 'main', title: '벽지 / 도장', type: 'radio',
+        id: 'living', title: '거실 · 주방 · 복도 벽면', type: 'radio',
         items: [
-          { id: 'silk_std', label: '일반 실크벽지 전체 (LX 베스띠 / 신한)', short: '일반 실크', sub: '깔끔한 화이트/아이보리 실크 도배', price: 215, weeks: 0.3, tag: '표준', style: 'silk' },
-          { id: 'silk_mix', label: '거실·주방 LX 디아망 + 방3 일반 실크', short: '디아망+실크 믹스', sub: '공용부만 프리미엄 회벽 질감으로 가성비 조합', price: 265, weeks: 0.4, tag: '가성비 조합', style: 'diamant' },
-          { id: 'diamant', label: '전체 프리미엄 실크 (LX 디아망)', short: 'LX 디아망 전체', sub: '두툼한 회벽·페인트 질감 · 요철 커버 우수', price: 320, weeks: 0.4, tag: '트렌드 1위', style: 'diamant' },
-          { id: 'paint', label: '전체 친환경 도장 (벤자민무어 스커프X)', short: '친환경 도장', sub: '올퍼티 밑작업 + 무이음새 갤러리 마감', price: 960, weeks: 1.0, tag: '하이엔드', style: 'paint' }
+          { id: 'keep', label: '거실·주방 벽면 유지', short: '', sub: '작업 없음', price: 0, weeks: 0.0, tag: '유지' },
+          { id: 'silk_std', label: '일반 실크벽지 (LX 베스띠 / 신한)', short: '거실 실크', sub: '깔끔한 화이트/아이보리 실크 도배', price: 115, weeks: 0.15, tag: '표준' },
+          { id: 'diamant', label: '프리미엄 실크 (LX 디아망)', short: '거실 디아망', sub: '두툼한 회벽·페인트 질감 · 요철 커버 우수', price: 165, weeks: 0.2, tag: '트렌드 1위' },
+          { id: 'paint', label: '친환경 도장 (벤자민무어 스커프X)', short: '거실 도장', sub: '올퍼티 밑작업 + 갤러리 무이음새 마감', price: 520, weeks: 0.6, tag: '하이엔드' }
         ]
       },
       {
-        id: 'addons', title: '벽면 밑작업 (개별 선택)', type: 'check',
+        id: 'rooms', title: '침실 3개 벽면', type: 'radio',
+        items: [
+          { id: 'keep', label: '방 3개 벽면 유지', short: '', sub: '작업 없음', price: 0, weeks: 0.0, tag: '유지' },
+          { id: 'silk_std', label: '일반 실크벽지 (LX 베스띠 / 신한)', short: '방 실크', sub: '방은 일반 실크로 가성비 조합 가능!', price: 100, weeks: 0.15, tag: '가성비 추천' },
+          { id: 'diamant', label: '프리미엄 실크 (LX 디아망)', short: '방 디아망', sub: '전실 디아망 통일 마감', price: 155, weeks: 0.2, tag: '프리미엄' },
+          { id: 'paint', label: '친환경 도장 (벤자민무어)', short: '방 도장', sub: '전실 친환경 페인트 도장', price: 440, weeks: 0.4, tag: '하이엔드' }
+        ]
+      },
+      {
+        id: 'addons', title: '벽면 밑작업 (복수 선택)', type: 'check',
         items: [
           { id: 'prep_board', label: '구축 벽면 부직포·석고 면정리 보강', short: '벽면 보강', sub: '20년차 벽면 크랙·단차 정밀 밑작업', price: 40, weeks: 0.1 }
         ]
@@ -676,33 +710,40 @@ const CATEGORIES = [
   },
   {
     id: 'wood',
-    name: '도어 · 문선 · 몰딩 · 목공',
+    name: '문선 · 도어 · 몰딩 · 목공 (완전 분리)',
     group: '도배·목공',
     colorVar: '--chart-4',
     roomFocus: 'iso',
-    hint: '9mm 문선 + 평몰딩처럼 문틀/도어, 천장 몰딩, 걸레받이를 자유롭게 따로 조합하세요! (순수 목공·자재비)',
+    hint: '문틀(9mm 문선 등), 문짝(필름 vs ABS교체), 천장 몰딩(평몰딩·마이너스·무몰딩), 걸레받이를 모두 따로 조합하세요!',
     groups: [
       {
-        id: 'door', title: '문틀 · 도어 (5짝 기준)', type: 'radio',
+        id: 'frame', title: '문틀 · 문선 (5개소)', type: 'radio',
         items: [
-          { id: 'door_keep', label: '문·문틀 작업 안 함 (기존 유지)', short: '문틀 유지', sub: '몰딩·목공만 별도 시공할 때 선택', price: 0, weeks: 0.0, tag: '미시공', style: 'old' },
-          { id: 'door_film', label: '기존 문·문틀 필름 리폼', short: '문·문틀 필름', sub: '문 5짝 + 문틀 화이트/크림 래핑 + 손잡이 교체', price: 155, weeks: 0.3, tag: '실속', style: 'film' },
-          { id: 'door_9mm_film', label: '9mm 문선 교체 + 기존 도어 필름', short: '9mm문선+도어필름', sub: '문틀만 9mm 슬림 문선 목공 교체 + 기존 문짝 필름', price: 220, weeks: 0.4, tag: '가성비 조합', style: 'slim9' },
-          { id: 'door_9mm_abs', label: '9mm 슬림 문선 + 영림/예림 ABS도어 교체', short: '9mm문선+ABS도어', sub: '문 5짝·문틀 신축급 교체 (요즘 가장 인기)', price: 300, weeks: 0.45, tag: '트렌드 1위', style: 'slim9' },
-          { id: 'door_frameless', label: '무문선(히든 느낌) + 도어 전체 교체', short: '무문선+도어', sub: '벽면과 일체화된 미니멀 히든 문선 목공', price: 470, weeks: 0.65, tag: '미니멀', style: 'frameless' }
+          { id: 'frame_keep', label: '문틀 유지 (작업 안 함)', short: '', sub: '기존 문틀 유지', price: 0, weeks: 0.0, tag: '유지', style: 'old' },
+          { id: 'frame_film', label: '기존 문틀 필름 리폼', short: '문틀 필름', sub: '기존 체리 문틀 화이트/크림 필름 래핑', price: 75, weeks: 0.15, tag: '실속', style: 'film' },
+          { id: 'frame_9mm', label: '9mm 슬림 문선 목공 교체', short: '9mm 문선', sub: '요즘 가장 많이 하는 얇은 9mm 문선 (평몰딩과 찰떡!)', price: 140, weeks: 0.25, tag: '트렌드 1위', style: 'slim9' },
+          { id: 'frame_zero', label: '무문선(히든 느낌) 목공', short: '무문선', sub: '벽면과 일체화된 미니멀 히든 문선 목공', price: 310, weeks: 0.45, tag: '미니멀', style: 'frameless' }
+        ]
+      },
+      {
+        id: 'door', title: '문짝 · 도어 (5짝 + 손잡이)', type: 'radio',
+        items: [
+          { id: 'door_keep', label: '문짝 유지 (작업 안 함)', short: '', sub: '기존 문짝 그대로 유지', price: 0, weeks: 0.0, tag: '유지' },
+          { id: 'door_film', label: '기존 문짝 필름 리폼 + 손잡이 교체', short: '도어 필름', sub: '기존 문짝 5짝 필름 래핑 + 모티스/무광 손잡이 교체', price: 80, weeks: 0.15, tag: '가성비 조합' },
+          { id: 'door_abs', label: '영림 · 예림 ABS도어 5짝 신규 교체', short: 'ABS도어 교체', sub: '민자 무광 신축급 ABS도어 + 경첩·손잡이 교체', price: 160, weeks: 0.2, tag: '신축급 추천' }
         ]
       },
       {
         id: 'molding', title: '천장 몰딩 (별도 조합)', type: 'radio',
         items: [
           { id: 'molding_none', label: '천장 몰딩 유지 (미시공)', short: '', sub: '기존 몰딩 필름 또는 그대로 유지', price: 0, weeks: 0.0, tag: '유지' },
-          { id: 'molding_flat', label: '평몰딩 (얇은 화이트 평몰딩)', short: '평몰딩', sub: '깔끔한 슬림 평몰딩 (9mm 문선과 가장 많이 하는 가성비 조합!)', price: 40, weeks: 0.1, tag: '가성비 추천' },
+          { id: 'molding_flat', label: '평몰딩 (얇은 화이트 평몰딩)', short: '평몰딩', sub: '깔끔한 슬림 평몰딩 (9mm 문선과 가장 많이 하는 조합!)', price: 40, weeks: 0.1, tag: '가성비 추천' },
           { id: 'molding_minus', label: '마이너스 몰딩 (천장 음각)', short: '마이너스몰딩', sub: '천장과 벽 사이 얇은 그림자 라인 마감', price: 95, weeks: 0.2, tag: '트렌드' },
           { id: 'molding_zero', label: '무몰딩 (석고보드 2P 보강 포함)', short: '무몰딩', sub: '몰딩 없이 도배·도장으로 천장 직각 마감', price: 205, weeks: 0.35, tag: '하이엔드' }
         ]
       },
       {
-        id: 'addons', title: '걸레받이 · 기타 목공 (개별 선택)', type: 'check',
+        id: 'addons', title: '걸레받이 · 기타 목공 (복수 선택)', type: 'check',
         items: [
           { id: 'baseboard', label: '슬림 화이트 걸레받이 교체 (4~6cm)', short: '걸레받이', sub: '얇은 슬림 걸레받이 시공 (5T 장판 시공 시 추천)', price: 35, weeks: 0.1 },
           { id: 'coffered', label: '거실 우물천장 평탄화 / 간접등 박스', short: '우물천장 목공', sub: '천장 평탄화 또는 간접조명용 목공 박스', price: 65, weeks: 0.15 },
@@ -718,18 +759,19 @@ const CATEGORIES = [
     group: '욕실',
     colorVar: '--chart-5',
     roomFocus: 'bath',
-    hint: '순수 방수·타일·도기·시공비입니다. 욕실 철거비는 맨 위 「철거 · 폐기물」 섹션에서 별도 관리합니다.',
+    hint: '기본 타일 공사를 고른 뒤 수전·휴젠뜨·파티션·조적을 자유롭게 추가하세요. (부분 교체만 단독 선택도 가능)',
     groups: [
       {
         id: 'main', title: '기본 시공 & 타일 (도기·욕조 포함)', type: 'radio',
         items: [
+          { id: 'keep', label: '타일·방수 안 함 (아래 부분 옵션만 선택)', short: '', sub: '휴젠뜨·수전·거울장 등 부분 교체만 할 때 선택', price: 0, weeks: 0.0, tag: '부분교체', style: 'old_2003' },
           { id: 'overlay_300', label: '덧방 시공 + 300×600 타일', short: '덧방 300각', sub: '기존 타일 위 덧방 + 대림/아메리칸스탠다드 도기', price: 280, weeks: 0.35, tag: '실속', style: 'std' },
           { id: 'full_300', label: '2차방수 + 300×600 타일 (올철거 후)', short: '방수 300각', sub: '20년차 방수층 재시공 + 300×600 타일 마감', price: 330, weeks: 0.5, tag: '방수 안전', style: 'std' },
           { id: 'full_600', label: '2차방수 + 600각 포세린 (졸리컷)', short: '방수 600각', sub: '벽·바닥 600각 대형 포세린 통일 시공', price: 420, weeks: 0.6, tag: '트렌드 1위', style: 'porcelain' }
         ]
       },
       {
-        id: 'addons', title: '욕실 세부 옵션 (개별 선택)', type: 'check',
+        id: 'addons', title: '욕실 세부 옵션 (복수 선택)', type: 'check',
         items: [
           { id: 'nickel_led', label: '무광 니켈 수전 + LED 간접거울장 업그레이드', short: '무광수전·LED장', sub: '기본 크롬 수전 → 무광 니켈 + 간접등 거울장', price: 45, weeks: 0.0 },
           { id: 'himpel', label: '힘펠 휴젠뜨 (온풍·제습·환풍기)', short: '휴젠뜨', sub: '겨울철 따뜻한 욕실 + 결로/곰팡이 예방', price: 40, weeks: 0.0 },
@@ -746,18 +788,19 @@ const CATEGORIES = [
     group: '욕실',
     colorVar: '--chart-5',
     roomFocus: 'bath',
-    hint: '순수 방수·타일·도기·시공비입니다. 샤워파티션·무광수전·휴젠뜨를 필요한 것만 체크하세요.',
+    hint: '기본 타일 시공과 샤워파티션·무광수전·휴젠뜨를 자유롭게 조합하세요. (부분 교체만 단독 선택도 가능)',
     groups: [
       {
         id: 'main', title: '기본 시공 & 타일', type: 'radio',
         items: [
+          { id: 'keep', label: '타일·방수 안 함 (아래 부분 옵션만 선택)', short: '', sub: '휴젠뜨·수전·파티션 등 부분 교체만 할 때 선택', price: 0, weeks: 0.0, tag: '부분교체', style: 'old_2003' },
           { id: 'overlay_300', label: '덧방 시공 + 300×600 타일', short: '덧방 300각', sub: '도기·수전·거울장 교체 + 실속 타일 덧방', price: 240, weeks: 0.35, tag: '실속', style: 'std' },
           { id: 'full_300', label: '방수 + 300×600 타일 (올철거 후)', short: '방수 300각', sub: '방수층 재시공 + 300×600 타일 마감', price: 295, weeks: 0.45, tag: '방수 안전', style: 'std' },
           { id: 'full_600', label: '방수 + 600각 포세린 (졸리컷)', short: '방수 600각', sub: '거실 욕실과 통일감 있는 600각 대형 타일', price: 365, weeks: 0.5, tag: '트렌드 1위', style: 'porcelain' }
         ]
       },
       {
-        id: 'addons', title: '안방 욕실 세부 옵션 (개별 선택)', type: 'check',
+        id: 'addons', title: '안방 욕실 세부 옵션 (복수 선택)', type: 'check',
         items: [
           { id: 'shower_glass', label: '투명 강화유리 샤워파티션', short: '유리파티션', sub: '물튀김 방지 슬림 유리 파티션', price: 35, weeks: 0.0 },
           { id: 'nickel_led', label: '무광 니켈 수전 + LED 거울장 업그레이드', short: '무광수전·LED장', sub: '호텔식 무광 수전 + 간접조명 거울', price: 35, weeks: 0.0 },
@@ -773,17 +816,18 @@ const CATEGORIES = [
     group: '전기·기타',
     colorVar: '--chart-6',
     roomFocus: 'kitchen',
-    hint: '기본 조명 방식을 고르고, 간접등·실링팬·유럽형 스위치·분전반을 원하는 것만 켜보세요.',
+    hint: '기본 조명을 고르거나, 기본 등기구는 유지하고 실링팬·간접등·분전반만 단독 체크할 수도 있습니다.',
     groups: [
       {
         id: 'main', title: '기본 조명 & 배선', type: 'radio',
         items: [
+          { id: 'keep', label: '기본 등기구 유지 (아래 추가 옵션만 선택)', short: '', sub: '실링팬·식탁등·분전반 등만 따로 선택할 때', price: 0, weeks: 0.0, tag: '유지', style: 'basic' },
           { id: 'basic_led', label: '기본 슬림 LED 등 + 스위치/콘센트 교체', short: '기본 LED', sub: '거실·방 LED 엣지등 + 르그랑/나노 스위치 일괄 교체', price: 130, weeks: 0.2, tag: '기본', style: 'basic' },
           { id: 'downlight', label: '3인치 COB 매립등 (거실·주방·복도) + 스위치', short: '3인치 매립등', sub: '주백색(3000K~4000K) 눈부심 적은 COB 매립등', price: 225, weeks: 0.35, tag: '트렌드 1위', style: 'indirect' }
         ]
       },
       {
-        id: 'addons', title: '추가 조명 · 전기 옵션 (개별 선택)', type: 'check',
+        id: 'addons', title: '추가 조명 · 전기 옵션 (복수 선택)', type: 'check',
         items: [
           { id: 'indirect_bar', label: '커튼박스 · 우물천장 간접조명 (T5/LED바)', short: '간접조명', sub: '은은한 호텔 무드 간접등 배선·시공', price: 45, weeks: 0.05 },
           { id: 'pendant', label: '식탁 펜던트 등 배선·설치', short: '식탁등', sub: '사선 주방 다이닝 포인트 조명', price: 25, weeks: 0.0 },
@@ -800,7 +844,7 @@ const CATEGORIES = [
     group: '전기·기타',
     colorVar: '--chart-6',
     roomFocus: 'bath',
-    hint: '중문 유무, 신발장(필름 vs 교체), 현관 타일, 발코니 탄성코트를 각각 따로 고르세요.',
+    hint: '중문 유무, 신발장(유지·필름·띄움·벤치), 현관 타일, 발코니 탄성코트를 각각 따로 고르세요.',
     groups: [
       {
         id: 'door', title: '현관 중문', type: 'radio',
@@ -820,7 +864,7 @@ const CATEGORIES = [
         ]
       },
       {
-        id: 'addons', title: '타일 · 발코니 탄성코트 (개별 선택)', type: 'check',
+        id: 'addons', title: '타일 · 발코니 탄성코트 (복수 선택)', type: 'check',
         items: [
           { id: 'entry_600', label: '현관 600각 포세린 타일 교체', short: '현관 600각', sub: '현관 바닥 + 디딤석 깔끔한 마감', price: 50, weeks: 0.1 },
           { id: 'entry_1200', label: '현관 1200각 대형 타일 업그레이드', short: '1200각 업그레이드', sub: '줄눈 최소화된 대형 포세린 (600각 대비 추가)', price: 55, weeks: 0.05 },
@@ -838,7 +882,7 @@ const CATEGORIES = [
     hint: '필요한 방의 붙박이장과 화장대만 개별 체크하세요. 체크하면 3D 도면 해당 방에 바로 배치됩니다!',
     groups: [
       {
-        id: 'addons', title: '공간별 맞춤 가구 (개별 선택)', type: 'check',
+        id: 'addons', title: '공간별 맞춤 가구 (복수 선택)', type: 'check',
         items: [
           { id: 'master_wardrobe', label: '안방 붙박이장 (무광 PET · 약 11자)', short: '안방 붙박이장', sub: '안방 상단 벽면 깔끔한 매립형 붙박이장', price: 225, weeks: 0.2 },
           { id: 'vanity', label: '안방 맞춤 화장대 / 서랍장', short: '안방 화장대', sub: '붙박이장 연계 파우더 화장대', price: 65, weeks: 0.05 },
@@ -876,14 +920,14 @@ const PRESETS = {
     enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: false, aircon: false },
     choices: {
       demo: {
-        floor_demo: 'vinyl_sand', bath_demo: 'full_both',
-        addons: { door_frame: true, molding_base: true, kitchen_sink: false, sash_full: false, entry_shoe: true, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
+        floor_demo: 'vinyl_sand', bath_main_demo: 'full', bath_master_demo: 'full',
+        addons: { door_frame: true, molding_base: true, kitchen_sink: false, kitchen_tile: false, sash_partial: false, sash_full: false, entry_shoe: true, entry_tile: true, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
       },
       sash: { main: 'film', addons: { master_glass: true, silicone: false, weatherstrip: false } },
-      kitchen: { main: 'film', addons: { sink_faucet: true, hood: true, countertop: false, midway: false, fridge_cab: false } },
-      floor: { main: 'vinyl_50', addons: { leveling: true, door_trim: false } },
-      wall: { main: 'diamant', addons: { prep_board: false } },
-      wood: { door: 'door_9mm_abs', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
+      kitchen: { main: 'film', addons: { sink_bowl: true, faucet: true, hood: true, countertop: false, midway: false, dishwasher: false, fridge_cab: false } },
+      floor: { living: 'vinyl_50', rooms: 'vinyl_50', addons: { leveling: true, door_trim: false } },
+      wall: { living: 'diamant', rooms: 'silk_std', addons: { prep_board: false } },
+      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'full_600', addons: { shower_glass: true, nickel_led: false, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', addons: { indirect_bar: true, pendant: true, fan: false, euro_switch: false, breaker: false } },
@@ -898,14 +942,14 @@ const PRESETS = {
     enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: false, aircon: false },
     choices: {
       demo: {
-        floor_demo: 'vinyl_sand', bath_demo: 'overlay_both',
-        addons: { door_frame: false, molding_base: true, kitchen_sink: false, sash_full: false, entry_shoe: false, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
+        floor_demo: 'vinyl_sand', bath_main_demo: 'overlay', bath_master_demo: 'overlay',
+        addons: { door_frame: false, molding_base: true, kitchen_sink: false, kitchen_tile: false, sash_partial: false, sash_full: false, entry_shoe: false, entry_tile: true, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
       },
       sash: { main: 'film', addons: { master_glass: true, silicone: false, weatherstrip: false } },
-      kitchen: { main: 'film', addons: { sink_faucet: false, hood: false, countertop: false, midway: false, fridge_cab: false } },
-      floor: { main: 'vinyl_22', addons: { leveling: false, door_trim: false } },
-      wall: { main: 'silk_std', addons: { prep_board: false } },
-      wood: { door: 'door_film', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
+      kitchen: { main: 'film', addons: { sink_bowl: false, faucet: false, hood: false, countertop: false, midway: false, dishwasher: false, fridge_cab: false } },
+      floor: { living: 'vinyl_22', rooms: 'vinyl_22', addons: { leveling: false, door_trim: false } },
+      wall: { living: 'silk_std', rooms: 'silk_std', addons: { prep_board: false } },
+      wood: { frame: 'frame_film', door: 'door_film', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
       bath_main: { main: 'overlay_300', addons: { nickel_led: false, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'overlay_300', addons: { shower_glass: false, nickel_led: false, himpel: false, masonry_concealed: false } },
       lighting: { main: 'basic_led', addons: { indirect_bar: false, pendant: false, fan: false, euro_switch: false, breaker: false } },
@@ -920,14 +964,14 @@ const PRESETS = {
     enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: true, aircon: false },
     choices: {
       demo: {
-        floor_demo: 'maru_std', bath_demo: 'full_both',
-        addons: { door_frame: true, molding_base: true, kitchen_sink: true, sash_full: false, entry_shoe: true, light_box: true, old_closet: true, old_artwall: false, waste_truck: true }
+        floor_demo: 'maru_std', bath_main_demo: 'full', bath_master_demo: 'full',
+        addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: false, entry_shoe: true, entry_tile: true, light_box: true, old_closet: true, old_artwall: false, waste_truck: true }
       },
       sash: { main: 'film', addons: { master_glass: true, silicone: true, weatherstrip: true } },
-      kitchen: { main: 'replace_eng', addons: { sink_faucet: true, hood: false, countertop: false, midway: true, fridge_cab: false } },
-      floor: { main: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
-      wall: { main: 'diamant', addons: { prep_board: false } },
-      wood: { door: 'door_9mm_abs', molding: 'molding_minus', addons: { baseboard: true, coffered: false, curtain_box: true, arch_gate: false } },
+      kitchen: { main: 'replace_eng', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, midway: true, dishwasher: false, fridge_cab: false } },
+      floor: { living: 'gangmaru_wide', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
+      wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: false } },
+      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', addons: { baseboard: true, coffered: false, curtain_box: true, arch_gate: false } },
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: true, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'full_600', addons: { shower_glass: true, nickel_led: true, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', addons: { indirect_bar: true, pendant: true, fan: false, euro_switch: false, breaker: true } },
@@ -942,14 +986,14 @@ const PRESETS = {
     enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: true, aircon: true },
     choices: {
       demo: {
-        floor_demo: 'maru_std', bath_demo: 'full_both',
-        addons: { door_frame: true, molding_base: true, kitchen_sink: true, sash_full: true, entry_shoe: true, light_box: true, old_closet: true, old_artwall: true, waste_truck: true }
+        floor_demo: 'maru_std', bath_main_demo: 'full', bath_master_demo: 'full',
+        addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: true, entry_shoe: true, entry_tile: true, light_box: true, old_closet: true, old_artwall: true, waste_truck: true }
       },
       sash: { main: 'full_lx', addons: { master_glass: false, silicone: false, weatherstrip: false } },
-      kitchen: { main: 'replace_ceramic', addons: { sink_faucet: true, hood: false, countertop: false, midway: true, fridge_cab: true } },
-      floor: { main: 'porcelain_combo', addons: { leveling: false, door_trim: false } },
-      wall: { main: 'diamant', addons: { prep_board: true } },
-      wood: { door: 'door_frameless', molding: 'molding_zero', addons: { baseboard: true, coffered: true, curtain_box: true, arch_gate: true } },
+      kitchen: { main: 'replace_ceramic', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, midway: true, dishwasher: true, fridge_cab: true } },
+      floor: { living: 'porcelain', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
+      wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: true } },
+      wood: { frame: 'frame_zero', door: 'door_abs', molding: 'molding_zero', addons: { baseboard: true, coffered: true, curtain_box: true, arch_gate: true } },
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: true, glass_part: false, masonry: true, concealed: true } },
       bath_master: { main: 'full_600', addons: { shower_glass: false, nickel_led: true, himpel: true, masonry_concealed: true } },
       lighting: { main: 'downlight', addons: { indirect_bar: true, pendant: true, fan: true, euro_switch: true, breaker: true } },
@@ -1033,35 +1077,43 @@ function getCategoryCost(cat) {
 // One-click helper inside Demolition section: match demolition checkboxes to currently chosen trades
 function syncDemoFromPlan() {
   const ch = state.choices;
-  const floorMain = ch.floor?.main;
-  const isVinyl = floorMain === 'vinyl_22' || floorMain === 'vinyl_32' || floorMain === 'vinyl_50';
-  const floorDemo = !state.enabled.floor ? 'none' : (isVinyl ? 'vinyl_sand' : 'maru_std');
+  const fl = ch.floor?.living || 'keep';
+  const fr = ch.floor?.rooms || 'keep';
+  const hasFloor = state.enabled.floor && (fl !== 'keep' || fr !== 'keep');
+  const hasVinyl = fl.startsWith('vinyl_') || fr.startsWith('vinyl_');
+  const floorDemo = !hasFloor ? 'none' : (hasVinyl ? 'vinyl_sand' : 'maru_std');
 
-  const bmFull = state.enabled.bath_main && (ch.bath_main?.main === 'full_300' || ch.bath_main?.main === 'full_600');
-  const bmaFull = state.enabled.bath_master && (ch.bath_master?.main === 'full_300' || ch.bath_master?.main === 'full_600');
-  let bathDemo = 'none';
-  if (bmFull && bmaFull) bathDemo = 'full_both';
-  else if (bmFull || bmaFull) bathDemo = 'full_main_only';
-  else if (state.enabled.bath_main || state.enabled.bath_master) bathDemo = 'overlay_both';
+  const bmMain = state.enabled.bath_main ? (ch.bath_main?.main || 'keep') : 'keep';
+  const bathMainDemo = bmMain === 'keep' ? 'none' : (bmMain === 'overlay_300' ? 'overlay' : 'full');
 
-  const doorFrame = !!(state.enabled.wood && (ch.wood?.door === 'door_9mm_film' || ch.wood?.door === 'door_9mm_abs' || ch.wood?.door === 'door_frameless'));
+  const bmaMain = state.enabled.bath_master ? (ch.bath_master?.main || 'keep') : 'keep';
+  const bathMasterDemo = bmaMain === 'keep' ? 'none' : (bmaMain === 'overlay_300' ? 'overlay' : 'full');
+
+  const doorFrame = !!(state.enabled.wood && (ch.wood?.frame === 'frame_9mm' || ch.wood?.frame === 'frame_zero' || ch.wood?.door === 'door_abs'));
   const moldingBase = !!(state.enabled.wood && ((ch.wood?.molding && ch.wood.molding !== 'molding_none') || ch.wood?.addons?.baseboard));
   const kitchenSink = !!(state.enabled.kitchen && (ch.kitchen?.main === 'replace_hi' || ch.kitchen?.main === 'replace_eng' || ch.kitchen?.main === 'replace_ceramic'));
-  const sashFull = !!(state.enabled.sash && (ch.sash?.main === 'partial' || ch.sash?.main === 'full_kcc' || ch.sash?.main === 'full_lx'));
-  const entryShoe = !!(state.enabled.entry_tile && (ch.entry_tile?.shoe === 'shoe_new' || ch.entry_tile?.shoe === 'shoe_bench' || ch.entry_tile?.addons?.entry_600));
+  const kitchenTile = !!(state.enabled.kitchen && ch.kitchen?.addons?.midway);
+  const sashPartial = !!(state.enabled.sash && ch.sash?.main === 'partial');
+  const sashFull = !!(state.enabled.sash && (ch.sash?.main === 'full_kcc' || ch.sash?.main === 'full_lx'));
+  const entryShoe = !!(state.enabled.entry_tile && (ch.entry_tile?.shoe === 'shoe_new' || ch.entry_tile?.shoe === 'shoe_bench'));
+  const entryTile = !!(state.enabled.entry_tile && ch.entry_tile?.addons?.entry_600);
   const lightBox = !!(state.enabled.wood && ch.wood?.addons?.coffered);
-  const hasAnyDemo = floorDemo !== 'none' || bathDemo !== 'none' || doorFrame || moldingBase || kitchenSink || sashFull || entryShoe || lightBox;
+  const hasAnyDemo = floorDemo !== 'none' || bathMainDemo !== 'none' || bathMasterDemo !== 'none' || doorFrame || moldingBase || kitchenSink || kitchenTile || sashPartial || sashFull || entryShoe || entryTile || lightBox;
 
   state.enabled.demo = hasAnyDemo;
   state.choices.demo = {
     floor_demo: floorDemo,
-    bath_demo: bathDemo,
+    bath_main_demo: bathMainDemo,
+    bath_master_demo: bathMasterDemo,
     addons: {
       door_frame: doorFrame,
       molding_base: moldingBase,
       kitchen_sink: kitchenSink,
+      kitchen_tile: kitchenTile,
+      sash_partial: sashPartial,
       sash_full: sashFull,
       entry_shoe: entryShoe,
+      entry_tile: entryTile,
       light_box: lightBox,
       old_closet: !!state.choices.demo?.addons?.old_closet,
       old_artwall: !!state.choices.demo?.addons?.old_artwall,
@@ -1218,9 +1270,13 @@ function getVisualConfig() {
     return grp.items.find(i => i.id === ch(catId)[grpId]) || grp.items[0];
   };
 
-  const floorItem = findRadio('floor', 'main');
+  const floorLivingItem = findRadio('floor', 'living');
+  const floorRoomsItem = findRadio('floor', 'rooms');
+  const wallLivingItem = findRadio('wall', 'living');
+  const wallRoomsItem = findRadio('wall', 'rooms');
   const sashItem = findRadio('sash', 'main');
   const kitchenItem = findRadio('kitchen', 'main');
+  const woodFrameItem = findRadio('wood', 'frame');
   const woodDoorItem = findRadio('wood', 'door');
   const bathMainItem = findRadio('bath_main', 'main');
   const bathMasterItem = findRadio('bath_master', 'main');
@@ -1250,7 +1306,7 @@ function getVisualConfig() {
   if (isOn('lighting')) {
     if (lightAdd.fan) lightStyle = 'fan';
     else if (lightItem?.style === 'indirect' || lightAdd.indirect_bar) lightStyle = 'indirect';
-    else lightStyle = 'basic';
+    else if (lightItem && lightItem.id !== 'keep') lightStyle = 'basic';
   }
 
   let entryStyle = 'old_entry';
@@ -1259,15 +1315,18 @@ function getVisualConfig() {
   }
 
   const shoeMode = isOn('entry_tile') && entryShoeItem ? entryShoeItem.id : 'shoe_keep';
+  const wallUpdated = isOn('wall') && ((wallLivingItem && wallLivingItem.id !== 'keep') || (wallRoomsItem && wallRoomsItem.id !== 'keep'));
+  const woodUpdated = isOn('wood') && ((woodFrameItem && woodFrameItem.id !== 'frame_keep') || (woodDoorItem && woodDoorItem.id !== 'door_keep'));
 
   return {
     isBefore, tone,
-    floorStyle: floorItem ? floorItem.style : 'old_hardwood',
-    wallColor: isOn('wall') ? tone.wall : '#e8dec9',
-    sashColor: !sashItem ? '#6d4128' : (sashItem.style === 'new_prem' ? '#ffffff' : tone.sashNew),
-    clearMasterGlass: !!(sashItem && (sashItem.includesAllGlass || sashAdd.master_glass)),
+    floorLivingStyle: floorLivingItem ? floorLivingItem.style : 'old_hardwood',
+    floorRoomsStyle: floorRoomsItem ? floorRoomsItem.style : 'old_hardwood',
+    wallColor: wallUpdated ? tone.wall : '#e8dec9',
+    sashColor: (!sashItem || sashItem.id === 'keep') ? '#6d4128' : (sashItem.style === 'new_prem' ? '#ffffff' : tone.sashNew),
+    clearMasterGlass: !!(isOn('sash') && (sashItem?.includesAllGlass || sashAdd.master_glass)),
     kitchenStyle,
-    woodColor: (!woodDoorItem || woodDoorItem.id === 'door_keep') ? '#6b3b24' : (woodDoorItem.style === 'frameless' ? tone.wall : '#f4f2ee'),
+    woodColor: !woodUpdated ? '#6b3b24' : (woodFrameItem?.style === 'frameless' ? tone.wall : '#f4f2ee'),
     bathMainStyle,
     bathMainGlass: !!(bathMainStyle === 'porcelain' || bathMainStyle === 'hotel' || bmAdd.glass_part),
     bathMasterStyle,
@@ -1497,17 +1556,13 @@ function getFloorStyleForRoom(room, vis) {
     return { base: t.bathTile, line: t.bathGrout, pattern: 'tile600' };
   }
 
-  const fs = vis.floorStyle;
+  const fs = (room.type === 'living' || room.type === 'kitchen') ? vis.floorLivingStyle : vis.floorRoomsStyle;
   if (fs === 'old_hardwood') return { base: '#a5673f', line: '#864e2c', pattern: 'narrow_wood' };
   if (fs === 'vinyl_thin' || fs === 'vinyl_mid' || fs === 'vinyl_prem') {
     return { base: fs === 'vinyl_prem' ? t.floorVinyl : t.floorVinylAlt, line: shadeHex(t.floorVinyl, 0.93), pattern: fs === 'vinyl_prem' ? 'stone_sheet' : 'sheet' };
   }
   if (fs === 'gangmaru') return { base: t.floorWood, line: t.floorWoodGrain, pattern: 'wide_wood' };
-  if (fs === 'porcelain') {
-    return (room.type === 'living' || room.type === 'kitchen')
-      ? { base: t.floorTile, line: t.floorTileGrout, pattern: 'tile600' }
-      : { base: t.floorWood, line: t.floorWoodGrain, pattern: 'wide_wood' };
-  }
+  if (fs === 'porcelain') return { base: t.floorTile, line: t.floorTileGrout, pattern: 'tile600' };
   if (fs === 'hardwood') return { base: shadeHex(t.floorWood, 0.95), line: shadeHex(t.floorWoodGrain, 0.88), pattern: 'wide_wood' };
   return { base: t.floorVinyl, line: t.floorVinylAlt, pattern: 'sheet' };
 }
