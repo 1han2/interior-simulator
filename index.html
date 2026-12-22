@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="ko" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서울숲 한신더휴 33평형 리모델링 3D 비용 시뮬레이터</title>
+  <meta name="description" content="서울숲 한신더휴 33평형(108.56㎡, 사선 주방·확장형) 3D 평면도 및 공정별 스위치형 리모델링 비용 시뮬레이터" />
+  <meta property="og:title" content="서울숲 한신더휴 33평형 3D 리모델링 시뮬레이터" />
+  <meta property="og:description" content="샷시 필름·안방유리 교체, 4년차 싱크대 필름, 5T 장판/강마루, 욕실·조명 공정별 실시간 견적 & 3D 뷰어" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    
+    :root {
+      --background: #f5f4f0;
+      --content: #efede8;
+      --card: #ffffff;
+      --sidebar: #f8f7f4;
+      --border: #e2dfd7;
+      --card-border: #e8e5de;
+      --foreground: #18181b;
+      --muted-foreground: #6b6860;
+      --placeholder: #9c988e;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e7e4dc;
+      --secondary-foreground: #18181b;
+      --accent: #dbeafe;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #3b82f6;
+      --chart-2: #f59e0b;
+      --chart-3: #10b981;
+      --chart-4: #8b5cf6;
+      --chart-5: #ec4899;
+      --chart-6: #06b6d4;
+    }
+    html.dark {
+      --background: #0f1116;
+      --content: #161922;
+      --card: #1c202b;
+      --sidebar: #141720;
+      --border: #2c3140;
+      --card-border: #262b38;
+      --foreground: #f4f4f6;
+      --muted-foreground: #9ca3af;
+      --placeholder: #6b7280;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #262b38;
+      --secondary-foreground: #f4f4f6;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #60a5fa;
+      --chart-2: #fbbf24;
+      --chart-3: #34d399;
+      --chart-4: #a78bfa;
+      --chart-5: #f472b6;
+      --chart-6: #22d3ee;
+    }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Elevated Studio Card Surface */
+    .studio-card {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, var(--foreground) 1%) 0%, var(--card) 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    /* Floating Frosted Glass Header */
+    .float-bar {
+      background: color-mix(in srgb, var(--card) 86%, transparent);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      box-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Tactile Jewelry-Grade Switch */
+    .remodel-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--border) 90%, var(--foreground) 10%);
+      border: 1px solid var(--card-border);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      flex-shrink: 0;
+    }
+    .remodel-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--card);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.30);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .remodel-switch[aria-checked="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+    }
+    .remodel-switch[aria-checked="true"]::after {
+      transform: translateX(20px);
+      background: var(--primary-foreground);
+    }
+
+    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--border) 90%, transparent);
+      border-radius: 999px;
+    }
+
+    .canvas-grab {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .canvas-grab:active { cursor: grabbing; }
+
+    /* Bespoke Option Card with Radio Dot */
+    .opt-card {
+      border: 1px solid var(--card-border);
+      background: color-mix(in srgb, var(--content) 82%, var(--card));
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+    .opt-card:hover {
+      border-color: color-mix(in srgb, var(--primary) 70%, var(--border));
+      transform: translateY(-0.5px);
+      box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.14);
+    }
+    .opt-card.selected {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 9%, var(--card));
+      box-shadow: inset 0 0 0 1px var(--primary), 0 4px 14px -6px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .radio-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--muted-foreground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+    .opt-card.selected .radio-dot {
+      border-color: var(--primary);
+      background: var(--primary);
+      box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--primary) 20%, transparent);
+    }
+    .opt-card.selected .radio-dot::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary-foreground);
+    }
+
+    .preset-btn {
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      color: var(--foreground);
+      transition: all 0.16s ease;
+    }
+    .preset-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-0.5px);
+    }
+    .preset-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--primary) 55%, transparent);
+    }
+
+    .swatch-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid var(--card-border);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .swatch-btn:hover { transform: scale(1.14); }
+    .swatch-btn.active {
+      box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--primary);
+    }
+
+    .chev { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
+    .chev.open { transform: rotate(180deg); }
+
+    @keyframes drawerIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .drawer-anim { animation: drawerIn 0.18s ease-out; }
+
+    @keyframes costPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .cost-pop { animation: costPop 0.24s ease-out; }
+
+    @keyframes pulseHighlight {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent); }
+      70% { box-shadow: 0 0 0 8px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+    .card-flash { animation: pulseHighlight 0.9s ease-out; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+  <!-- 1. COMPACT 3-LINE FLOATING GLASS COST & GRAPH BAR -->
+  <header class="sticky top-0 z-50 float-bar">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2 space-y-1.5">
+      <!-- Line 1: Total Cost + Key Metrics + Copy -->
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-baseline gap-1.5 min-w-0 overflow-x-auto whitespace-nowrap thin-scroll">
+          <span class="text-xs font-semibold tracking-tight text-[var(--muted-foreground)] shrink-0">총 비용</span>
+          <span id="totalCostNum" class="inline-block text-lg sm:text-xl font-extrabold font-mono tabular-nums tracking-tight text-[var(--primary)] shrink-0">0</span>
+          <span class="text-xs font-bold text-[var(--foreground)] shrink-0">만원</span>
+          <span id="vatBadge" class="text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] shrink-0">VAT 별도</span>
+          <span id="totalCostRange" class="hidden xl:inline text-xs text-[var(--muted-foreground)] font-mono tabular-nums shrink-0"></span>
+          <span class="hidden sm:inline text-[var(--card-border)]">·</span>
+          <span class="hidden sm:inline text-xs text-[var(--muted-foreground)] shrink-0">평당 <strong id="perPyeongCost" class="font-mono tabular-nums text-[var(--foreground)]">0만</strong></span>
+          <span class="hidden md:inline text-[var(--card-border)]">·</span>
+          <span class="hidden md:inline text-xs text-[var(--muted-foreground)] shrink-0">공기 <strong id="estWeeks" class="font-mono tabular-nums text-[var(--foreground)]">0주</strong></span>
+          <span class="hidden lg:inline text-[var(--card-border)]">·</span>
+          <span class="hidden lg:inline text-xs text-[var(--muted-foreground)] shrink-0">예비비10% <strong id="withReserveCost" class="font-mono tabular-nums text-[var(--warning)]">0만원</strong></span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="floatModeLabel" class="hidden xl:inline text-xs font-medium text-[var(--muted-foreground)]">반셀프(0%) · VAT 별도</span>
+          <span id="floatActiveCount" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">0/11</span>
+          <button id="btnTheme" title="라이트/다크 테마 전환" class="text-xs font-medium px-2 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">☀︎</button>
+          <button id="btnCopyQuote" title="견적 내역 클립보드 복사" class="text-xs font-semibold px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer transition">
+            견적 복사
+          </button>
+        </div>
+      </div>
+
+      <!-- Line 2: Segmented Stacked Cost Graph Bar -->
+      <div id="stackedBar" class="w-full h-2 rounded-full overflow-hidden flex gap-[1.5px] bg-[var(--content)] p-[1px] border border-[var(--card-border)]"></div>
+
+      <!-- Line 3: Compact Category Summary Legend -->
+      <div id="barLegend" class="flex items-center gap-x-3 text-xs overflow-x-auto whitespace-nowrap thin-scroll"></div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3.5 space-y-3.5">
+
+    <!-- Apartment Title & Quick Presets Strip -->
+    <div class="studio-card rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <h1 class="text-sm font-bold tracking-tight text-[var(--foreground)] truncate">
+          서울숲 한신더휴 33평형
+        </h1>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] shrink-0">
+          108.56㎡ · 확장형
+        </span>
+      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto thin-scroll">
+        <button data-preset="myplan" class="preset-btn active text-xs font-semibold px-3 py-1 rounded-full shrink-0 cursor-pointer">
+          내 계획 (필름+안방유리+5T장판)
+        </button>
+        <button data-preset="budget" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+          가성비 최소수리
+        </button>
+        <button data-preset="trend" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+          요즘 33평 국룰
+        </button>
+        <button data-preset="full" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+          풀 올수리
+        </button>
+        <button data-preset="original" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+          20년전 원상
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Two-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT COLUMN: Real 108㎡ 3D Interactive Floor Plan -->
+      <section class="lg:col-span-6 xl:col-span-7 space-y-4 lg:sticky lg:top-[92px]">
+
+        <!-- 3D Viewport Card -->
+        <div class="studio-card rounded-2xl overflow-hidden">
+          <!-- Camera & Plan Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[var(--card-border)] bg-[var(--card)]/70">
+            <div class="flex items-center gap-1.5 overflow-x-auto thin-scroll">
+              <button data-cam="iso" class="cam-btn text-xs font-semibold px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">3D 전체</button>
+              <button data-cam="top" class="cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0">평면도</button>
+              <button data-cam="kitchen" class="cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0">사선주방·거실</button>
+              <button data-cam="bath" class="cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0">욕실·현관</button>
+              <button data-cam="master" class="cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0">안방·유리</button>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btnExpand" title="거실·침실2 확장 vs 원래 비확장 도면 전환" class="text-xs px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--content)] text-[var(--primary)] font-semibold cursor-pointer transition">
+                확장형
+              </button>
+              <button id="btnMirror" title="동·호수별 좌우 대칭 반전" class="text-xs px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+                좌우반전
+              </button>
+              <button id="btnCompare" title="20년전 원상과 즉시 비교" class="text-xs px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+                원상 비교
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Canvas -->
+          <div class="relative w-full" style="height: clamp(340px, 50vh, 500px);">
+            <canvas id="sceneCanvas" class="w-full h-full block canvas-grab"></canvas>
+
+            <!-- Top-left Status Badge -->
+            <div class="absolute top-3 left-3 pointer-events-none flex flex-col gap-1.5 max-w-[74%]">
+              <div id="viewModeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md bg-[var(--card)]/85 border border-[var(--card-border)] text-[var(--foreground)] shadow-sm w-fit">
+                <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+                <span id="viewModeText">리모델링 적용 미리보기</span>
+              </div>
+              <div id="hoverRoomBadge" class="hidden px-3 py-1 rounded-full text-xs font-medium backdrop-blur-md bg-[var(--card)]/92 border border-[var(--primary)] text-[var(--foreground)] shadow-sm w-fit"></div>
+            </div>
+
+            <!-- Top-right Quick Buttons -->
+            <div class="absolute top-3 right-3 flex flex-col gap-1.5">
+              <button id="zoomIn" aria-label="확대" class="w-8 h-8 rounded-xl backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] font-bold text-sm cursor-pointer shadow-sm transition">+</button>
+              <button id="zoomOut" aria-label="축소" class="w-8 h-8 rounded-xl backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] font-bold text-sm cursor-pointer shadow-sm transition">−</button>
+              <button id="toggleLabels" title="공간 이름 표시" class="w-8 h-8 rounded-xl backdrop-blur-md bg-[var(--card)]/88 border border-[var(--primary)] text-[var(--primary)] font-semibold text-xs cursor-pointer shadow-sm transition">명</button>
+              <button id="toggleWalls" title="벽 높이 전환 (반절개/전체/낮은벽)" class="w-8 h-8 rounded-xl backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] text-[var(--foreground)] font-semibold text-xs cursor-pointer shadow-sm transition">벽</button>
+            </div>
+
+            <!-- Bottom Swatches & Gesture Hint -->
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] shadow-sm">
+                <span class="text-xs text-[var(--muted-foreground)] font-semibold">인테리어 톤</span>
+                <div class="flex items-center gap-1.5" id="toneSwatches">
+                  <button data-tone="cream" title="웜화이트 · 사하라 크림" class="swatch-btn active" style="background: linear-gradient(135deg, #f5f1e8 50%, #dfd5c5 50%);"></button>
+                  <button data-tone="oak" title="화이트 · 내추럴 오크" class="swatch-btn" style="background: linear-gradient(135deg, #f8f7f4 50%, #cfb088 50%);"></button>
+                  <button data-tone="greige" title="그레이지 · 모던 스톤" class="swatch-btn" style="background: linear-gradient(135deg, #eceae6 50%, #beb8ae 50%);"></button>
+                  <button data-tone="walnut" title="크림 · 미드월넛 포인트" class="swatch-btn" style="background: linear-gradient(135deg, #f2ede4 50%, #967252 50%);"></button>
+                </div>
+              </div>
+              <div class="px-3 py-1 rounded-full backdrop-blur-md bg-[var(--card)]/85 border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+                드래그: 회전 · 두 손/휠: 줌 · 공간 탭: 옵션 열기
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Material Strip -->
+          <div id="specSummaryBar" class="px-4 py-2.5 border-t border-[var(--card-border)] bg-[var(--content)]/80 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: BIG SECTION COST LIST (Click any section to expand & pick options!) -->
+      <section class="lg:col-span-6 xl:col-span-5 space-y-2.5">
+
+        <!-- Section List Header & Global Billing Controls -->
+        <div class="studio-card rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold tracking-tight text-[var(--foreground)]">큰 섹션별 비용</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">스위치로 켜고 끄고, 섹션을 눌러 세부 자재를 고르세요.</p>
+            </div>
+            <button id="btnToggleAll" class="text-xs font-semibold px-3 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer shrink-0 transition">
+              모두 펼치기
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)]">
+            <div class="inline-flex rounded-full border border-[var(--card-border)] bg-[var(--content)] p-0.5 text-xs">
+              <button id="modeSelf" class="px-3 py-1 rounded-full font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">
+                반셀프/직영 (0%)
+              </button>
+              <button id="modeTurnkey" class="px-3 py-1 rounded-full font-medium text-[var(--muted-foreground)] cursor-pointer transition">
+                턴키 (+10%)
+              </button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--foreground)] cursor-pointer select-none">
+              <input id="chkVat" type="checkbox" class="accent-[var(--primary)] w-3.5 h-3.5 cursor-pointer" />
+              <span>부가세(10%) 포함</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Collapsible Big Section Cards -->
+        <div id="sectionList" class="space-y-2"></div>
+
+        <!-- Common & Building Facility Section (Collapsible too!) -->
+        <div class="studio-card rounded-2xl overflow-hidden">
+          <button id="commonHeader" type="button" class="w-full flex items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer hover:bg-[var(--content)]/45 transition">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[var(--muted-foreground)] shrink-0"></span>
+                <span class="text-sm font-bold text-[var(--foreground)]">공통 · 부대공사 · 감리비</span>
+              </div>
+              <div id="commonSummaryLine" class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 pl-4">
+                보양·폐기물·입주청소
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="commonCostBadge" class="font-mono tabular-nums text-sm font-extrabold text-[var(--foreground)]">0만원</span>
+              <svg id="commonChev" class="chev w-4 h-4 text-[var(--muted-foreground)]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </div>
+          </button>
+          <div id="commonBody" class="hidden drawer-anim px-4 pb-3.5 pt-2.5 border-t border-[var(--card-border)] space-y-2">
+            <div id="commonAutoDesc" class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] rounded-xl p-2.5 border border-[var(--card-border)]"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--content)] cursor-pointer text-xs hover:border-[var(--primary)]/60 transition">
+                <div>
+                  <div class="font-semibold text-[var(--foreground)]">입주청소 (33평)</div>
+                  <div class="text-[var(--muted-foreground)]">공사 완료 후 전문 청소</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono tabular-nums font-semibold text-[var(--foreground)]">+50만</span>
+                  <input id="chkClean" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4 cursor-pointer" />
+                </div>
+              </label>
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--content)] cursor-pointer text-xs hover:border-[var(--primary)]/60 transition">
+                <div>
+                  <div class="font-semibold text-[var(--foreground)]">분배기·배관 점검/교체</div>
+                  <div class="text-[var(--muted-foreground)]">20년차 구축 누수 예방</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono tabular-nums font-semibold text-[var(--foreground)]">+75만</span>
+                  <input id="chkPipe" type="checkbox" class="accent-[var(--primary)] w-4 h-4 cursor-pointer" />
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    견적 내역이 클립보드에 복사되었습니다.
+  </div>
+
+<script>
+// ============================================================================
+// 1. REMODELING DATA MODEL (서울숲 한신더휴 33평 / 공급 108.56㎡ · 전용 84.95㎡)
+// ============================================================================
+const CATEGORIES = [
+  {
+    id: 'sash',
+    name: '샷시 (창호) · 안방 유리',
+    group: '창호·필름',
+    colorVar: '--chart-1',
+    roomFocus: 'master',
+    hint: '기존 샷시 프레임을 살려 필름 래핑하고, 무늬필름이 붙은 안방 유리만 맑은 로이복층유리로 교체하면 1,000만원 이상 절감됩니다.',
+    options: [
+      { id: 'film', label: '기존 샷시 필름 리폼만', sub: '3M·현대 보닥 무광 화이트/크림 래핑 + 내부 코킹', price: 180, weeks: 0.3, tag: '기본 필름', style: 'film', clearMasterGlass: false },
+      { id: 'film_glass', label: '필름 작업 + 안방 유리 교체', sub: '전체 샷시 필름 래핑 + 안방 무늬필름 유리 → 맑은 로이복층유리 교체 (+45만)', price: 225, weeks: 0.35, tag: '내 계획 추천', style: 'film', clearMasterGlass: true },
+      { id: 'film_glass_repair', label: '필름 + 안방 유리 교체 + 단열·실리콘·호차 보수', sub: '필름 + 안방 맑은 유리 + 외부 실리콘·모헤어·풍지판·로라 일괄 보수', price: 290, weeks: 0.45, tag: '20년차 추천', style: 'film', clearMasterGlass: true },
+      { id: 'partial', label: '부분 교체 (외창만) + 내부 필름·안방유리', sub: '확장 거실·방 외창 고단열 교체(KCC) + 내부 필름 + 안방 유리 교체', price: 790, weeks: 0.7, tag: '단열 타협', style: 'new_std', clearMasterGlass: true },
+      { id: 'full_kcc', label: '전체 교체 · 표준 (KCC 뉴프라임)', sub: '확장 33평 전체 창호·유리 교체 + 로이복층유리 + 사다리차', price: 1280, weeks: 1.0, tag: '표준 교체', style: 'new_std', clearMasterGlass: true },
+      { id: 'full_lx', label: '전체 교체 · 프리미엄 (LX 뷰프레임)', sub: '초슬림 프레임 + 아르곤 로이유리 + 깔끔한 창틀 마감', price: 1680, weeks: 1.0, tag: '프리미엄', style: 'new_prem', clearMasterGlass: true }
+    ]
+  },
+  {
+    id: 'kitchen',
+    name: '주방 (사선 씽크대)',
+    group: '주방',
+    colorVar: '--chart-2',
+    roomFocus: 'kitchen',
+    hint: '서울숲 한신더휴 33평은 45° 돌출 사선 주방이라 전체 맞춤 교체 단가가 높습니다. 4년차 싱크대 필름 리폼의 가성비가 매우 좋습니다.',
+    options: [
+      { id: 'film', label: '4년차 유지 + 전체 필름 리폼', sub: '사선 주방 도어·측판 무광 PET 질감 필름 시공', price: 130, weeks: 0.3, tag: '최고 가성비', style: 'film' },
+      { id: 'film_plus', label: '필름 + 사각싱크볼·수전·후드 교체', sub: '필름 리폼 + 백조 사각볼·무광니켈 수전·히든후드 업그레이드', price: 245, weeks: 0.4, tag: '체감 최고', style: 'film_plus' },
+      { id: 'film_top', label: '필름 + 상판(엔지니어드스톤)·수전 교체', sub: '4년차 몸통 유지, 상판만 칸스톤/오로라 계열 교체', price: 395, weeks: 0.5, tag: '반교체', style: 'film_top' },
+      { id: 'replace_pet', label: '전체 교체 · 트렌드 (사제 무광 PET)', sub: '45° 사선 주방 맞춤 제작 + 엔지니어드스톤 상판 + 냉장고장', price: 640, weeks: 0.8, tag: '요즘 표준', style: 'new_pet' },
+      { id: 'replace_ceramic', label: '전체 교체 · 프리미엄 (세라믹/아일랜드)', sub: '사선 맞춤 + 12T 세라믹 상판 + 아일랜드/식탁 연계 + 블룸', price: 990, weeks: 1.1, tag: '하이엔드', style: 'new_island' }
+    ]
+  },
+  {
+    id: 'floor',
+    name: '바닥재 (원목마루 철거 포함)',
+    group: '바닥·철거',
+    colorVar: '--chart-3',
+    roomFocus: 'iso',
+    hint: '실시공 약 25평 기준. 기존 20년차 접착식 원목마루 기계 철거·샌딩비(+110~155만)가 자동 연동됩니다.',
+    hasFloorExtras: true,
+    options: [
+      { id: 'vinyl_22', label: '2.2T 국민 장판 (LX 지아자연애)', sub: '가성비 표준 · 물청소 용이 (원목철거·샌딩 +125만)', price: 120, demoPrice: 125, isVinyl: true, weeks: 0.4, tag: '실속', style: 'vinyl_thin' },
+      { id: 'vinyl_32', label: '3.2T 펫/키즈 장판 (소리잠/명가)', sub: '생활소음 저감·미끄럼방지 (원목철거·샌딩 +135만)', price: 195, demoPrice: 135, isVinyl: true, weeks: 0.4, tag: '아이·반려', style: 'vinyl_mid' },
+      { id: 'vinyl_50', label: '4.5~5.0T 프리미엄 장판 (LX 엑스컴포트)', sub: '스톤/타일 질감 + 쿠션감 · 장판 1위 (원목철거·샌딩 +155만)', price: 330, demoPrice: 155, isVinyl: true, weeks: 0.5, tag: '장판 1위', style: 'vinyl_prem' },
+      { id: 'gangmaru_wide', label: '광폭 강마루 (나투스진 그란데 / 마뷸러스)', sub: '사하라·오크 대형판재 · 요즘 33평 1위 (원목철거 +110만)', price: 385, demoPrice: 110, isVinyl: false, weeks: 0.5, tag: '트렌드 1위', style: 'gangmaru' },
+      { id: 'porcelain_combo', label: '거실·주방 600각 포세린 + 방3 강마루', sub: '호텔식 타일 바닥 + 침실 마루 조합 (원목철거 +115만)', price: 640, demoPrice: 115, isVinyl: false, weeks: 0.8, tag: '고급 마감', style: 'porcelain' },
+      { id: 'hardwood', label: '프리미엄 원목마루 재시공', sub: '천연 오크 브러시드 원목 · 보행감 최상 (원목철거 +110만)', price: 890, demoPrice: 110, isVinyl: false, weeks: 0.7, tag: '하이엔드', style: 'hardwood' }
+    ]
+  },
+  {
+    id: 'wall',
+    name: '도배 · 벽면 마감',
+    group: '도배·목공',
+    colorVar: '--chart-4',
+    roomFocus: 'iso',
+    hint: '확장 33평 기준. LX 디아망(두툼한 회벽·페인트 질감)이 20년차 구축 벽면 요철 커버에 가장 인기입니다.',
+    options: [
+      { id: 'silk_std', label: '일반 실크벽지 (LX 베스띠 / 신한)', sub: '전체 깔끔한 화이트/아이보리 실크 도배', price: 215, weeks: 0.3, tag: '표준', style: 'silk' },
+      { id: 'silk_mix', label: '거실·주방 디아망 + 방 일반 실크', sub: '공용부만 프리미엄 회벽 질감으로 가성비 조합', price: 265, weeks: 0.4, tag: '가성비 조합', style: 'diamant' },
+      { id: 'diamant', label: '전체 프리미엄 실크 (LX 디아망)', sub: '회벽·페인트 질감 · 구축 벽면 요철 커버 우수', price: 320, weeks: 0.4, tag: '트렌드 1위', style: 'diamant' },
+      { id: 'paint', label: '전체 친환경 도장 (벤자민무어 스커프X)', sub: '올퍼티 밑작업 + 무이음새 갤러리 도장 마감', price: 960, weeks: 1.0, tag: '하이엔드', style: 'paint' }
+    ]
+  },
+  {
+    id: 'wood',
+    name: '도어 · 문틀 · 몰딩 · 목공',
+    group: '도배·목공',
+    colorVar: '--chart-4',
+    roomFocus: 'iso',
+    hint: '20년전 체리목 문틀·갈매기 몰딩을 정리하고, 5T 장판 선택 시 목공 걸레받이 + 문 하단 간섭 체크가 필수입니다.',
+    options: [
+      { id: 'film_molding', label: '문·문틀 필름 리폼 + 걸레받이·평몰딩', sub: '문 5짝/문틀 래핑 + 화이트 걸레받이 교체', price: 245, weeks: 0.4, tag: '실속', style: 'film' },
+      { id: 'slim_9mm', label: '9mm 슬림 문선 + 영림 ABS도어 + 마이너스몰딩', sub: '문 5짝·문틀 전체 교체 + 천장 마이너스 몰딩', price: 495, weeks: 0.6, tag: '트렌드 표준', style: 'slim9' },
+      { id: 'frameless', label: '무문선 + 무몰딩 + 천장 평탄화 목공', sub: '도배·도장 일체형 미니멀 목공 + 석고보드 보강', price: 840, weeks: 0.9, tag: '미니멀', style: 'frameless' }
+    ]
+  },
+  {
+    id: 'bath_main',
+    name: '거실 욕실 (공용 · 욕조형)',
+    group: '욕실',
+    colorVar: '--chart-5',
+    roomFocus: 'bath',
+    hint: '20년차 아파트는 기존 방수층 노후 가능성이 있어 실거주 시 올철거+2차 방수를 권장합니다.',
+    options: [
+      { id: 'overlay', label: '덧방 시공 · 표준 (300×600 타일)', sub: '기존 타일 위 덧방 + 대림/아메리칸스탠다드 + 욕조', price: 340, weeks: 0.4, tag: '실속', style: 'std' },
+      { id: 'full_600', label: '올철거·방수 + 600각 포세린 (졸리컷)', sub: '무광니켈 수전 + LED 간접거울 + 젠다이 + 휴젠뜨', price: 530, weeks: 0.7, tag: '트렌드 1위', style: 'porcelain' },
+      { id: 'hotel', label: '호텔식 프리미엄 (조적욕조/조적선반)', sub: '600각 포세린 + 매립수전 + 조적욕조 + 힘펠 휴젠뜨', price: 710, weeks: 0.9, tag: '호텔식', style: 'hotel' }
+    ]
+  },
+  {
+    id: 'bath_master',
+    name: '안방 욕실 (부부)',
+    group: '욕실',
+    colorVar: '--chart-5',
+    roomFocus: 'bath',
+    hint: '안방 욕실은 거실 욕실 바로 위 코어에 맞붙어 있어 설비 공정을 동시에 진행하면 효율적입니다.',
+    options: [
+      { id: 'overlay', label: '덧방 시공 · 실속형 (300×600)', sub: '도기·수전·거울장 교체 + 깔끔한 화이트/베이지 타일', price: 290, weeks: 0.4, tag: '실속', style: 'std' },
+      { id: 'full_600', label: '올철거·방수 + 600각 포세린 + 샤워부스', sub: '무광 수전 + LED 거울장 + 투명 강화유리 파티션', price: 450, weeks: 0.6, tag: '트렌드 1위', style: 'porcelain' },
+      { id: 'hotel', label: '프리미엄 (조적파티션 + 매립수전 + 휴젠뜨)', sub: '600각 포세린 졸리컷 + 호텔식 건식 감성', price: 590, weeks: 0.8, tag: '프리미엄', style: 'hotel' }
+    ]
+  },
+  {
+    id: 'lighting',
+    name: '전기 · 조명 · 실링팬',
+    group: '전기·기타',
+    colorVar: '--chart-6',
+    roomFocus: 'kitchen',
+    hint: '거실~사선주방이 일자로 탁 트인 구조라 3인치 COB 매립등과 간접조명 라인 효과가 매우 큽니다.',
+    options: [
+      { id: 'basic_led', label: '기본 슬림 LED 등 + 스위치/콘센트 교체', sub: '거실/방 LED 엣지등 + 르그랑/나노 스위치 일괄 교체', price: 145, weeks: 0.2, tag: '기본', style: 'basic' },
+      { id: 'downlight', label: '3인치 COB 매립등 + 커튼박스 간접등', sub: '거실·주방 매립등 + 식탁 펜던트 + 간접조명', price: 295, weeks: 0.4, tag: '트렌드 1위', style: 'indirect' },
+      { id: 'full_fan', label: '풀옵션 (매립등 + 실링팬 + 라인조명 + 융 스위치)', sub: '루씨에어 실링팬 + 보강목공 + 유럽형 스위치 + 분전반', price: 470, weeks: 0.5, tag: '풀옵션', style: 'fan' }
+    ]
+  },
+  {
+    id: 'entry_tile',
+    name: '현관 · 중문 · 타일 · 탄성코트',
+    group: '전기·기타',
+    colorVar: '--chart-6',
+    roomFocus: 'bath',
+    hint: '현관이 거실과 침실3 사이에 바로 열리는 구조라 초슬림 중문을 달면 단열·방음·프라이버시 체감이 큽니다.',
+    options: [
+      { id: 'tile_film', label: '현관 600각 타일 + 기존 신발장 필름 + 탄성코트', sub: '중문 미설치 · 안방/좌측 발코니 바이오세라믹 탄성', price: 195, weeks: 0.3, tag: '실속', style: 'no_door' },
+      { id: 'mid_door', label: '초슬림 중문 + 띄움 신발장(간접등) + 타일·탄성', sub: '초슬림 3연동/스윙 중문 + 600각 타일 + 발코니 탄성', price: 395, weeks: 0.4, tag: '트렌드 1위', style: 'slim_door' },
+      { id: 'prem_entry', label: '아치/간살 중문 + 1200각 타일 + 벤치형 현관장', sub: '고급 중문 + 대형 타일 + 주방 미드웨이 스톤 + 바이오탄성', price: 590, weeks: 0.5, tag: '프리미엄', style: 'prem_door' }
+    ]
+  },
+  {
+    id: 'furniture',
+    name: '붙박이장 · 맞춤 수납가구',
+    group: '전기·기타',
+    colorVar: '--chart-6',
+    roomFocus: 'master',
+    hint: '별도 드레스룸이 없는 2003년 평면이므로 안방 4.5m 벽면에 무광 PET 붙박이장을 넣으면 수납이 깔끔해집니다.',
+    options: [
+      { id: 'master_only', label: '안방 붙박이장 (무광 PET · 약 11자)', sub: '안방 한쪽 벽면 깔끔한 매립형 붙박이장', price: 225, weeks: 0.2, tag: '안방만', style: 'master' },
+      { id: 'two_rooms', label: '안방 + 침실2 붙박이장 + 안방 화장대', sub: '안방·작은방 맞춤 수납 구성', price: 430, weeks: 0.3, tag: '추천 구성', style: 'two' },
+      { id: 'all_rooms', label: '전실 맞춤가구 (안방·침실2·침실3)', sub: '전 침실 통일감 있는 무광 PET 제작 가구', price: 690, weeks: 0.5, tag: '풀 수납', style: 'all' }
+    ]
+  },
+  {
+    id: 'aircon',
+    name: '시스템에어컨 (천장형)',
+    group: '전기·기타',
+    colorVar: '--chart-6',
+    roomFocus: 'kitchen',
+    hint: '2003년 준공 단지는 천장 속 공간 확보를 위한 단내림 목공이 필요한 경우가 많아 비용에 포함했습니다.',
+    options: [
+      { id: 'ac_2', label: '2대 (거실 + 안방) + 단내림 목공', sub: 'LG 휘센 / 삼성 무풍 천장형 2대 기준', price: 430, weeks: 0.3, tag: '핵심 2대', style: 'ac2' },
+      { id: 'ac_4', label: '전실 4대 (거실·안방·침실2·침실3) + 단내림', sub: '확장된 전 공간 쾌적 냉방 · 배관/단내림 포함', price: 690, weeks: 0.5, tag: '전실 4대', style: 'ac4' }
+    ]
+  }
+];
+
+const PRESETS = {
+  myplan: {
+    label: '내 계획 (필름+안방유리+5T장판)',
+    enabled: { sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: false, aircon: false },
+    selected: { sash: 'film_glass', kitchen: 'film_plus', floor: 'vinyl_50', wall: 'diamant', wood: 'film_molding', bath_main: 'full_600', bath_master: 'full_600', lighting: 'downlight', entry_tile: 'mid_door', furniture: 'master_only', aircon: 'ac_4' },
+    floorLeveling: true,
+    clean: true,
+    pipe: false
+  },
+  budget: {
+    label: '가성비 최소수리',
+    enabled: { sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: false, aircon: false },
+    selected: { sash: 'film_glass', kitchen: 'film', floor: 'vinyl_22', wall: 'silk_std', wood: 'film_molding', bath_main: 'overlay', bath_master: 'overlay', lighting: 'basic_led', entry_tile: 'tile_film', furniture: 'master_only', aircon: 'ac_2' },
+    floorLeveling: false,
+    clean: true,
+    pipe: false
+  },
+  trend: {
+    label: '요즘 33평 국룰',
+    enabled: { sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: true, aircon: false },
+    selected: { sash: 'film_glass_repair', kitchen: 'replace_pet', floor: 'gangmaru_wide', wall: 'diamant', wood: 'slim_9mm', bath_main: 'full_600', bath_master: 'full_600', lighting: 'downlight', entry_tile: 'mid_door', furniture: 'two_rooms', aircon: 'ac_4' },
+    floorLeveling: false,
+    clean: true,
+    pipe: true
+  },
+  full: {
+    label: '풀 올수리',
+    enabled: { sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: true, aircon: true },
+    selected: { sash: 'full_lx', kitchen: 'replace_ceramic', floor: 'porcelain_combo', wall: 'diamant', wood: 'frameless', bath_main: 'hotel', bath_master: 'hotel', lighting: 'full_fan', entry_tile: 'prem_entry', furniture: 'all_rooms', aircon: 'ac_4' },
+    floorLeveling: false,
+    clean: true,
+    pipe: true
+  },
+  original: {
+    label: '20년전 원상',
+    enabled: { sash: false, kitchen: false, floor: false, wall: false, wood: false, bath_main: false, bath_master: false, lighting: false, entry_tile: false, furniture: false, aircon: false },
+    selected: { sash: 'film_glass', kitchen: 'film', floor: 'vinyl_50', wall: 'diamant', wood: 'film_molding', bath_main: 'full_600', bath_master: 'full_600', lighting: 'downlight', entry_tile: 'mid_door', furniture: 'master_only', aircon: 'ac_4' },
+    floorLeveling: false,
+    clean: false,
+    pipe: false
+  }
+};
+
+// App State
+const state = {
+  preset: 'myplan',
+  enabled: { ...PRESETS.myplan.enabled },
+  selected: { ...PRESETS.myplan.selected },
+  openSections: {}, // Collapsed by default! Click any section row to expand
+  commonOpen: false,
+  floorLeveling: true,
+  contractMode: 'self',
+  includeVat: false,
+  clean: true,
+  pipe: false,
+  tone: 'cream',
+  mirror: false,
+  expanded: true, // 확장형 기본 반영 (거실 전면 + 침실2 좌측 발코니 확장)
+  compareBefore: false,
+  showLabels: true,
+  wallMode: 'cutaway',
+  hoveredRoom: null
+};
+
+const TONES = {
+  cream:  { name: '웜화이트 · 사하라 크림', wall: '#f5f2ec', wallShade: '#e7e1d7', floorVinyl: '#e8dfd1', floorVinylAlt: '#dfd5c5', floorWood: '#d7be9b', floorWoodGrain: '#c6a982', floorTile: '#e6e0d6', floorTileGrout: '#cfc7ba', cabinet: '#f2eee7', sashNew: '#f7f6f3', bathTile: '#dbd4c9', bathGrout: '#c2bab0' },
+  oak:    { name: '화이트 · 내추럴 오크', wall: '#f7f7f5', wallShade: '#e8e8e4', floorVinyl: '#e3d5be', floorVinylAlt: '#d8c8ae', floorWood: '#cda87b', floorWoodGrain: '#b89162', floorTile: '#eae7e1', floorTileGrout: '#d4cfc6', cabinet: '#f5f4f0', sashNew: '#f9f9f8', bathTile: '#e0dcd4', bathGrout: '#c9c4ba' },
+  greige: { name: '그레이지 · 모던 스톤', wall: '#eeece8', wallShade: '#dfdcd6', floorVinyl: '#d6d1c8', floorVinylAlt: '#cbc5bb', floorWood: '#bfb4a4', floorWoodGrain: '#aa9e8d', floorTile: '#d3cfc7', floorTileGrout: '#bab5ac', cabinet: '#e2ded7', sashNew: '#eceae6', bathTile: '#c7c3bc', bathGrout: '#aea9a1' },
+  walnut: { name: '크림 · 미드월넛 포인트', wall: '#f4efe6', wallShade: '#e4ddd1', floorVinyl: '#d7c3a8', floorVinylAlt: '#cbb597', floorWood: '#9e7753', floorWoodGrain: '#876342', floorTile: '#ddd6cb', floorTileGrout: '#c2b9ac', cabinet: '#ece5da', sashNew: '#f3efe8', bathTile: '#cfc7bc', bathGrout: '#b5aca0' }
+};
+
+// ============================================================================
+// 2. COST ENGINE
+// ============================================================================
+function getCategoryCost(cat) {
+  if (!state.enabled[cat.id]) return { base: 0, demo: 0, extra: 0, total: 0, opt: null };
+  const opt = cat.options.find(o => o.id === state.selected[cat.id]) || cat.options[0];
+  const demo = opt.demoPrice || 0;
+  const extra = (cat.id === 'floor' && opt.isVinyl && state.floorLeveling) ? 45 : 0;
+  return { base: opt.price, demo, extra, total: opt.price + demo + extra, opt };
+}
+
+function calculateEstimate() {
+  const items = [];
+  const groupTotals = {};
+  let directSum = 0, activeCount = 0, totalWeeks = 0;
+
+  for (const cat of CATEGORIES) {
+    const res = getCategoryCost(cat);
+    if (state.enabled[cat.id]) {
+      activeCount++;
+      directSum += res.total;
+      totalWeeks += res.opt.weeks || 0.3;
+      groupTotals[cat.group] = (groupTotals[cat.group] || 0) + res.total;
+      items.push({
+        id: cat.id,
+        name: cat.name,
+        group: cat.group,
+        detail: cat.id === 'floor'
+          ? `${res.opt.label} (${res.base}만 + 원목철거·샌딩 ${res.demo}만${res.extra ? ` + 평탄화 ${res.extra}만` : ''})`
+          : res.opt.label,
+        cost: res.total
+      });
+    }
+  }
+
+  let commonBase = 0;
+  if (activeCount > 0) {
+    commonBase = Math.round(55 + Math.min(activeCount, 9) * 16 + (state.enabled.bath_main || state.enabled.bath_master ? 35 : 0));
+  }
+  const cleanCost = state.clean && activeCount > 0 ? 50 : 0;
+  const pipeCost = state.pipe ? 75 : 0;
+  const commonTotal = commonBase + cleanCost + pipeCost;
+
+  if (commonTotal > 0) {
+    directSum += commonTotal;
+    groupTotals['공통·설비'] = commonTotal;
+  }
+
+  const mgmtFee = state.contractMode === 'turnkey' ? Math.round(directSum * 0.10) : 0;
+  if (mgmtFee > 0) groupTotals['감리·공과잡비'] = mgmtFee;
+
+  const preVat = directSum + mgmtFee;
+  const vat = state.includeVat ? Math.round(preVat * 0.10) : 0;
+  const grandTotal = preVat + vat;
+  const estWeeks = activeCount > 0 ? Math.max(1.0, Math.min(6.5, +(0.7 + totalWeeks * 0.62).toFixed(1))) : 0;
+
+  return {
+    items, groupTotals, activeCount, commonBase, cleanCost, pipeCost, commonTotal,
+    directSum, mgmtFee, vat, grandTotal,
+    perPyeong: Math.round(grandTotal / 33),
+    withReserve: Math.round(grandTotal * 1.10),
+    lowRange: Math.round(grandTotal * 0.93),
+    highRange: Math.round(grandTotal * 1.08),
+    estWeeks
+  };
+}
+
+// ============================================================================
+// 3. EXACT 108.56㎡ (서울숲 한신더휴 32~33평) 3D ARCHITECTURAL ENGINE
+//    Official dimensions (1 unit = 1m):
+//    Width X: 0..11.8m (+ 45° kitchen bay protruding left to X = -1.35m)
+//    Depth Z: 0..9.0m (+ bottom-left utility balcony protruding down to Z = -1.4m)
+//    Top-Down Right-Handed LookAt Camera (Eye ALWAYS ABOVE floor, looking DOWN!)
+// ============================================================================
+const canvas = document.getElementById('sceneCanvas');
+const ctx = canvas.getContext('2d');
+
+const cam = {
+  yaw: 0.36, pitch: 0.88, dist: 17.6, targetX: 5.7, targetY: 0.4, targetZ: 4.3,
+  tYaw: 0.36, tPitch: 0.88, tDist: 17.6, tTargetX: 5.7, tTargetY: 0.4, tTargetZ: 4.3
+};
+
+const CAM_PRESETS = {
+  iso:     { yaw: 0.36,  pitch: 0.88, dist: 17.6, tx: 5.7, ty: 0.4, tz: 4.3 },
+  top:     { yaw: 0.0,   pitch: 1.52, dist: 16.2, tx: 5.6, ty: 0.0, tz: 4.2 },
+  kitchen: { yaw: -0.45, pitch: 0.72, dist: 11.4, tx: 3.8, ty: 0.5, tz: 4.0 },
+  bath:    { yaw: 0.15,  pitch: 0.86, dist: 11.2, tx: 5.5, ty: 0.5, tz: 6.2 },
+  master:  { yaw: 0.78,  pitch: 0.68, dist: 11.0, tx: 9.2, ty: 0.5, tz: 6.4 }
+};
+
+let fanAngle = 0;
+let roomScreenPolys = [];
+
+function mx(x) { return state.mirror ? (11.8 - x) : x; }
+
+// Exact Orthonormal Top-Down LookAt Basis
+// yaw=0: camera is South (z < tz), ABOVE floor (y > ty), looking North (+Z) and DOWN (-Y)
+// Screen Right = +X (East), Screen Up = +Y / +Z (North)
+function getCameraBasis() {
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+
+  const ex = cam.targetX + cam.dist * cp * sy;
+  const ey = cam.targetY + cam.dist * sp; // ALWAYS > targetY!
+  const ez = cam.targetZ - cam.dist * cp * cy;
+
+  const fx = -cp * sy;
+  const fy = -sp;
+  const fz =  cp * cy;
+
+  const rx = cy, ry = 0, rz = sy;
+  const ux = -sp * sy, uy = cp, uz = sp * cy;
+
+  return { ex, ey, ez, fx, fy, fz, rx, ry, rz, ux, uy, uz };
+}
+
+let activeBasis = getCameraBasis();
+
+function project(x, y, z, W, H) {
+  const b = activeBasis;
+  const vx = x - b.ex, vy = y - b.ey, vz = z - b.ez;
+  const camX = vx * b.rx + vy * b.ry + vz * b.rz;
+  const camY = vx * b.ux + vy * b.uy + vz * b.uz;
+  const camZ = vx * b.fx + vy * b.fy + vz * b.fz;
+  if (camZ < 0.4) return null;
+  const fov = Math.min(W, H) * 1.15;
+  return {
+    x: W * 0.5 + (camX / camZ) * fov,
+    y: H * 0.50 - (camY / camZ) * fov,
+    z: camZ
+  };
+}
+
+function isFacingCamera(cx, cy, cz, nx, ny, nz) {
+  const b = activeBasis;
+  return (b.ex - cx) * nx + (b.ey - cy) * ny + (b.ez - cz) * nz > 0;
+}
+
+function shadeHex(hex, factor) {
+  let c = hex.replace('#', '');
+  if (c.length === 3) c = c[0]+c[0]+c[1]+c[1]+c[2]+c[2];
+  const r = Math.min(255, Math.max(0, Math.round(parseInt(c.slice(0,2), 16) * factor)));
+  const g = Math.min(255, Math.max(0, Math.round(parseInt(c.slice(2,4), 16) * factor)));
+  const b = Math.min(255, Math.max(0, Math.round(parseInt(c.slice(4,6), 16) * factor)));
+  return `rgb(${r},${g},${b})`;
+}
+
+function getVisualConfig() {
+  const isBefore = state.compareBefore;
+  const tone = TONES[state.tone] || TONES.cream;
+  const getOpt = (id) => (!isBefore && state.enabled[id])
+    ? CATEGORIES.find(c => c.id === id).options.find(o => o.id === state.selected[id])
+    : null;
+
+  const floorOpt = getOpt('floor');
+  const wallOpt = getOpt('wall');
+  const sashOpt = getOpt('sash');
+  const kitchenOpt = getOpt('kitchen');
+  const woodOpt = getOpt('wood');
+  const bathMainOpt = getOpt('bath_main');
+  const bathMasterOpt = getOpt('bath_master');
+  const lightOpt = getOpt('lighting');
+  const entryOpt = getOpt('entry_tile');
+  const furnOpt = getOpt('furniture');
+  const acOpt = getOpt('aircon');
+
+  return {
+    isBefore, tone,
+    floorStyle: floorOpt ? floorOpt.style : 'old_hardwood',
+    wallColor: wallOpt ? tone.wall : '#e8dec9',
+    sashColor: !sashOpt ? '#6d4128' : (sashOpt.style === 'new_prem' ? '#ffffff' : tone.sashNew),
+    clearMasterGlass: !!(sashOpt && sashOpt.clearMasterGlass),
+    kitchenStyle: kitchenOpt ? kitchenOpt.style : 'old_4yr',
+    woodColor: !woodOpt ? '#6b3b24' : (woodOpt.style === 'frameless' ? tone.wall : '#f4f2ee'),
+    bathMainStyle: bathMainOpt ? bathMainOpt.style : 'old_2003',
+    bathMasterStyle: bathMasterOpt ? bathMasterOpt.style : 'old_2003',
+    lightStyle: lightOpt ? lightOpt.style : 'old_fluorescent',
+    entryStyle: entryOpt ? entryOpt.style : 'old_entry',
+    furnStyle: furnOpt ? furnOpt.style : 'none',
+    acStyle: acOpt ? acOpt.style : 'none'
+  };
+}
+
+// EXACT REAL ROOM POLYGONS (Matching 서울숲 한신더휴 108.56㎡ blueprint!)
+function getRooms() {
+  const mk = pts => pts.map(([x, z]) => [mx(x), z]);
+  const rooms = [];
+
+  // 1) Top-Left: 침실2 (3,000×3,300) + 좌측 발코니 (1,300×3,300)
+  if (state.expanded) {
+    rooms.push({
+      id: 'bed2', name: '침실2 (확장)', cat: 'floor', type: 'room', center: [mx(2.15), 7.35],
+      poly: mk([[0.0,5.7],[4.3,5.7],[4.3,9.0],[0.0,9.0]])
+    });
+  } else {
+    rooms.push({
+      id: 'balc_bed2', name: '발코니', cat: 'sash', type: 'balcony', center: [mx(0.65), 7.35],
+      poly: mk([[0.0,5.7],[1.3,5.7],[1.3,9.0],[0.0,9.0]])
+    });
+    rooms.push({
+      id: 'bed2', name: '침실2', cat: 'floor', type: 'room', center: [mx(2.8), 7.35],
+      poly: mk([[1.3,5.7],[4.3,5.7],[4.3,9.0],[1.3,9.0]])
+    });
+  }
+
+  // 2) Top-Center Core (2,200×3,300): PD/AD + 안방욕실(상) + 거실욕실(하)
+  rooms.push({
+    id: 'pd_shaft', name: '', cat: 'bath_main', type: 'shaft', center: [mx(4.65), 8.2],
+    poly: mk([[4.3,7.4],[5.0,7.4],[5.0,9.0],[4.3,9.0]])
+  });
+  rooms.push({
+    id: 'bath_master', name: '안방 욕실', cat: 'bath_master', type: 'bath_master', center: [mx(5.75), 8.2],
+    poly: mk([[5.0,7.4],[6.5,7.4],[6.5,9.0],[5.0,9.0]])
+  });
+  rooms.push({
+    id: 'bath_main', name: '거실 욕실', cat: 'bath_main', type: 'bath_main', center: [mx(5.4), 6.55],
+    poly: mk([[4.3,5.7],[6.5,5.7],[6.5,7.4],[4.3,7.4]])
+  });
+
+  // 3) Top-Right: 안방 (3,600×4,500) + 안방 발코니 (1,700×3,700) + 우측상단 실외기실(X)
+  rooms.push({
+    id: 'master', name: '안방', cat: 'furniture', type: 'room', center: [mx(8.3), 6.75],
+    poly: mk([[6.5,4.5],[10.1,4.5],[10.1,9.0],[6.5,9.0]])
+  });
+  rooms.push({
+    id: 'balc_master', name: '안방 발코니', cat: 'sash', type: 'balcony', center: [mx(10.95), 6.35],
+    poly: mk([[10.1,4.5],[11.8,4.5],[11.8,8.2],[10.1,8.2]])
+  });
+  rooms.push({
+    id: 'ac_shaft', name: '', cat: 'sash', type: 'shaft', center: [mx(10.95), 8.6],
+    poly: mk([[10.1,8.2],[11.8,8.2],[11.8,9.0],[10.1,9.0]])
+  });
+
+  // 4) Middle-Left & Center: 45° 돌출 사선 주방 + 식당 + 현관 앞 연결부
+  rooms.push({
+    id: 'kitchen', name: '사선 주방·식당', cat: 'kitchen', type: 'kitchen', center: [mx(2.4), 4.2],
+    poly: mk([[0.0,5.7],[-1.35,4.2],[0.15,2.7],[5.0,2.7],[5.0,1.4],[6.5,1.4],[6.5,5.7]])
+  });
+
+  // 5) Bottom-Right: 거실 (확장 시 5,300×4,500 / 비확장 시 3,600×4,500 + 발코니 1,700×4,500)
+  if (state.expanded) {
+    rooms.push({
+      id: 'living', name: '거실 (확장)', cat: 'lighting', type: 'living', center: [mx(9.15), 2.25],
+      poly: mk([[6.5,0.0],[11.8,0.0],[11.8,4.5],[6.5,4.5]])
+    });
+  } else {
+    rooms.push({
+      id: 'living', name: '거실', cat: 'lighting', type: 'living', center: [mx(8.3), 2.25],
+      poly: mk([[6.5,0.0],[10.1,0.0],[10.1,4.5],[6.5,4.5]])
+    });
+    rooms.push({
+      id: 'balc_living', name: '거실 발코니', cat: 'sash', type: 'balcony', center: [mx(10.95), 2.25],
+      poly: mk([[10.1,0.0],[11.8,0.0],[11.8,4.5],[10.1,4.5]])
+    });
+  }
+
+  // 6) Bottom-Center: 현관 (1,500×1,400)
+  rooms.push({
+    id: 'entry', name: '현관', cat: 'entry_tile', type: 'entry', center: [mx(5.75), 0.7],
+    poly: mk([[5.0,0.0],[6.5,0.0],[6.5,1.4],[5.0,1.4]])
+  });
+
+  // 7) Bottom-Left: 침실3 (3,300×2,700) + 좌측 하단 돌출 발코니/다용도실 (2,700+1,400)
+  rooms.push({
+    id: 'bed3', name: '침실3', cat: 'floor', type: 'room', center: [mx(3.35), 1.35],
+    poly: mk([[1.7,0.0],[5.0,0.0],[5.0,2.7],[1.7,2.7]])
+  });
+  rooms.push({
+    id: 'utility', name: '발코니(다용도)', cat: 'entry_tile', type: 'balcony', center: [mx(1.15), 0.75],
+    poly: mk([[0.15,2.7],[1.7,2.7],[1.7,-1.4],[0.7,-1.4],[0.7,1.5],[0.15,1.5]])
+  });
+
+  return rooms;
+}
+
+function addBox(list, x1, y1, z1, x2, y2, z2, topCol, sideColA, sideColB, strokeCol, W, H, bias = 0) {
+  const ax1 = Math.min(mx(x1), mx(x2)), ax2 = Math.max(mx(x1), mx(x2));
+  const az1 = Math.min(z1, z2), az2 = Math.max(z1, z2);
+  const cx = (ax1 + ax2) * 0.5, cy = (y1 + y2) * 0.5, cz = (az1 + az2) * 0.5;
+
+  const faces = [
+    { pts: [[ax1,y2,az1],[ax2,y2,az1],[ax2,y2,az2],[ax1,y2,az2]], c: [cx, y2, cz], n: [0, 1, 0], col: topCol, topBias: -0.05 },
+    { pts: [[ax1,y1,az1],[ax2,y1,az1],[ax2,y2,az1],[ax1,y2,az1]], c: [cx, cy, az1], n: [0, 0, -1], col: sideColA, topBias: 0 },
+    { pts: [[ax2,y1,az2],[ax1,y1,az2],[ax1,y2,az2],[ax2,y2,az2]], c: [cx, cy, az2], n: [0, 0, 1], col: shadeHex(sideColA, 0.94), topBias: 0 },
+    { pts: [[ax1,y1,az2],[ax1,y1,az1],[ax1,y2,az1],[ax1,y2,az2]], c: [ax1, cy, cz], n: [-1, 0, 0], col: sideColB, topBias: 0 },
+    { pts: [[ax2,y1,az1],[ax2,y1,az2],[ax2,y2,az2],[ax2,y2,az1]], c: [ax2, cy, cz], n: [1, 0, 0], col: shadeHex(sideColB, 0.92), topBias: 0 }
+  ];
+
+  for (const f of faces) {
+    if (!isFacingCamera(f.c[0], f.c[1], f.c[2], f.n[0], f.n[1], f.n[2])) continue;
+    const p2 = [];
+    let sumZ = 0, ok = true;
+    for (const p of f.pts) {
+      const pr = project(p[0], p[1], p[2], W, H);
+      if (!pr) { ok = false; break; }
+      p2.push(pr);
+      sumZ += pr.z;
+    }
+    if (!ok) continue;
+    list.push({ depth: sumZ / 4 + bias + f.topBias, pts: p2, fill: f.col, stroke: strokeCol, lineWidth: 0.65 });
+  }
+}
+
+function addWallSegment(list, x1, z1, x2, z2, height, thickness, colTop, colSide, strokeCol, W, H, opening = null, yBase = 0) {
+  const p1x = mx(x1), p2x = mx(x2);
+  const dx = p2x - p1x, dz = z2 - z1;
+  const len = Math.hypot(dx, dz);
+  if (len < 0.01) return;
+  const dirX = dx / len, dirZ = dz / len;
+  const unx = -dirZ, unz = dirX;
+  const nx = unx * (thickness * 0.5), nz = unz * (thickness * 0.5);
+
+  const pushSlab = (yBot, yTop, cTop, cSide, cStroke, t0 = 0, t1 = 1, alpha = 1) => {
+    const sx = p1x + dx * t0, sz = z1 + dz * t0;
+    const ex = p1x + dx * t1, ez = z1 + dz * t1;
+    const midX = (sx + ex) * 0.5, midZ = (sz + ez) * 0.5, midY = (yBot + yTop) * 0.5;
+    const corners = [[sx + nx, sz + nz], [ex + nx, ez + nz], [ex - nx, ez - nz], [sx - nx, sz - nz]];
+    const quads = [
+      { pts: [[corners[0][0],yTop,corners[0][1]],[corners[1][0],yTop,corners[1][1]],[corners[2][0],yTop,corners[2][1]],[corners[3][0],yTop,corners[3][1]]],
+        c: [midX, yTop, midZ], n: [0, 1, 0], fill: cTop, bias: -0.05 },
+      { pts: [[corners[0][0],yBot,corners[0][1]],[corners[1][0],yBot,corners[1][1]],[corners[1][0],yTop,corners[1][1]],[corners[0][0],yTop,corners[0][1]]],
+        c: [midX + nx, midY, midZ + nz], n: [unx, 0, unz], fill: cSide, bias: 0 },
+      { pts: [[corners[2][0],yBot,corners[2][1]],[corners[3][0],yBot,corners[3][1]],[corners[3][0],yTop,corners[3][1]],[corners[2][0],yTop,corners[2][1]]],
+        c: [midX - nx, midY, midZ - nz], n: [-unx, 0, -unz], fill: shadeHex(cSide, 0.93), bias: 0 },
+      { pts: [[corners[1][0],yBot,corners[1][1]],[corners[2][0],yBot,corners[2][1]],[corners[2][0],yTop,corners[2][1]],[corners[1][0],yTop,corners[1][1]]],
+        c: [ex, midY, ez], n: [dirX, 0, dirZ], fill: shadeHex(cSide, 0.87), bias: 0 },
+      { pts: [[corners[3][0],yBot,corners[3][1]],[corners[0][0],yBot,corners[0][1]],[corners[0][0],yTop,corners[0][1]],[corners[3][0],yTop,corners[3][1]]],
+        c: [sx, midY, sz], n: [-dirX, 0, -dirZ], fill: shadeHex(cSide, 0.87), bias: 0 }
+    ];
+    for (const q of quads) {
+      if (alpha >= 1 && !isFacingCamera(q.c[0], q.c[1], q.c[2], q.n[0], q.n[1], q.n[2])) continue;
+      const p2 = [];
+      let szSum = 0, ok = true;
+      for (const p of q.pts) {
+        const pr = project(p[0], p[1], p[2], W, H);
+        if (!pr) { ok = false; break; }
+        p2.push(pr);
+        szSum += pr.z;
+      }
+      if (!ok) continue;
+      list.push({ depth: szSum / 4 + q.bias, pts: p2, fill: q.fill, stroke: cStroke, lineWidth: 0.65, alpha });
+    }
+  };
+
+  if (!opening) {
+    pushSlab(yBase, height, colTop, colSide, strokeCol);
+    return;
+  }
+
+  const { t0, t1, y0, y1, type, frameCol, glassCol, glassAlpha } = opening;
+  if (t0 > 0.01) pushSlab(yBase, height, colTop, colSide, strokeCol, 0, t0);
+  if (t1 < 0.99) pushSlab(yBase, height, colTop, colSide, strokeCol, t1, 1);
+  if (y0 > yBase + 0.01) pushSlab(yBase, Math.min(y0, height), colTop, colSide, strokeCol, t0, t1);
+  if (y1 < height - 0.05) pushSlab(y1, height, colTop, colSide, strokeCol, t0, t1);
+
+  const topH = Math.min(y1, height);
+  if (topH > y0 + 0.08) {
+    if (type === 'window') {
+      pushSlab(y0, Math.min(y0 + 0.08, topH), frameCol, frameCol, 'rgba(0,0,0,0.2)', t0, t1);
+      if (topH > y0 + 0.16) {
+        pushSlab(topH - 0.07, topH, frameCol, frameCol, 'rgba(0,0,0,0.2)', t0, t1);
+        pushSlab(y0 + 0.07, topH - 0.07, glassCol, glassCol, frameCol, t0 + 0.02, t1 - 0.02, glassAlpha || 0.36);
+        const tm = (t0 + t1) * 0.5;
+        pushSlab(y0 + 0.05, topH - 0.05, frameCol, frameCol, 'rgba(0,0,0,0.18)', tm - 0.015, tm + 0.015);
+      }
+    } else if (type === 'door') {
+      pushSlab(yBase, topH, frameCol, frameCol, 'rgba(0,0,0,0.16)', t0, Math.min(t0 + 0.05, t1));
+      pushSlab(yBase, topH, frameCol, frameCol, 'rgba(0,0,0,0.16)', Math.max(t1 - 0.05, t0), t1);
+    }
+  }
+}
+
+function getFloorStyleForRoom(room, vis) {
+  const t = vis.tone;
+  if (room.type === 'shaft') return { base: '#94a3b8', line: '#64748b', pattern: 'cross' };
+  if (room.type === 'balcony') {
+    const clean = !vis.isBefore && state.enabled.entry_tile;
+    return { base: clean ? '#d9d5ce' : '#bcb5a9', line: clean ? '#c1bcb2' : '#9f988c', pattern: 'tile300' };
+  }
+  if (room.type === 'entry') {
+    if (vis.entryStyle === 'old_entry') return { base: '#9e9283', line: '#7e7366', pattern: 'tile300' };
+    if (vis.entryStyle === 'prem_door') return { base: '#dcd7cf', line: '#c5bfb5', pattern: 'tile1200' };
+    return { base: '#d4cfc7', line: '#bcb6ad', pattern: 'tile600' };
+  }
+  if (room.type === 'bath_main') {
+    if (vis.bathMainStyle === 'old_2003') return { base: '#d9c5b8', line: '#ba9f8e', pattern: 'tile300' };
+    if (vis.bathMainStyle === 'std') return { base: '#dedad3', line: '#c2bdb4', pattern: 'tile300' };
+    return { base: t.bathTile, line: t.bathGrout, pattern: 'tile600' };
+  }
+  if (room.type === 'bath_master') {
+    if (vis.bathMasterStyle === 'old_2003') return { base: '#d4c3b6', line: '#b59d8d', pattern: 'tile300' };
+    if (vis.bathMasterStyle === 'std') return { base: '#ddd9d2', line: '#c2bdb4', pattern: 'tile300' };
+    return { base: t.bathTile, line: t.bathGrout, pattern: 'tile600' };
+  }
+
+  const fs = vis.floorStyle;
+  if (fs === 'old_hardwood') return { base: '#a5673f', line: '#864e2c', pattern: 'narrow_wood' };
+  if (fs === 'vinyl_thin' || fs === 'vinyl_mid' || fs === 'vinyl_prem') {
+    return { base: fs === 'vinyl_prem' ? t.floorVinyl : t.floorVinylAlt, line: shadeHex(t.floorVinyl, 0.93), pattern: fs === 'vinyl_prem' ? 'stone_sheet' : 'sheet' };
+  }
+  if (fs === 'gangmaru') return { base: t.floorWood, line: t.floorWoodGrain, pattern: 'wide_wood' };
+  if (fs === 'porcelain') {
+    return (room.type === 'living' || room.type === 'kitchen')
+      ? { base: t.floorTile, line: t.floorTileGrout, pattern: 'tile600' }
+      : { base: t.floorWood, line: t.floorWoodGrain, pattern: 'wide_wood' };
+  }
+  if (fs === 'hardwood') return { base: shadeHex(t.floorWood, 0.95), line: shadeHex(t.floorWoodGrain, 0.88), pattern: 'wide_wood' };
+  return { base: t.floorVinyl, line: t.floorVinylAlt, pattern: 'sheet' };
+}
+
+function render3D() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) { requestAnimationFrame(render3D); return; }
+
+  if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+  }
+  const W = rect.width, H = rect.height;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // Snappy smooth camera interpolation
+  cam.yaw += (cam.tYaw - cam.yaw) * 0.24;
+  cam.pitch += (cam.tPitch - cam.pitch) * 0.24;
+  cam.dist += (cam.tDist - cam.dist) * 0.24;
+  cam.targetX += (cam.tTargetX - cam.targetX) * 0.24;
+  cam.targetY += (cam.tTargetY - cam.targetY) * 0.24;
+  cam.targetZ += (cam.tTargetZ - cam.targetZ) * 0.24;
+  activeBasis = getCameraBasis();
+
+  const cs = getComputedStyle(document.documentElement);
+  const bgCol = cs.getPropertyValue('--content').trim() || '#f4f4f6';
+  const fgCol = cs.getPropertyValue('--foreground').trim() || '#18181b';
+  const mutedCol = cs.getPropertyValue('--muted-foreground').trim() || '#71717a';
+  const primCol = cs.getPropertyValue('--primary').trim() || '#2563eb';
+  const isLight = document.documentElement.classList.contains('light') || (bgCol.startsWith('#f') || bgCol.startsWith('rgb(2'));
+
+  ctx.clearRect(0, 0, W, H);
+  const grad = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+  if (isLight) { grad.addColorStop(0, '#ffffff'); grad.addColorStop(1, '#e6ebf2'); }
+  else { grad.addColorStop(0, '#222630'); grad.addColorStop(1, '#12151c'); }
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  const vis = getVisualConfig();
+  const rooms = getRooms();
+
+  // 1) Draw Floor Slab Shadow & All Room Floors
+  roomScreenPolys = [];
+  for (const r of rooms) {
+    const projPts = r.poly.map(([x, z]) => project(x, 0, z, W, H)).filter(Boolean);
+    if (projPts.length < 3) continue;
+    if (r.name) roomScreenPolys.push({ room: r, pts: projPts });
+
+    // Subtle slab edge thickness under floor polygon
+    const botPts = r.poly.map(([x, z]) => project(x, -0.22, z, W, H)).filter(Boolean);
+    if (botPts.length === projPts.length) {
+      ctx.beginPath();
+      ctx.moveTo(botPts[0].x, botPts[0].y + 3);
+      for (let i = 1; i < botPts.length; i++) ctx.lineTo(botPts[i].x, botPts[i].y + 3);
+      ctx.closePath();
+      ctx.fillStyle = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(0, 0, 0, 0.35)';
+      ctx.fill();
+    }
+
+    const fStyle = getFloorStyleForRoom(r, vis);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(projPts[0].x, projPts[0].y);
+    for (let i = 1; i < projPts.length; i++) ctx.lineTo(projPts[i].x, projPts[i].y);
+    ctx.closePath();
+    ctx.fillStyle = fStyle.base;
+    ctx.fill();
+    ctx.clip();
+
+    ctx.strokeStyle = fStyle.line;
+    ctx.lineWidth = 0.7;
+
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const [x, z] of r.poly) {
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+    }
+
+    if (fStyle.pattern === 'cross') {
+      const p0 = project(minX, 0, minZ, W, H), p1 = project(maxX, 0, maxZ, W, H);
+      const p2 = project(maxX, 0, minZ, W, H), p3 = project(minX, 0, maxZ, W, H);
+      if (p0 && p1 && p2 && p3) {
+        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.moveTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.stroke();
+      }
+    } else if (fStyle.pattern === 'narrow_wood' || fStyle.pattern === 'wide_wood') {
+      const step = fStyle.pattern === 'narrow_wood' ? 0.22 : 0.42;
+      ctx.globalAlpha = fStyle.pattern === 'narrow_wood' ? 0.55 : 0.42;
+      for (let z = Math.floor(minZ / step) * step; z <= maxZ; z += step) {
+        const pA = project(minX, 0, z, W, H), pB = project(maxX, 0, z, W, H);
+        if (pA && pB) { ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke(); }
+      }
+      ctx.globalAlpha = 0.26;
+      const xStep = fStyle.pattern === 'narrow_wood' ? 1.1 : 1.7;
+      for (let x = minX + xStep; x < maxX; x += xStep) {
+        const pA = project(x, 0, minZ, W, H), pB = project(x, 0, maxZ, W, H);
+        if (pA && pB) { ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke(); }
+      }
+    } else if (fStyle.pattern === 'tile600' || fStyle.pattern === 'tile300' || fStyle.pattern === 'tile1200' || fStyle.pattern === 'stone_sheet') {
+      const step = fStyle.pattern === 'tile300' ? 0.40 : (fStyle.pattern === 'tile1200' ? 1.15 : (fStyle.pattern === 'stone_sheet' ? 1.05 : 0.62));
+      ctx.globalAlpha = fStyle.pattern === 'stone_sheet' ? 0.22 : 0.52;
+      for (let x = Math.floor(minX / step) * step; x <= maxX; x += step) {
+        const pA = project(x, 0, minZ, W, H), pB = project(x, 0, maxZ, W, H);
+        if (pA && pB) { ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke(); }
+      }
+      for (let z = Math.floor(minZ / step) * step; z <= maxZ; z += step) {
+        const pA = project(minX, 0, z, W, H), pB = project(maxX, 0, z, W, H);
+        if (pA && pB) { ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke(); }
+      }
+    }
+
+    if (state.hoveredRoom === r.id) {
+      ctx.globalAlpha = 0.16; ctx.fillStyle = primCol; ctx.fillRect(0, 0, W, H);
+    }
+
+    if ((r.id === 'living' || r.id === 'kitchen') && (vis.lightStyle === 'indirect' || vis.lightStyle === 'fan')) {
+      const cP = project(r.center[0], 0, r.center[1], W, H);
+      if (cP) {
+        ctx.globalAlpha = 0.20;
+        const lg = ctx.createRadialGradient(cP.x, cP.y, 4, cP.x, cP.y, 125);
+        lg.addColorStop(0, '#ffdfa0'); lg.addColorStop(1, 'rgba(255,223,160,0)');
+        ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    ctx.restore();
+    ctx.beginPath();
+    ctx.moveTo(projPts[0].x, projPts[0].y);
+    for (let i = 1; i < projPts.length; i++) ctx.lineTo(projPts[i].x, projPts[i].y);
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(0,0,0,0.09)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+  }
+
+  // 2) Collect 3D Walls & Furniture into Painter's Queue
+  const drawList = [];
+  const camPos = { x: activeBasis.ex, y: activeBasis.ey, z: activeBasis.ez };
+
+  const fullH = state.wallMode === 'low' ? 0.50 : 2.15;
+  const cutH  = state.wallMode === 'full' ? 2.15 : 0.45;
+  const intH  = state.wallMode === 'low' ? 0.45 : 1.75;
+
+  const hSouth = camPos.z < 4.5 ? cutH : fullH;
+  const hNorth = camPos.z > 4.5 ? cutH : fullH;
+  const hWest  = (state.mirror ? camPos.x > 5.9 : camPos.x < 5.9) ? cutH : fullH;
+  const hEast  = (state.mirror ? camPos.x < 5.9 : camPos.x > 5.9) ? cutH : fullH;
+
+  const wTop = isLight ? '#d5dbe5' : '#475569';
+  const wCol = vis.wallColor;
+  const wStroke = isLight ? 'rgba(30,41,59,0.22)' : 'rgba(255,255,255,0.16)';
+  const glassCol = vis.sashColor === '#6d4128' ? '#89a7b8' : '#bce3f8';
+  // Master glass visually shows frosted/patterned tint if NOT replaced!
+  const masterGlassCol = vis.clearMasterGlass ? '#bce3f8' : '#d6cbb8';
+  const masterGlassAlpha = vis.clearMasterGlass ? 0.34 : 0.72;
+
+  // --- EXTERIOR PERIMETER WALLS (Segmented per room for flawless sorting) ---
+  // Top North Wall (z = 9.0)
+  addWallSegment(drawList, 0.0, 9.0, 4.3, 9.0, hNorth, 0.18, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 4.3, 9.0, 6.5, 9.0, hNorth, 0.18, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 6.5, 9.0, 10.1, 9.0, hNorth, 0.18, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 10.1, 9.0, 11.8, 9.0, hNorth, 0.18, wTop, wCol, wStroke, W, H);
+
+  // Right Front Exterior Wall (x = 11.8, 전면 남향 채광창 9,000mm!)
+  addWallSegment(drawList, 11.8, 8.2, 11.8, 9.0, hEast, 0.16, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 11.8, 4.5, 11.8, 8.2, hEast, 0.16, wTop, wCol, wStroke, W, H,
+    { t0: 0.08, t1: 0.92, y0: 0.35, y1: 1.98, type: 'window', frameCol: vis.sashColor, glassCol });
+  addWallSegment(drawList, 11.8, 0.0, 11.8, 4.5, hEast, 0.16, wTop, wCol, wStroke, W, H,
+    { t0: 0.06, t1: 0.94, y0: 0.25, y1: 2.02, type: 'window', frameCol: vis.sashColor, glassCol });
+
+  // Bottom South Exterior Wall (거실 하단 + 현관 + 침실3 하단 + 좌측 하단 돌출 발코니)
+  addWallSegment(drawList, 6.5, 0.0, 11.8, 0.0, hSouth, 0.18, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 5.0, 0.0, 6.5, 0.0, hSouth, 0.18, wTop, wCol, wStroke, W, H,
+    { t0: 0.16, t1: 0.84, y0: 0, y1: 1.92, type: 'door', frameCol: '#475569' });
+  addWallSegment(drawList, 1.7, 0.0, 5.0, 0.0, hSouth, 0.18, wTop, wCol, wStroke, W, H);
+
+  // Bottom-Left Protruding Utility Balcony Perimeter
+  addWallSegment(drawList, 1.7, -1.4, 1.7, 0.0, hSouth, 0.14, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 0.7, -1.4, 1.7, -1.4, hSouth, 0.14, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 0.7, -1.4, 0.7, 1.5, hWest, 0.14, wTop, wCol, wStroke, W, H,
+    { t0: 0.15, t1: 0.85, y0: 0.55, y1: 1.85, type: 'window', frameCol: vis.sashColor, glassCol });
+  addWallSegment(drawList, 0.15, 1.5, 0.7, 1.5, hWest, 0.14, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 0.15, 1.5, 0.15, 2.7, hWest, 0.14, wTop, wCol, wStroke, W, H);
+
+  // ICONIC 45° PROTRUDING ANGLED KITCHEN BAY (서울숲 한신더휴 32~33평 핵심!)
+  addWallSegment(drawList, 0.15, 2.7, -1.35, 4.2, hWest, 0.18, wTop, wCol, wStroke, W, H,
+    { t0: 0.22, t1: 0.78, y0: 1.05, y1: 1.85, type: 'window', frameCol: vis.sashColor, glassCol });
+  addWallSegment(drawList, -1.35, 4.2, 0.0, 5.7, hWest, 0.18, wTop, wCol, wStroke, W, H);
+
+  // Top-Left 침실2 Exterior Window Wall
+  addWallSegment(drawList, 0.0, 5.7, 0.0, 9.0, hWest, 0.18, wTop, wCol, wStroke, W, H,
+    { t0: 0.14, t1: 0.86, y0: 0.42, y1: 1.95, type: 'window', frameCol: vis.sashColor, glassCol });
+
+  // --- INTERIOR WALLS & DOORS ---
+  // 침실2 <-> 주방/식당 (door at right)
+  addWallSegment(drawList, 0.0, 5.7, 4.3, 5.7, intH, 0.12, wTop, wCol, wStroke, W, H,
+    { t0: 0.76, t1: 0.96, y0: 0, y1: 1.65, type: 'door', frameCol: vis.woodColor });
+  // Optional 침실2 non-extended inner sash
+  if (!state.expanded) {
+    addWallSegment(drawList, 1.3, 5.7, 1.3, 9.0, intH, 0.10, wTop, wCol, wStroke, W, H,
+      { t0: 0.12, t1: 0.88, y0: 0.12, y1: 1.72, type: 'window', frameCol: vis.sashColor, glassCol });
+  }
+
+  // Bathroom Core Partitions
+  addWallSegment(drawList, 4.3, 5.7, 4.3, 9.0, intH, 0.12, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 5.0, 7.4, 5.0, 9.0, intH, 0.10, wTop, wCol, wStroke, W, H);
+  addWallSegment(drawList, 4.3, 7.4, 6.5, 7.4, intH, 0.12, wTop, wCol, wStroke, W, H);
+  // 거실욕실 하단 벽 + 문
+  addWallSegment(drawList, 4.3, 5.7, 6.5, 5.7, intH, 0.12, wTop, wCol, wStroke, W, H,
+    { t0: 0.42, t1: 0.78, y0: 0, y1: 1.65, type: 'door', frameCol: vis.woodColor });
+  // 안방 좌측 벽 (안방욕실 문 + 안방 출입문)
+  addWallSegment(drawList, 6.5, 7.4, 6.5, 9.0, intH, 0.12, wTop, wCol, wStroke, W, H,
+    { t0: 0.15, t1: 0.68, y0: 0, y1: 1.65, type: 'door', frameCol: vis.woodColor });
+  addWallSegment(drawList, 6.5, 4.5, 6.5, 7.4, intH, 0.12, wTop, wCol, wStroke, W, H,
+    { t0: 0.05, t1: 0.34, y0: 0, y1: 1.65, type: 'door', frameCol: vis.woodColor });
+
+  // 안방 <-> 거실 벽
+  addWallSegment(drawList, 6.5, 4.5, 10.1, 4.5, intH, 0.12, wTop, wCol, wStroke, W, H);
+  // 안방 <-> 안방 발코니 분합창 (★ 안방 유리 교체 시각화 대상!)
+  addWallSegment(drawList, 10.1, 4.5, 10.1, 8.2, intH, 0.12, wTop, wCol, wStroke, W, H,
+    { t0: 0.08, t1: 0.92, y0: 0.08, y1: 1.72, type: 'window', frameCol: vis.sashColor, glassCol: masterGlassCol, glassAlpha: masterGlassAlpha });
+  addWallSegment(drawList, 10.1, 8.2, 11.8, 8.2, intH, 0.12, wTop, wCol, wStroke, W, H);
+  // 거실 <-> 안방발코니 구분벽 (거실 확장 시 안방발코니 터닝도어)
+  addWallSegment(drawList, 10.1, 4.5, 11.8, 4.5, intH, 0.12, wTop, wCol, wStroke, W, H,
+    { t0: 0.25, t1: 0.78, y0: 0, y1: 1.68, type: 'door', frameCol: vis.sashColor });
+  // 비확장 시 거실 분합창
+  if (!state.expanded) {
+    addWallSegment(drawList, 10.1, 0.0, 10.1, 4.5, intH, 0.10, wTop, wCol, wStroke, W, H,
+      { t0: 0.08, t1: 0.92, y0: 0.08, y1: 1.72, type: 'window', frameCol: vis.sashColor, glassCol });
+  }
+
+  // 침실3 Walls
+  addWallSegment(drawList, 1.7, 0.0, 1.7, 2.7, intH, 0.12, wTop, wCol, wStroke, W, H,
+    { t0: 0.18, t1: 0.82, y0: 0.45, y1: 1.65, type: 'window', frameCol: vis.sashColor, glassCol });
+  addWallSegment(drawList, 1.7, 2.7, 5.0, 2.7, intH, 0.12, wTop, wCol, wStroke, W, H,
+    { t0: 0.70, t1: 0.95, y0: 0, y1: 1.65, type: 'door', frameCol: vis.woodColor });
+  addWallSegment(drawList, 5.0, 0.0, 5.0, 2.7, intH, 0.12, wTop, wCol, wStroke, W, H);
+  // 주방 <-> 좌측하단 발코니 터닝도어
+  addWallSegment(drawList, 0.15, 2.7, 1.7, 2.7, intH, 0.12, wTop, wCol, wStroke, W, H,
+    { t0: 0.42, t1: 0.90, y0: 0, y1: 1.65, type: 'door', frameCol: vis.sashColor });
+
+  // 현관 우측 파티션 (현관 <-> 거실) + 선택형 중문!
+  addWallSegment(drawList, 6.5, 0.0, 6.5, 1.4, intH, 0.12, wTop, wCol, wStroke, W, H);
+  if (vis.entryStyle === 'slim_door' || vis.entryStyle === 'prem_door') {
+    const midCol = vis.entryStyle === 'prem_door' ? '#bfa37e' : '#334155';
+    addWallSegment(drawList, 5.0, 1.4, 6.5, 1.4, Math.min(intH, 1.72), 0.06, midCol, midCol, 'rgba(0,0,0,0.2)', W, H,
+      { t0: 0.06, t1: 0.94, y0: 0.04, y1: 1.68, type: 'window', frameCol: midCol, glassCol: '#d7eef9' });
+  }
+
+  // --- 3D FURNITURE & FIXTURES MATCHING EXACT BLUEPRINT ---
+
+  // 1) 45° ANGLED KITCHEN COUNTERS (Cooktop upper-left 45° + Sink lower-left 45°!)
+  const kCab = vis.kitchenStyle === 'old_4yr' ? '#dcd8d0' : vis.tone.cabinet;
+  const kTop = (vis.kitchenStyle === 'film_top' || vis.kitchenStyle === 'new_pet' || vis.kitchenStyle === 'new_island') ? '#fafaf8' : '#e4e0d8';
+  // Upper-left 45° cooktop wing (offset inward from (-1.35,4.2) -> (0.0,5.7))
+  addWallSegment(drawList, -0.92, 4.22, 0.18, 5.38, 0.84, 0.62, kTop, kCab, 'rgba(0,0,0,0.18)', W, H);
+  // Cooktop glass slab
+  addWallSegment(drawList, -0.58, 4.58, -0.05, 5.14, 0.87, 0.40, '#1e293b', '#0f172a', 'rgba(255,255,255,0.2)', W, H, null, 0.84);
+  // Lower-left 45° sink wing (offset inward from (-1.35,4.2) -> (0.15,2.7))
+  addWallSegment(drawList, -0.92, 4.18, 0.25, 3.00, 0.84, 0.62, kTop, kCab, 'rgba(0,0,0,0.18)', W, H);
+  // Sink basin
+  addWallSegment(drawList, -0.55, 3.80, 0.02, 3.24, 0.87, 0.38, vis.kitchenStyle === 'old_4yr' ? '#94a3b8' : '#cbd5e1', '#64748b', 'rgba(0,0,0,0.25)', W, H, null, 0.84);
+  // Small X duct box at corner of kitchen & lower balcony
+  addBox(drawList, 0.20, 0.02, 2.76, 0.78, 1.72, 3.30, wTop, wCol, shadeHex(wCol, 0.92), wStroke, W, H);
+  // Refrigerator tall cabinet along 침실2 wall (x=1.5..2.9, z=5.0..5.6)
+  const fridgeCol = vis.kitchenStyle === 'old_4yr' ? '#cbd5e1' : '#ece9e2';
+  addBox(drawList, 1.35, 0.02, 4.98, 2.85, 1.72, 5.62, shadeHex(fridgeCol, 1.02), fridgeCol, shadeHex(fridgeCol, 0.90), 'rgba(0,0,0,0.18)', W, H);
+
+  // Dining Table / Island in Central Kitchen-Dining Space
+  if (vis.kitchenStyle === 'new_island') {
+    addBox(drawList, 1.45, 0.02, 3.55, 3.10, 0.85, 4.35, '#fafaf8', vis.tone.cabinet, shadeHex(vis.tone.cabinet, 0.9), 'rgba(0,0,0,0.18)', W, H);
+    addBox(drawList, 3.35, 0.02, 3.45, 4.75, 0.72, 4.40, '#ede8df', '#d7cfc2', '#c8bfb0', 'rgba(0,0,0,0.15)', W, H);
+  } else {
+    addBox(drawList, 2.25, 0.66, 3.35, 3.85, 0.73, 4.30, vis.isBefore ? '#8c5a38' : '#e8dfd1', '#c7b8a3', '#b8a892', 'rgba(0,0,0,0.16)', W, H);
+    addBox(drawList, 2.45, 0.02, 3.00, 2.85, 0.44, 3.32, '#d6cfc4', '#b8b0a3', '#a8a093', 'rgba(0,0,0,0.12)', W, H);
+    addBox(drawList, 3.20, 0.02, 3.00, 3.60, 0.44, 3.32, '#d6cfc4', '#b8b0a3', '#a8a093', 'rgba(0,0,0,0.12)', W, H);
+    addBox(drawList, 2.45, 0.02, 4.32, 2.85, 0.44, 4.64, '#d6cfc4', '#b8b0a3', '#a8a093', 'rgba(0,0,0,0.12)', W, H);
+    addBox(drawList, 3.20, 0.02, 4.32, 3.60, 0.44, 4.64, '#d6cfc4', '#b8b0a3', '#a8a093', 'rgba(0,0,0,0.12)', W, H);
+  }
+
+  // 2) LIVING ROOM (거실, bottom-right: Woven Rug + Sofa + Cushions + Coffee Table + TV + Corner Plant)
+  const sofaCol = vis.isBefore ? '#7c5d48' : '#ece8e1';
+  // Soft woven rug under coffee table
+  addBox(drawList, 7.10, 0.005, 1.25, 10.15, 0.025, 3.35, vis.isBefore ? '#c4b099' : '#f0ece4', '#dcd5c9', '#d4cdc0', 'rgba(0,0,0,0.06)', W, H);
+  // Modular Sofa + Backrest + Throw Cushions
+  addBox(drawList, 7.15, 0.02, 0.20, 10.10, 0.42, 1.05, sofaCol, shadeHex(sofaCol, 0.9), shadeHex(sofaCol, 0.84), 'rgba(0,0,0,0.14)', W, H);
+  addBox(drawList, 7.15, 0.42, 0.20, 10.10, 0.78, 0.48, shadeHex(sofaCol, 0.96), shadeHex(sofaCol, 0.88), shadeHex(sofaCol, 0.82), 'rgba(0,0,0,0.14)', W, H);
+  addBox(drawList, 9.20, 0.02, 1.05, 10.10, 0.40, 1.72, sofaCol, shadeHex(sofaCol, 0.9), shadeHex(sofaCol, 0.84), 'rgba(0,0,0,0.14)', W, H);
+  addBox(drawList, 7.42, 0.42, 0.48, 7.82, 0.68, 0.68, '#d4b89c', '#c2a588', '#b5977a', 'rgba(0,0,0,0.12)', W, H);
+  addBox(drawList, 9.45, 0.42, 0.48, 9.85, 0.68, 0.68, '#b8c4b8', '#a3b0a3', '#96a396', 'rgba(0,0,0,0.12)', W, H);
+  // Coffee table
+  addBox(drawList, 7.90, 0.03, 1.85, 9.05, 0.34, 2.75, '#f6f3ee', '#dcd4c8', '#cec5b8', 'rgba(0,0,0,0.14)', W, H);
+  // Sculptural Indoor Planter in sunlit living corner
+  if (state.expanded) {
+    addBox(drawList, 10.95, 0.02, 3.65, 11.45, 0.45, 4.15, '#e8e2d8', '#d6cfc3', '#c8c0b4', 'rgba(0,0,0,0.14)', W, H);
+    addBox(drawList, 11.00, 0.45, 3.70, 11.40, 1.08, 4.10, '#6e8c68', '#5b7855', '#4e6949', 'rgba(0,0,0,0.14)', W, H);
+  }
+  // TV Console & TV along 안방 wall (z=3.92..4.40)
+  const tvCabCol = vis.isBefore ? '#683b22' : vis.tone.cabinet;
+  addBox(drawList, 7.35, 0.08, 3.92, 9.75, 0.44, 4.40, tvCabCol, shadeHex(tvCabCol, 0.9), shadeHex(tvCabCol, 0.84), 'rgba(0,0,0,0.16)', W, H);
+  addBox(drawList, 7.70, 0.62, 4.30, 9.40, 1.48, 4.38, '#1e293b', '#0f172a', '#1e293b', 'rgba(255,255,255,0.15)', W, H);
+
+  // 3) MASTER BEDROOM (안방, x=6.5..10.1, z=4.5..9.0) with Pillows & Bedding Fold
+  addBox(drawList, 7.65, 0.02, 5.45, 9.55, 0.44, 7.25, '#f6f5f2', '#ded9d0', '#d1cbc0', 'rgba(0,0,0,0.14)', W, H);
+  addBox(drawList, 7.65, 0.44, 5.45, 9.55, 0.47, 6.42, vis.isBefore ? '#b89b82' : '#e6dfd3', '#d6cfc2', '#c8c0b2', 'rgba(0,0,0,0.08)', W, H);
+  addBox(drawList, 7.82, 0.44, 6.58, 8.52, 0.56, 6.95, '#ffffff', '#e8e5df', '#dcd8d0', 'rgba(0,0,0,0.10)', W, H);
+  addBox(drawList, 8.68, 0.44, 6.58, 9.38, 0.56, 6.95, '#ffffff', '#e8e5df', '#dcd8d0', 'rgba(0,0,0,0.10)', W, H);
+  addBox(drawList, 7.65, 0.44, 6.96, 9.55, 0.94, 7.25, vis.isBefore ? '#6e4228' : '#d8d0c3', '#bfb6a8', '#b0a799', 'rgba(0,0,0,0.14)', W, H);
+  // Master Built-in Wardrobe along North wall (z=8.25..8.88)
+  if (vis.furnStyle === 'master' || vis.furnStyle === 'two' || vis.furnStyle === 'all') {
+    addBox(drawList, 6.72, 0.02, 8.26, 9.95, 1.72, 8.88, vis.tone.cabinet, shadeHex(vis.tone.cabinet, 0.94), shadeHex(vis.tone.cabinet, 0.89), 'rgba(0,0,0,0.16)', W, H);
+  }
+
+  // 4) BEDROOM 2 (침실2, top-left)
+  addBox(drawList, 1.45, 0.02, 7.30, 3.15, 0.40, 8.75, '#eef2f6', '#d8dee6', '#cbd2dc', 'rgba(0,0,0,0.14)', W, H);
+  addBox(drawList, 0.25, 0.02, 5.95, 1.15, 0.72, 7.10, '#efeae1', '#d8d0c3', '#c8bfb2', 'rgba(0,0,0,0.14)', W, H);
+  if (vis.furnStyle === 'two' || vis.furnStyle === 'all') {
+    addBox(drawList, 3.55, 0.02, 6.75, 4.18, 1.72, 8.85, vis.tone.cabinet, shadeHex(vis.tone.cabinet, 0.94), shadeHex(vis.tone.cabinet, 0.88), 'rgba(0,0,0,0.16)', W, H);
+  }
+
+  // 5) BEDROOM 3 (침실3, bottom-left x=1.7..5.0, z=0..2.7)
+  addBox(drawList, 1.90, 0.02, 0.22, 3.55, 0.40, 1.45, '#f2efe9', '#dbd5ca', '#cec7bb', 'rgba(0,0,0,0.14)', W, H);
+  addBox(drawList, 3.75, 0.02, 0.20, 4.82, 0.72, 0.88, '#ede8df', '#d7cfc2', '#c7bfb2', 'rgba(0,0,0,0.14)', W, H);
+  if (vis.furnStyle === 'all') {
+    addBox(drawList, 1.85, 0.02, 1.98, 3.60, 1.70, 2.58, vis.tone.cabinet, shadeHex(vis.tone.cabinet, 0.94), shadeHex(vis.tone.cabinet, 0.88), 'rgba(0,0,0,0.16)', W, H);
+  }
+
+  // 6) UTILITY BALCONY Washer/Dryer (좌측 하단 발코니)
+  addBox(drawList, 0.80, 0.02, -1.25, 1.56, 1.48, -0.45, '#f8fafc', '#e2e8f0', '#cbd5e1', 'rgba(0,0,0,0.18)', W, H);
+
+  // 7) PUBLIC BATHROOM (거실 욕실, x=4.3..6.5, z=5.7..7.4): Bathtub on LEFT, Sink middle, Toilet right!
+  const bmCol = vis.bathMainStyle === 'hotel' ? vis.tone.bathTile : '#f8fafc';
+  addBox(drawList, 4.38, 0.02, 5.80, 5.05, 0.48, 7.30, bmCol, shadeHex(bmCol, 0.92), shadeHex(bmCol, 0.86), 'rgba(0,0,0,0.18)', W, H);
+  if (vis.bathMainStyle === 'porcelain' || vis.bathMainStyle === 'hotel') {
+    addWallSegment(drawList, 5.06, 6.50, 5.06, 7.30, 1.62, 0.03, '#bae6fd', '#bae6fd', '#38bdf8', W, H);
+  }
+  addBox(drawList, 5.25, 0.25, 6.82, 5.82, 0.76, 7.32, '#ffffff', '#e2e8f0', '#cbd5e1', 'rgba(0,0,0,0.16)', W, H);
+  addBox(drawList, 5.95, 0.02, 6.80, 6.38, 0.42, 7.30, '#ffffff', '#e2e8f0', '#cbd5e1', 'rgba(0,0,0,0.16)', W, H);
+
+  // 8) MASTER BATHROOM (안방 욕실, x=5.0..6.5, z=7.4..9.0)
+  addBox(drawList, 5.08, 0.25, 7.50, 5.58, 0.76, 8.15, '#ffffff', '#e2e8f0', '#cbd5e1', 'rgba(0,0,0,0.16)', W, H);
+  addBox(drawList, 5.10, 0.02, 8.32, 5.56, 0.42, 8.85, '#ffffff', '#e2e8f0', '#cbd5e1', 'rgba(0,0,0,0.16)', W, H);
+  if (vis.bathMasterStyle === 'porcelain' || vis.bathMasterStyle === 'hotel') {
+    addWallSegment(drawList, 5.75, 8.20, 5.75, 8.92, 1.62, 0.03, '#bae6fd', '#bae6fd', '#38bdf8', W, H);
+  }
+
+  // 9) ENTRY SHOE CABINET (현관 신발장, x=5.0..6.5, z=0..1.4)
+  const shoeCol = vis.entryStyle === 'old_entry' ? '#6d4128' : vis.tone.cabinet;
+  const shoeFloat = vis.entryStyle === 'old_entry' ? 0.02 : 0.18;
+  addBox(drawList, 5.08, shoeFloat, 0.14, 5.44, 1.70, 1.32, shoeCol, shadeHex(shoeCol, 0.93), shadeHex(shoeCol, 0.87), 'rgba(0,0,0,0.16)', W, H);
+
+  // Sort Painter's Algorithm (Far to Near: largest camZ first!)
+  drawList.sort((a, b) => b.depth - a.depth);
+
+  for (const item of drawList) {
+    ctx.save();
+    if (item.alpha !== undefined && item.alpha < 1) ctx.globalAlpha = item.alpha;
+    ctx.beginPath();
+    ctx.moveTo(item.pts[0].x, item.pts[0].y);
+    for (let i = 1; i < item.pts.length; i++) ctx.lineTo(item.pts[i].x, item.pts[i].y);
+    ctx.closePath();
+    ctx.fillStyle = item.fill;
+    ctx.fill();
+    if (item.stroke) {
+      ctx.strokeStyle = item.stroke;
+      ctx.lineWidth = item.lineWidth || 0.7;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 3) Ceiling Overlays (Entry Underglow, COB Downlights, Ceiling Fan, System AC)
+  if (vis.entryStyle === 'slim_door' || vis.entryStyle === 'prem_door') {
+    const pA = project(mx(5.45), 0.05, 0.18, W, H), pB = project(mx(5.45), 0.05, 1.28, W, H);
+    if (pA && pB) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 206, 115, 0.9)'; ctx.lineWidth = 4;
+      ctx.shadowColor = '#ffb74d'; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  if (vis.lightStyle === 'indirect' || vis.lightStyle === 'fan') {
+    const downlights = [[7.5,1.4],[9.5,1.4],[7.5,3.2],[9.5,3.2],[5.5,4.1],[3.2,4.1],[1.4,4.1]];
+    for (const [lx, lz] of downlights) {
+      const lp = project(mx(lx), 2.05, lz, W, H);
+      if (!lp) continue;
+      ctx.save();
+      const rg = ctx.createRadialGradient(lp.x, lp.y, 1, lp.x, lp.y, 13);
+      rg.addColorStop(0, 'rgba(255, 232, 165, 0.95)');
+      rg.addColorStop(0.5, 'rgba(255, 209, 102, 0.35)');
+      rg.addColorStop(1, 'rgba(255, 209, 102, 0)');
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(lp.x, lp.y, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff9e6';
+      ctx.beginPath(); ctx.arc(lp.x, lp.y, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  if (vis.lightStyle === 'fan') {
+    fanAngle += 0.03;
+    const fc = project(mx(8.6), 2.00, 2.25, W, H);
+    if (fc) {
+      ctx.save();
+      for (let b = 0; b < 3; b++) {
+        const a = fanAngle + (b * Math.PI * 2) / 3;
+        const bp = project(mx(8.6) + Math.cos(a) * 0.65, 2.00, 2.25 + Math.sin(a) * 0.65, W, H);
+        if (bp) {
+          ctx.beginPath(); ctx.moveTo(fc.x, fc.y); ctx.lineTo(bp.x, bp.y);
+          ctx.lineWidth = 4; ctx.strokeStyle = '#f8fafc'; ctx.stroke();
+          ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(15,23,42,0.28)'; ctx.stroke();
+        }
+      }
+      ctx.beginPath(); ctx.arc(fc.x, fc.y, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#e2e8f0'; ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  if (vis.acStyle === 'ac2' || vis.acStyle === 'ac4') {
+    const units = vis.acStyle === 'ac4'
+      ? [[11.1, 2.25], [9.5, 6.4], [0.55, 7.35], [2.35, 0.55]]
+      : [[11.1, 2.25], [9.5, 6.4]];
+    for (const [ax, az] of units) {
+      const p1 = project(mx(ax - 0.18), 2.06, az - 0.50, W, H);
+      const p2 = project(mx(ax + 0.18), 2.06, az - 0.50, W, H);
+      const p3 = project(mx(ax + 0.18), 2.06, az + 0.50, W, H);
+      const p4 = project(mx(ax - 0.18), 2.06, az + 0.50, W, H);
+      if (p1 && p2 && p3 && p4) {
+        ctx.save();
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.closePath();
+        ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.2;
+        ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
+  // 4) Room Labels
+  if (state.showLabels) {
+    ctx.save();
+    ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const r of rooms) {
+      if (!r.name) continue;
+      const p = project(r.center[0], 0.12, r.center[1], W, H);
+      if (!p) continue;
+      const tw = ctx.measureText(r.name).width + 12, th = 20;
+      const rx = p.x - tw / 2, ry = p.y - th / 2, rad = 6;
+      ctx.fillStyle = state.hoveredRoom === r.id ? primCol : (isLight ? 'rgba(255,255,255,0.86)' : 'rgba(15,23,42,0.80)');
+      ctx.strokeStyle = state.hoveredRoom === r.id ? primCol : 'rgba(148,163,184,0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(rx + rad, ry); ctx.lineTo(rx + tw - rad, ry); ctx.quadraticCurveTo(rx + tw, ry, rx + tw, ry + rad);
+      ctx.lineTo(rx + tw, ry + th - rad); ctx.quadraticCurveTo(rx + tw, ry + th, rx + tw - rad, ry + th);
+      ctx.lineTo(rx + rad, ry + th); ctx.quadraticCurveTo(rx, ry + th, rx, ry + th - rad);
+      ctx.lineTo(rx, ry + rad); ctx.quadraticCurveTo(rx, ry, rx + rad, ry);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = state.hoveredRoom === r.id ? '#ffffff' : fgCol;
+      ctx.fillText(r.name, p.x, p.y + 0.5);
+    }
+    ctx.restore();
+  }
+
+  // Front 채광 Direction Label (Right side = 거실/안방 전면 발코니 방향)
+  const frontP = project(mx(12.6), 0, 4.5, W, H);
+  if (frontP) {
+    ctx.save();
+    ctx.font = '600 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = mutedCol;
+    ctx.fillText('▶ 전면 채광', frontP.x, frontP.y);
+    ctx.restore();
+  }
+
+  requestAnimationFrame(render3D);
+}
+
+function pointInPoly(px, py, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const xi = pts[i].x, yi = pts[i].y, xj = pts[j].x, yj = pts[j].y;
+    const intersect = ((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / ((yj - yi) || 0.0001) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+// ============================================================================
+// 4. COLLAPSIBLE BIG-SECTION ACCORDION UI
+// ============================================================================
+function fmt(n) { return n.toLocaleString('ko-KR'); }
+
+let lastRenderedCost = null;
+
+function renderSections() {
+  const list = document.getElementById('sectionList');
+  list.innerHTML = '';
+
+  for (const cat of CATEGORIES) {
+    const isOn = state.enabled[cat.id];
+    const isOpen = !!state.openSections[cat.id];
+    const costInfo = getCategoryCost(cat);
+
+    const card = document.createElement('div');
+    card.id = `card-${cat.id}`;
+    card.className = `studio-card rounded-2xl overflow-hidden ${
+      isOpen ? 'border-[var(--primary)]/70' : (isOn ? '' : 'opacity-70')
+    }`;
+
+    // Summary Row (Switch + Title + Current Choice + Cost + Expand Chevron)
+    const row = document.createElement('div');
+    row.className = 'flex items-center justify-between gap-2.5 px-4 py-3 cursor-pointer select-none hover:bg-[var(--content)]/45 transition';
+
+    const leftPart = document.createElement('div');
+    leftPart.className = 'flex items-center gap-3 min-w-0 flex-1';
+
+    const sw = document.createElement('button');
+    sw.type = 'button';
+    sw.role = 'switch';
+    sw.setAttribute('aria-checked', String(isOn));
+    sw.setAttribute('aria-label', `${cat.name} 켜기/끄기`);
+    sw.className = 'remodel-switch';
+    sw.addEventListener('click', (e) => {
+      e.stopPropagation();
+      state.enabled[cat.id] = !state.enabled[cat.id];
+      state.preset = 'custom';
+      updateAll();
+    });
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'min-w-0 flex-1';
+    titleWrap.innerHTML = `
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full shrink-0" style="background:var(${cat.colorVar})"></span>
+        <span class="text-sm font-bold tracking-tight text-[var(--foreground)] truncate">${cat.name}</span>
+      </div>
+      <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 pl-4">
+        ${isOn ? costInfo.opt.label : '미시공 (기존 유지)'}
+      </div>
+    `;
+
+    leftPart.appendChild(sw);
+    leftPart.appendChild(titleWrap);
+
+    const rightPart = document.createElement('div');
+    rightPart.className = 'flex items-center gap-2 shrink-0';
+    rightPart.innerHTML = `
+      <div class="text-right">
+        <div class="font-mono tabular-nums text-sm font-extrabold ${isOn ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">
+          ${isOn ? `${fmt(costInfo.total)}만원` : '0원'}
+        </div>
+        ${isOn && cat.id === 'floor' ? `<div class="text-[11px] text-[var(--muted-foreground)] font-mono tabular-nums">철거 ${costInfo.demo + costInfo.extra}만 포함</div>` : ''}
+      </div>
+      <svg class="chev ${isOpen ? 'open' : ''} w-4 h-4 text-[var(--muted-foreground)]" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+      </svg>
+    `;
+
+    row.appendChild(leftPart);
+    row.appendChild(rightPart);
+    row.addEventListener('click', () => {
+      state.openSections[cat.id] = !state.openSections[cat.id];
+      renderSections();
+      updateToggleAllBtn();
+    });
+    card.appendChild(row);
+
+    // Expandable Detailed Options Drawer
+    if (isOpen) {
+      const body = document.createElement('div');
+      body.className = 'drawer-anim px-4 pb-4 pt-2.5 border-t border-[var(--card-border)] space-y-2.5 bg-[var(--content)]/30';
+
+      if (!isOn) {
+        const offBanner = document.createElement('div');
+        offBanner.className = 'text-xs px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]';
+        offBanner.textContent = '현재 미시공 상태입니다. 아래 옵션을 누르면 자동으로 켜집니다.';
+        body.appendChild(offBanner);
+      }
+
+      const hint = document.createElement('p');
+      hint.className = 'text-xs text-[var(--muted-foreground)] leading-relaxed';
+      hint.textContent = cat.hint;
+      body.appendChild(hint);
+
+      const grid = document.createElement('div');
+      grid.className = 'space-y-1.5';
+
+      for (const opt of cat.options) {
+        const isSel = isOn && state.selected[cat.id] === opt.id;
+        const optEl = document.createElement('button');
+        optEl.type = 'button';
+        optEl.className = `opt-card w-full text-left rounded-xl px-3 py-2.5 flex items-start justify-between gap-2.5 cursor-pointer ${isSel ? 'selected' : ''}`;
+        const optDisplayPrice = opt.demoPrice ? `${fmt(opt.price)}만 (+철거 ${opt.demoPrice}만)` : `${fmt(opt.price)}만원`;
+        optEl.innerHTML = `
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span class="radio-dot"></span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold text-[var(--foreground)]">${opt.label}</span>
+                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${opt.tag}</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">${opt.sub}</div>
+            </div>
+          </div>
+          <div class="font-mono tabular-nums text-xs font-bold ${isSel ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'} shrink-0 pt-0.5">
+            ${optDisplayPrice}
+          </div>
+        `;
+        optEl.addEventListener('click', () => {
+          state.enabled[cat.id] = true;
+          state.selected[cat.id] = opt.id;
+          state.preset = 'custom';
+          updateAll();
+        });
+        grid.appendChild(optEl);
+      }
+      body.appendChild(grid);
+
+      if (cat.hasFloorExtras && isOn && costInfo.opt.isVinyl) {
+        const lvlBox = document.createElement('label');
+        lvlBox.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--content)] border border-[var(--warning)]/45 cursor-pointer text-xs mt-1';
+        lvlBox.innerHTML = `
+          <div>
+            <div class="font-semibold text-[var(--foreground)]">원목마루 철거 후 바닥 평탄화/보수 (권장)</div>
+            <div class="text-[var(--muted-foreground)]">장판은 굴곡이 그대로 비쳐 20년차 구축 밑작업이 필수입니다.</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-mono tabular-nums font-bold text-[var(--warning)]">+45만</span>
+            <input type="checkbox" ${state.floorLeveling ? 'checked' : ''} class="accent-[var(--primary)] w-4 h-4 cursor-pointer" />
+          </div>
+        `;
+        lvlBox.querySelector('input').addEventListener('change', (e) => {
+          state.floorLeveling = e.target.checked;
+          updateAll();
+        });
+        body.appendChild(lvlBox);
+      }
+
+      card.appendChild(body);
+    }
+
+    list.appendChild(card);
+  }
+}
+
+function updateToggleAllBtn() {
+  const anyOpen = CATEGORIES.some(c => state.openSections[c.id]);
+  document.getElementById('btnToggleAll').textContent = anyOpen ? '모두 접기' : '모두 펼치기';
+}
+
+function renderSummaryAndCharts() {
+  const est = calculateEstimate();
+
+  // Floating Top Total Bar with subtle pop animation on change
+  const costEl = document.getElementById('totalCostNum');
+  costEl.textContent = fmt(est.grandTotal);
+  if (lastRenderedCost !== null && lastRenderedCost !== est.grandTotal) {
+    costEl.classList.remove('cost-pop');
+    void costEl.offsetWidth;
+    costEl.classList.add('cost-pop');
+  }
+  lastRenderedCost = est.grandTotal;
+
+  document.getElementById('totalCostRange').textContent = est.grandTotal > 0 ? `(±7%: ${fmt(est.lowRange)}~${fmt(est.highRange)}만)` : '';
+  document.getElementById('perPyeongCost').textContent = `${fmt(est.perPyeong)}만`;
+  document.getElementById('estWeeks').textContent = est.estWeeks > 0 ? `약 ${est.estWeeks}주` : '0주';
+  document.getElementById('withReserveCost').textContent = `${fmt(est.withReserve)}만원`;
+  document.getElementById('vatBadge').textContent = state.includeVat ? 'VAT 포함' : 'VAT 별도';
+  document.getElementById('floatModeLabel').textContent = `${state.contractMode === 'turnkey' ? '턴키(+10%)' : '반셀프(0%)'} · ${state.includeVat ? 'VAT 포함' : 'VAT 별도'}`;
+  document.getElementById('floatActiveCount').textContent = `${est.activeCount}/${CATEGORIES.length}`;
+
+  // Common + Management summary row
+  const commonAndMgmt = est.commonTotal + est.mgmtFee;
+  document.getElementById('commonCostBadge').textContent = `${fmt(commonAndMgmt)}만원`;
+  const cParts = [];
+  if (est.commonBase > 0) cParts.push(`보양·폐기물 ${est.commonBase}만`);
+  if (est.cleanCost > 0) cParts.push(`입주청소 50만`);
+  if (est.pipeCost > 0) cParts.push(`배관/분배기 75만`);
+  if (est.mgmtFee > 0) cParts.push(`턴키 감리(10%) ${est.mgmtFee}만`);
+  document.getElementById('commonSummaryLine').textContent = cParts.length ? cParts.join(' · ') : '선택된 공통공사 없음';
+  document.getElementById('commonAutoDesc').textContent = est.activeCount > 0
+    ? `현재 ${est.activeCount}개 공정 기준 보양·폐기물·자재양중 ${fmt(est.commonBase)}만원${est.mgmtFee > 0 ? ` + 턴키 현장감리·공과잡비(10%) ${fmt(est.mgmtFee)}만원` : ' (반셀프/직영 감리비 0원)'}이 자동 반영됩니다.`
+    : '공정 스위치를 켜면 보양·폐기물·감리비가 자동 산출됩니다.';
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.preset === state.preset);
+  });
+
+  // 3D Bottom Spec Strip
+  const getShort = (id, fb) => state.enabled[id]
+    ? (CATEGORIES.find(c => c.id === id).options.find(o => o.id === state.selected[id])?.label || fb)
+    : fb;
+  document.getElementById('specSummaryBar').innerHTML = [
+    `<span><strong class="text-[var(--foreground)]">샷시:</strong> ${getShort('sash', '기존 유지')}</span>`,
+    `<span><strong class="text-[var(--foreground)]">주방:</strong> ${getShort('kitchen', '4년차 유지')}</span>`,
+    `<span><strong class="text-[var(--foreground)]">바닥:</strong> ${getShort('floor', '기존 원목마루')}</span>`
+  ].join('<span class="opacity-30">|</span>');
+
+  // Segmented Stacked Cost Bar
+  const groupColors = {
+    '창호·필름': 'var(--chart-1)', '주방': 'var(--chart-2)', '바닥·철거': 'var(--chart-3)',
+    '도배·목공': 'var(--chart-4)', '욕실': 'var(--chart-5)', '전기·기타': 'var(--chart-6)',
+    '공통·설비': 'var(--muted-foreground)', '감리·공과잡비': 'var(--border)'
+  };
+  const bar = document.getElementById('stackedBar');
+  const legend = document.getElementById('barLegend');
+  bar.innerHTML = '';
+  legend.innerHTML = '';
+  const preVatTotal = est.directSum + est.mgmtFee;
+
+  if (preVatTotal === 0) {
+    legend.innerHTML = '<span class="text-[var(--muted-foreground)]">오른쪽 스위치를 켜면 섹션별 비용 비중이 표시됩니다.</span>';
+  } else {
+    for (const [grp, val] of Object.entries(est.groupTotals)) {
+      if (val <= 0) continue;
+      const pct = (val / preVatTotal) * 100;
+      const seg = document.createElement('div');
+      seg.className = 'h-full rounded-full transition-all duration-300';
+      seg.style.width = `${pct}%`;
+      seg.style.background = groupColors[grp] || 'var(--primary)';
+      seg.title = `${grp}: ${fmt(val)}만원 (${pct.toFixed(1)}%)`;
+      bar.appendChild(seg);
+
+      const leg = document.createElement('div');
+      leg.className = 'inline-flex items-center gap-1.5 shrink-0';
+      leg.innerHTML = `
+        <span class="w-2 h-2 rounded-full shrink-0" style="background:${groupColors[grp]}"></span>
+        <span class="text-[var(--muted-foreground)]">${grp}</span>
+        <span class="font-mono tabular-nums font-semibold text-[var(--foreground)]">${fmt(val)}만</span>
+        <span class="text-[var(--muted-foreground)] opacity-75">(${pct.toFixed(0)}%)</span>
+      `;
+      legend.appendChild(leg);
+    }
+  }
+}
+
+function updateAll() {
+  renderSections();
+  renderSummaryAndCharts();
+  updateToggleAllBtn();
+
+  const btnT = document.getElementById('modeTurnkey');
+  const btnS = document.getElementById('modeSelf');
+  if (state.contractMode === 'turnkey') {
+    btnT.className = 'px-3 py-1 rounded-full font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition';
+    btnS.className = 'px-3 py-1 rounded-full font-medium text-[var(--muted-foreground)] cursor-pointer transition';
+  } else {
+    btnS.className = 'px-3 py-1 rounded-full font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition';
+    btnT.className = 'px-3 py-1 rounded-full font-medium text-[var(--muted-foreground)] cursor-pointer transition';
+  }
+  document.getElementById('chkClean').checked = state.clean;
+  document.getElementById('chkPipe').checked = state.pipe;
+  document.getElementById('chkVat').checked = state.includeVat;
+}
+
+// ============================================================================
+// 5. SILKY 1-FINGER TOUCH + MOUSE ORBIT + 2-FINGER PINCH CONTROLS
+// ============================================================================
+let mouseDown = false;
+let mouseStart = { x: 0, y: 0 };
+let mouseMoved = 0;
+
+function handleRoomTap(clientX, clientY) {
+  const rect = canvas.getBoundingClientRect();
+  const lx = clientX - rect.left, ly = clientY - rect.top;
+  for (let i = roomScreenPolys.length - 1; i >= 0; i--) {
+    if (pointInPoly(lx, ly, roomScreenPolys[i].pts)) {
+      const catId = roomScreenPolys[i].room.cat;
+      state.openSections[catId] = true;
+      renderSections();
+      updateToggleAllBtn();
+      const targetCard = document.getElementById(`card-${catId}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetCard.classList.remove('card-flash');
+        void targetCard.offsetWidth;
+        targetCard.classList.add('card-flash');
+      }
+      break;
+    }
+  }
+}
+
+// Desktop Mouse 1-button drag (bound on window so dragging never drops outside canvas!)
+canvas.addEventListener('mousedown', (e) => {
+  if (e.button !== 0) return;
+  mouseDown = true;
+  mouseMoved = 0;
+  mouseStart = { x: e.clientX, y: e.clientY };
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (mouseDown) {
+    const dx = e.clientX - mouseStart.x;
+    const dy = e.clientY - mouseStart.y;
+    mouseMoved += Math.hypot(dx, dy);
+    cam.tYaw -= dx * 0.011;
+    cam.tPitch = Math.max(0.24, Math.min(1.52, cam.tPitch + dy * 0.0095));
+    mouseStart = { x: e.clientX, y: e.clientY };
+    return;
+  }
+  const rect = canvas.getBoundingClientRect();
+  if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+    const lx = e.clientX - rect.left, ly = e.clientY - rect.top;
+    let found = null;
+    for (let i = roomScreenPolys.length - 1; i >= 0; i--) {
+      if (pointInPoly(lx, ly, roomScreenPolys[i].pts)) { found = roomScreenPolys[i].room; break; }
+    }
+    state.hoveredRoom = found ? found.id : null;
+    const hb = document.getElementById('hoverRoomBadge');
+    if (found) {
+      hb.textContent = `${found.name} 클릭 → 세부 옵션 열기`;
+      hb.classList.remove('hidden');
+    } else {
+      hb.classList.add('hidden');
+    }
+  }
+});
+
+window.addEventListener('mouseup', (e) => {
+  if (mouseDown && mouseMoved < 6) handleRoomTap(e.clientX, e.clientY);
+  mouseDown = false;
+});
+
+// Mobile / Touchpad Touch: Dedicated 1-finger smooth orbit + 2-finger pinch zoom!
+let touchMode = null; // 'orbit' | 'pinch'
+let lastTouch = { x: 0, y: 0 };
+let touchMoved = 0;
+let lastPinchDist = 0;
+
+canvas.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  if (e.touches.length === 1) {
+    touchMode = 'orbit';
+    touchMoved = 0;
+    lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  } else if (e.touches.length >= 2) {
+    touchMode = 'pinch';
+    lastPinchDist = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+    lastTouch = {
+      x: (e.touches[0].clientX + e.touches[1].clientX) * 0.5,
+      y: (e.touches[0].clientY + e.touches[1].clientY) * 0.5
+    };
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  if (e.touches.length === 1 && touchMode === 'orbit') {
+    const tx = e.touches[0].clientX, ty = e.touches[0].clientY;
+    const dx = tx - lastTouch.x, dy = ty - lastTouch.y;
+    touchMoved += Math.hypot(dx, dy);
+    cam.tYaw -= dx * 0.013;
+    cam.tPitch = Math.max(0.24, Math.min(1.52, cam.tPitch + dy * 0.011));
+    lastTouch = { x: tx, y: ty };
+  } else if (e.touches.length >= 2) {
+    touchMode = 'pinch';
+    const d = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+    if (lastPinchDist > 0) {
+      const ratio = lastPinchDist / Math.max(d, 1);
+      cam.tDist = Math.max(7.5, Math.min(26, cam.tDist * Math.pow(ratio, 0.85)));
+    }
+    const cx = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+    const cy = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+    cam.tYaw -= (cx - lastTouch.x) * 0.009;
+    cam.tPitch = Math.max(0.24, Math.min(1.52, cam.tPitch + (cy - lastTouch.y) * 0.008));
+    lastPinchDist = d;
+    lastTouch = { x: cx, y: cy };
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchend', (e) => {
+  if (touchMode === 'orbit' && touchMoved < 8 && e.changedTouches.length === 1) {
+    handleRoomTap(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+  }
+  if (e.touches.length === 1) {
+    touchMode = 'orbit';
+    lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    touchMoved = 99;
+  } else if (e.touches.length === 0) {
+    touchMode = null;
+  }
+});
+
+// Wheel zoom (also handles trackpad pinch nicely)
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  cam.tDist = Math.max(7.5, Math.min(26, cam.tDist + e.deltaY * 0.012));
+}, { passive: false });
+
+// ============================================================================
+// 6. OTHER EVENT BINDINGS
+// ============================================================================
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = PRESETS[btn.dataset.preset];
+    if (!p) return;
+    state.preset = btn.dataset.preset;
+    state.enabled = { ...p.enabled };
+    state.selected = { ...p.selected };
+    state.floorLeveling = p.floorLeveling;
+    state.clean = p.clean;
+    state.pipe = p.pipe;
+    state.compareBefore = false;
+    updateCompareBtn();
+    updateAll();
+  });
+});
+
+document.querySelectorAll('.cam-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = CAM_PRESETS[btn.dataset.cam];
+    if (!p) return;
+    cam.tYaw = state.mirror ? -p.yaw : p.yaw;
+    cam.tPitch = p.pitch;
+    cam.tDist = p.dist;
+    cam.tTargetX = mx(p.tx);
+    cam.tTargetY = p.ty;
+    cam.tTargetZ = p.tz;
+    document.querySelectorAll('.cam-btn').forEach(b => {
+      b.className = (b === btn)
+        ? 'cam-btn text-xs font-semibold px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0 transition'
+        : 'cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0 transition';
+    });
+  });
+});
+
+document.getElementById('btnExpand').addEventListener('click', (e) => {
+  state.expanded = !state.expanded;
+  e.target.textContent = state.expanded ? '확장형' : '원도면(비확장)';
+  e.target.classList.toggle('border-[var(--primary)]', state.expanded);
+  e.target.classList.toggle('text-[var(--primary)]', state.expanded);
+});
+
+document.getElementById('btnMirror').addEventListener('click', (e) => {
+  state.mirror = !state.mirror;
+  e.target.classList.toggle('border-[var(--primary)]', state.mirror);
+  e.target.classList.toggle('text-[var(--primary)]', state.mirror);
+  cam.tTargetX = 11.8 - cam.tTargetX;
+});
+
+function updateCompareBtn() {
+  const btn = document.getElementById('btnCompare');
+  const txt = document.getElementById('viewModeText');
+  const dot = document.querySelector('#viewModeBadge span:first-child');
+  if (state.compareBefore) {
+    btn.classList.add('bg-[var(--warning)]', 'text-[var(--background)]', 'border-[var(--warning)]');
+    txt.textContent = '20년전 원상 (체리목·원목마루·무늬유리) 비교 중';
+    dot.style.background = 'var(--warning)';
+  } else {
+    btn.classList.remove('bg-[var(--warning)]', 'text-[var(--background)]', 'border-[var(--warning)]');
+    txt.textContent = `리모델링 미리보기 · ${TONES[state.tone].name}`;
+    dot.style.background = 'var(--success)';
+  }
+}
+document.getElementById('btnCompare').addEventListener('click', () => {
+  state.compareBefore = !state.compareBefore;
+  updateCompareBtn();
+});
+
+document.querySelectorAll('#toneSwatches .swatch-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.tone = btn.dataset.tone;
+    document.querySelectorAll('#toneSwatches .swatch-btn').forEach(b => b.classList.toggle('active', b === btn));
+    updateCompareBtn();
+  });
+});
+
+document.getElementById('zoomIn').addEventListener('click', () => { cam.tDist = Math.max(7.5, cam.tDist - 2.2); });
+document.getElementById('zoomOut').addEventListener('click', () => { cam.tDist = Math.min(26, cam.tDist + 2.2); });
+document.getElementById('toggleLabels').addEventListener('click', (e) => {
+  state.showLabels = !state.showLabels;
+  e.target.classList.toggle('border-[var(--primary)]', state.showLabels);
+  e.target.classList.toggle('text-[var(--primary)]', state.showLabels);
+});
+document.getElementById('toggleWalls').addEventListener('click', (e) => {
+  const order = ['cutaway', 'full', 'low'];
+  state.wallMode = order[(order.indexOf(state.wallMode) + 1) % order.length];
+  e.target.textContent = state.wallMode === 'cutaway' ? '벽' : (state.wallMode === 'full' ? '전' : '저');
+});
+
+document.getElementById('btnToggleAll').addEventListener('click', () => {
+  const anyOpen = CATEGORIES.some(c => state.openSections[c.id]);
+  for (const c of CATEGORIES) state.openSections[c.id] = !anyOpen;
+  renderSections();
+  updateToggleAllBtn();
+});
+
+document.getElementById('commonHeader').addEventListener('click', () => {
+  state.commonOpen = !state.commonOpen;
+  document.getElementById('commonBody').classList.toggle('hidden', !state.commonOpen);
+  document.getElementById('commonChev').classList.toggle('open', state.commonOpen);
+});
+
+document.getElementById('modeTurnkey').addEventListener('click', () => { state.contractMode = 'turnkey'; updateAll(); });
+document.getElementById('modeSelf').addEventListener('click', () => { state.contractMode = 'self'; updateAll(); });
+document.getElementById('chkVat').addEventListener('change', (e) => { state.includeVat = e.target.checked; updateAll(); });
+document.getElementById('chkClean').addEventListener('change', (e) => { state.clean = e.target.checked; updateAll(); });
+document.getElementById('chkPipe').addEventListener('change', (e) => { state.pipe = e.target.checked; updateAll(); });
+
+document.getElementById('btnCopyQuote').addEventListener('click', () => {
+  const est = calculateEstimate();
+  const lines = [
+    `[서울숲 한신더휴 33평형(108.56㎡) 리모델링 시뮬레이션 견적]`,
+    `시공방식: ${state.contractMode === 'turnkey' ? '턴키(감리·공과잡비 10%)' : '반셀프/직영'} | ${state.includeVat ? 'VAT 포함' : 'VAT 별도'}`,
+    `--------------------------------------------------`,
+    ...est.items.map(i => `- ${i.name}: ${i.detail} → ${fmt(i.cost)}만원`),
+    est.commonTotal > 0 ? `- 공통·부대공사: ${fmt(est.commonTotal)}만원` : null,
+    est.mgmtFee > 0 ? `- 턴키 현장감리·공과잡비(10%): ${fmt(est.mgmtFee)}만원` : null,
+    est.vat > 0 ? `- 부가세(10%): ${fmt(est.vat)}만원` : null,
+    `--------------------------------------------------`,
+    `총 예상 비용: ${fmt(est.grandTotal)}만원 (평당 약 ${fmt(est.perPyeong)}만원)`,
+    `예비비 10% 포함 권장 예산: ${fmt(est.withReserve)}만원 | 예상 공기: 약 ${est.estWeeks}주`
+  ].filter(Boolean).join('\n');
+
+  navigator.clipboard?.writeText(lines).then(() => {
+    const toast = document.getElementById('toast');
+    toast.style.opacity = '1';
+    setTimeout(() => { toast.style.opacity = '0'; }, 2200);
+  });
+});
+
+window.addEventListener('themechange', () => {});
+
+
+// Open-web Light/Dark theme toggle
+const themeBtn = document.getElementById("btnTheme");
+if (themeBtn) {
+  const applyTheme = (dark) => {
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.classList.toggle("light", !dark);
+    themeBtn.textContent = dark ? "☾" : "☀︎";
+  };
+  applyTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  themeBtn.addEventListener("click", () => {
+    applyTheme(!document.documentElement.classList.contains("dark"));
+  });
+}
+
+// Boot
+updateCompareBtn();
+updateAll();
+requestAnimationFrame(render3D);
+</script>
+</body>
+</html>
