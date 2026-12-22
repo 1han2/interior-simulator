@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0909';
+      var APP_VERSION = '20261222-0922';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -360,7 +360,7 @@
           ★ 30년차 전문가 최적화
         </button>
         <button data-preset="threads27" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
-          🧵 스레드 27종 공개
+          🧵 스레드 27종 (우리집 적용)
         </button>
         <button data-preset="budget" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
           가성비 최소수리
@@ -1023,16 +1023,16 @@ const PRESETS = {
     clean: true, pipe: false
   },
   threads27: {
-    label: '🧵 스레드 27종 공개 (@allbarun_design)',
+    label: '🧵 스레드 27종 (샷시·싱크대 유지 적용)',
     tone: 'oak',
     enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, balcony: true, furniture: false, aircon: false },
     choices: {
       demo: {
         floor_demo: 'maru_std', bath_main_demo: 'full', bath_master_demo: 'full',
-        addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: true, entry_shoe: false, entry_tile: true, balcony_tile: false, light_box: true, old_closet: false, old_artwall: false, waste_truck: true }
+        addons: { door_frame: true, molding_base: true, kitchen_sink: false, kitchen_tile: true, sash_partial: false, sash_full: false, entry_shoe: false, entry_tile: true, balcony_tile: false, light_box: true, old_closet: false, old_artwall: false, waste_truck: true }
       },
-      sash: { main: 'full_kcc', addons: { master_glass: false, silicone: false, weatherstrip: false } },
-      kitchen: { main: 'replace_eng', tile: 'tile_600', addons: { sink_bowl: true, faucet: true, hood: true, countertop: false, dishwasher: false, fridge_cab: false } },
+      sash: { main: 'film', addons: { master_glass: true, silicone: true, weatherstrip: false } },
+      kitchen: { main: 'film', tile: 'tile_600', addons: { sink_bowl: true, faucet: true, hood: true, countertop: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'gangmaru_wide', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
       wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: false } },
       wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', addons: { baseboard: true, coffered: true, curtain_box: true, arch_gate: false } },
