@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0752';
+      var APP_VERSION = '20261222-0755';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -1021,7 +1021,7 @@ const PRESETS = {
       kitchen: { main: 'film', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, midway: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'vinyl_50', rooms: 'vinyl_22', addons: { leveling: true, door_trim: false } },
       wall: { living: 'diamant', rooms: 'silk_std', addons: { prep_board: false } },
-      wood: { frame: 'frame_9mm', door: 'door_film', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
+      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
       bath_main: { main: 'full_300', addons: { nickel_led: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'overlay_300', addons: { shower_glass: false, nickel_led: true, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', fan: 'fan_byo', addons: { indirect_bar: true, pendant: false, euro_switch: false, breaker: false } },
