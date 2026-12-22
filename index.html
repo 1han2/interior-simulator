@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0922';
+      var APP_VERSION = '20261222-0926';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -802,9 +802,10 @@ const CATEGORIES = [
         id: 'main', title: '기본 시공 & 타일 (도기·욕조 포함)', type: 'radio',
         items: [
           { id: 'keep', label: '타일·방수 안 함 (아래 부분 옵션만 선택)', short: '', sub: '휴젠뜨·수전·거울장 등 부분 교체만 할 때 선택', price: 0, weeks: 0.0, tag: '부분교체', style: 'old_2003' },
-          { id: 'overlay_300', label: '덧방 시공 + 300×600 타일', short: '덧방 300각', sub: '기존 타일 위 덧방 + 대림/아메리칸스탠다드 도기', price: 280, weeks: 0.35, tag: '실속', style: 'std' },
-          { id: 'full_300', label: '2차방수 + 300×600 타일 (올철거 후)', short: '방수 300각', sub: '20년차 방수층 재시공 + 300×600 타일 마감', price: 330, weeks: 0.5, tag: '방수 안전', style: 'std' },
-          { id: 'full_600', label: '2차방수 + 600각 포세린 (졸리컷)', short: '방수 600각', sub: '벽·바닥 600각 대형 포세린 통일 시공', price: 420, weeks: 0.6, tag: '트렌드 1위', style: 'porcelain' }
+          { id: 'overlay_300', label: '덧방 시공 + 300×600 타일', short: '덧방 300×600', sub: '기존 타일 위 덧방 + 대림/아메리칸스탠다드 도기 (가성비 실속)', price: 280, weeks: 0.35, tag: '실속', style: 'std' },
+          { id: 'full_300', label: '2차방수 + 300×600 세라믹 타일 (올철거 후)', short: '방수 300×600', sub: '20년차 방수층 재시공 + 300×600 타일 마감 (가장 무난한 가성비)', price: 330, weeks: 0.5, tag: '방수 가성비', style: 'std' },
+          { id: 'full_300_porc', label: '2차방수 + 300×600 무광 포세린 (아덱스 톤온톤 줄눈)', short: '방수 300×600 포세린', sub: '가로시공 + 타일색 맞춘 아덱스 메지 · 600각 감성 90%에 인건비 절감', price: 360, weeks: 0.5, tag: '가성비 1위', style: 'porcelain' },
+          { id: 'full_600', label: '2차방수 + 600×600각 포세린 (졸리컷)', short: '방수 600각', sub: '벽·바닥 600각 대형 포세린 통일 시공', price: 420, weeks: 0.6, tag: '트렌드 1위', style: 'porcelain' }
         ]
       },
       {
@@ -833,9 +834,10 @@ const CATEGORIES = [
         id: 'main', title: '기본 시공 & 타일', type: 'radio',
         items: [
           { id: 'keep', label: '타일·방수 안 함 (아래 부분 옵션만 선택)', short: '', sub: '휴젠뜨·수전·파티션 등 부분 교체만 할 때 선택', price: 0, weeks: 0.0, tag: '부분교체', style: 'old_2003' },
-          { id: 'overlay_300', label: '덧방 시공 + 300×600 타일', short: '덧방 300각', sub: '도기·수전·거울장 교체 + 실속 타일 덧방', price: 240, weeks: 0.35, tag: '실속', style: 'std' },
-          { id: 'full_300', label: '방수 + 300×600 타일 (올철거 후)', short: '방수 300각', sub: '방수층 재시공 + 300×600 타일 마감', price: 295, weeks: 0.45, tag: '방수 안전', style: 'std' },
-          { id: 'full_600', label: '방수 + 600각 포세린 (졸리컷)', short: '방수 600각', sub: '거실 욕실과 통일감 있는 600각 대형 타일', price: 365, weeks: 0.5, tag: '트렌드 1위', style: 'porcelain' }
+          { id: 'overlay_300', label: '덧방 시공 + 300×600 타일', short: '덧방 300×600', sub: '도기·수전·거울장 교체 + 실속 타일 덧방', price: 240, weeks: 0.35, tag: '실속', style: 'std' },
+          { id: 'full_300', label: '방수 + 300×600 세라믹 타일 (올철거 후)', short: '방수 300×600', sub: '방수층 재시공 + 300×600 타일 마감', price: 295, weeks: 0.45, tag: '방수 가성비', style: 'std' },
+          { id: 'full_300_porc', label: '방수 + 300×600 무광 포세린 (아덱스 톤온톤 줄눈)', short: '방수 300×600 포세린', sub: '가로시공 + 아덱스 아이보리 메지 · 600각 감성 가성비 대안', price: 320, weeks: 0.45, tag: '가성비 1위', style: 'porcelain' },
+          { id: 'full_600', label: '방수 + 600×600각 포세린 (졸리컷)', short: '방수 600각', sub: '거실 욕실과 통일감 있는 600각 대형 타일', price: 365, weeks: 0.5, tag: '트렌드 1위', style: 'porcelain' }
         ]
       },
       {
@@ -1036,8 +1038,8 @@ const PRESETS = {
       floor: { living: 'gangmaru_wide', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
       wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: false } },
       wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', addons: { baseboard: true, coffered: true, curtain_box: true, arch_gate: false } },
-      bath_main: { main: 'full_600', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
-      bath_master: { main: 'full_600', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, shower_glass: true, himpel: false, masonry_concealed: false } },
+      bath_main: { main: 'full_300_porc', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
+      bath_master: { main: 'full_300_porc', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, shower_glass: true, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', fan: 'fan_brand', addons: { indirect_bar: true, pendant_byo: false, pendant: true, euro_switch: false, breaker: true } },
       entry_tile: { door: 'slim_door', shoe: 'shoe_film', addons: { entry_600: true, entry_1200: true } },
       balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
