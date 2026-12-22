@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0802';
+      var APP_VERSION = '20261222-0806';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -586,7 +586,7 @@ const CATEGORIES = [
           { id: 'door_frame', label: '기존 문짝 · 체리 문틀 철거 (5짝)', short: '문·문틀 철거', sub: '9mm 문선·도어 교체 시 선택 (필름 시 미선택)', price: 35, weeks: 0.05 },
           { id: 'molding_base', label: '기존 갈매기 천장몰딩 · 체리 걸레받이 철거', short: '몰딩·걸레받이 철거', sub: '평몰딩·마이너스몰딩·걸레받이 교체 시 선택', price: 25, weeks: 0.05 },
           { id: 'kitchen_sink', label: '기존 싱크대 · 상부장 철거', short: '싱크대 철거', sub: '주방 전체 교체 시 선택 (4년차 필름 유지 시 미선택)', price: 40, weeks: 0.1 },
-          { id: 'kitchen_tile', label: '기존 주방 벽타일 철거', short: '주방타일 철거', sub: '미드웨이 타일 교체 시 선택', price: 15, weeks: 0.05 },
+          { id: 'kitchen_tile', label: '기존 주방 벽타일 철거', short: '주방타일 철거', sub: '덧방 시공 시 미선택 · 기존 타일 들뜸/600각 평탄화·주방 올교체 시 선택', price: 15, weeks: 0.05 },
           { id: 'sash_partial', label: '기존 외창 부분 철거', short: '외창 철거', sub: '외창만 부분 교체 시 선택', price: 40, weeks: 0.05 },
           { id: 'sash_full', label: '기존 샷시 전체 철거', short: '샷시 전체철거', sub: '창호 전체 교체 시 선택 (샷시 필름 시 미선택)', price: 80, weeks: 0.1 },
           { id: 'entry_shoe', label: '기존 신발장 철거', short: '신발장 철거', sub: '신발장 신규 제작 시 선택 (필름 시 미선택)', price: 15, weeks: 0.05 },
@@ -630,20 +630,29 @@ const CATEGORIES = [
   },
   {
     id: 'kitchen',
-    name: '주방 (사선 씽크대)',
+    name: '주방 (사선 씽크대 · 벽타일)',
     group: '주방',
     colorVar: '--chart-2',
     roomFocus: 'kitchen',
-    hint: '4년차 싱크대를 살려 필름만 하거나, 싱크볼·수전·후드·상판·벽타일 중 원하는 항목만 골라 조합하세요.',
+    hint: '4년차 싱크대를 살려 필름만 하거나, 주방 벽타일(300×600 덧방·600각·판넬)·싱크볼·수전·후드·상판을 원하는 대로 조합하세요.',
     groups: [
       {
         id: 'main', title: '씽크대 본체', type: 'radio',
         items: [
-          { id: 'keep_clean', label: '4년차 싱크대 그대로 유지 (아래 개별 항목만 선택)', short: '씽크대 유지', sub: '본체 작업 없이 수전·후드·상판 등만 골라 변경', price: 0, weeks: 0.0, tag: '유지', style: 'old_4yr' },
+          { id: 'keep_clean', label: '4년차 싱크대 그대로 유지 (아래 타일·개별 항목만 선택)', short: '씽크대 유지', sub: '본체 작업 없이 벽타일·수전·후드·상판 등만 골라 변경', price: 0, weeks: 0.0, tag: '유지', style: 'old_4yr' },
           { id: 'film', label: '4년차 유지 + 전체 필름 리폼', short: '씽크대 필름', sub: '45° 사선 주방 도어·측판 무광 PET 질감 래핑', price: 130, weeks: 0.3, tag: '가성비 1위', style: 'film' },
           { id: 'replace_hi', label: '전체 교체 · 무광 PET (인조대리석 상판)', short: 'PET+인조대리석', sub: '45° 사선 주방 맞춤 제작 · 실속 교체', price: 495, weeks: 0.7, tag: '실속 교체', style: 'new_pet' },
           { id: 'replace_eng', label: '전체 교체 · 무광 PET (엔지니어드스톤)', short: 'PET+엔지니어드', sub: '사선 맞춤 제작 + 칸스톤/오로라 계열 상판', price: 615, weeks: 0.8, tag: '요즘 표준', style: 'new_pet' },
           { id: 'replace_ceramic', label: '전체 교체 · 12T 세라믹 + 아일랜드/대면형', short: '세라믹+아일랜드', sub: '프리미엄 세라믹 상판 + 아일랜드 + 블룸 하드웨어', price: 940, weeks: 1.1, tag: '하이엔드', style: 'new_island' }
+        ]
+      },
+      {
+        id: 'tile', title: '주방 벽타일 · 미드웨이 (순수 시공비)', type: 'radio',
+        items: [
+          { id: 'keep', label: '주방 벽타일 유지', short: '', sub: '기존 주방 벽타일 그대로 사용', price: 0, weeks: 0.0, tag: '유지', style: 'old' },
+          { id: 'tile_300', label: '300×600각 세라믹/포세린 타일 (덧방 가능)', short: '주방 300×600타일', sub: '싱크대 유지 시 기존 타일 위 덧방 시공 가능 (상판 손상 최소화·실리콘 마감)', price: 45, weeks: 0.1, tag: '가성비 추천', style: 'tile_300' },
+          { id: 'tile_600', label: '600×600각 대형 포세린 타일', short: '주방 600각타일', sub: '줄눈 최소화·호텔식 무광 스톤 마감 (두께·평탄도에 따라 철거 권장)', price: 65, weeks: 0.1, tag: '트렌드 1위', style: 'tile_600' },
+          { id: 'panel', label: '미드웨이 키친판넬 / 인조대리석 벽체', short: '주방 키친판넬', sub: '줄눈 ZERO · 기름때 청소 최강 · 기존 타일 위 덧방 가능', price: 75, weeks: 0.1, tag: '줄눈 제로', style: 'panel' }
         ]
       },
       {
@@ -653,7 +662,6 @@ const CATEGORIES = [
           { id: 'faucet', label: '국산 KS 무광 거위목 수전 (자가구매 10만 + 설치 5만)', short: 'KS 거위목수전(자가)', sub: '대림·로얄·더존 등 KS인증 제품 자가구매 (초저가 누수 방지)', price: 15, weeks: 0.0 },
           { id: 'hood', label: '빌트인 히든 후드 교체 (하츠 등)', short: '히든후드', sub: '노출 후드 → 깔끔한 매립형 후드', price: 45, weeks: 0.05 },
           { id: 'countertop', label: '상판만 엔지니어드스톤(칸스톤) 교체', short: '상판교체', sub: '4년차 하부장 유지하면서 상판만 업그레이드', price: 160, weeks: 0.15 },
-          { id: 'midway', label: '주방 벽(미드웨이) 600각 타일/판넬 시공', short: '주방벽 타일', sub: '깔끔한 600각 타일 또는 인테리어 판넬 마감', price: 50, weeks: 0.1 },
           { id: 'dishwasher', label: '식기세척기장 리폼 · 인덕션 타공', short: '식세기장 리폼', sub: '기존 하부장 600mm 식세기 맞춤 리폼', price: 35, weeks: 0.05 },
           { id: 'fridge_cab', label: '냉장고장 / 키큰장 추가 제작', short: '냉장고장', sub: '빌트인 냉장고 맞춤 수납장', price: 110, weeks: 0.1 }
         ]
@@ -997,7 +1005,7 @@ const PRESETS = {
         addons: { door_frame: true, molding_base: true, kitchen_sink: false, kitchen_tile: false, sash_partial: false, sash_full: false, entry_shoe: false, entry_tile: true, balcony_tile: false, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
       },
       sash: { main: 'film', addons: { master_glass: true, silicone: true, weatherstrip: false } },
-      kitchen: { main: 'film', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, midway: false, dishwasher: false, fridge_cab: false } },
+      kitchen: { main: 'film', tile: 'tile_300', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'vinyl_50', rooms: 'vinyl_22', addons: { leveling: true, door_trim: false } },
       wall: { living: 'diamant', rooms: 'silk_std', addons: { prep_board: false } },
       wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
@@ -1020,7 +1028,7 @@ const PRESETS = {
         addons: { door_frame: false, molding_base: true, kitchen_sink: false, kitchen_tile: false, sash_partial: false, sash_full: false, entry_shoe: false, entry_tile: true, balcony_tile: false, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
       },
       sash: { main: 'film', addons: { master_glass: true, silicone: false, weatherstrip: false } },
-      kitchen: { main: 'film', addons: { sink_bowl: false, faucet: false, hood: false, countertop: false, midway: false, dishwasher: false, fridge_cab: false } },
+      kitchen: { main: 'film', tile: 'keep', addons: { sink_bowl: false, faucet: false, hood: false, countertop: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'vinyl_22', rooms: 'vinyl_22', addons: { leveling: false, door_trim: false } },
       wall: { living: 'silk_std', rooms: 'silk_std', addons: { prep_board: false } },
       wood: { frame: 'frame_film', door: 'door_film', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
@@ -1043,7 +1051,7 @@ const PRESETS = {
         addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: false, entry_shoe: true, entry_tile: true, balcony_tile: false, light_box: true, old_closet: true, old_artwall: false, waste_truck: true }
       },
       sash: { main: 'film', addons: { master_glass: true, silicone: true, weatherstrip: true } },
-      kitchen: { main: 'replace_eng', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, midway: true, dishwasher: false, fridge_cab: false } },
+      kitchen: { main: 'replace_eng', tile: 'tile_600', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'gangmaru_wide', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
       wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: false } },
       wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', addons: { baseboard: true, coffered: false, curtain_box: true, arch_gate: false } },
@@ -1066,7 +1074,7 @@ const PRESETS = {
         addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: true, entry_shoe: true, entry_tile: true, balcony_tile: true, light_box: true, old_closet: true, old_artwall: true, waste_truck: true }
       },
       sash: { main: 'full_lx', addons: { master_glass: false, silicone: false, weatherstrip: false } },
-      kitchen: { main: 'replace_ceramic', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, midway: true, dishwasher: true, fridge_cab: true } },
+      kitchen: { main: 'replace_ceramic', tile: 'panel', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, dishwasher: true, fridge_cab: true } },
       floor: { living: 'porcelain', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
       wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: true } },
       wood: { frame: 'frame_zero', door: 'door_abs', molding: 'molding_zero', addons: { baseboard: true, coffered: true, curtain_box: true, arch_gate: true } },
@@ -1169,7 +1177,7 @@ function syncDemoFromPlan() {
   const doorFrame = !!(state.enabled.wood && (ch.wood?.frame === 'frame_9mm' || ch.wood?.frame === 'frame_zero' || ch.wood?.door === 'door_abs'));
   const moldingBase = !!(state.enabled.wood && ((ch.wood?.molding && ch.wood.molding !== 'molding_none') || ch.wood?.addons?.baseboard));
   const kitchenSink = !!(state.enabled.kitchen && (ch.kitchen?.main === 'replace_hi' || ch.kitchen?.main === 'replace_eng' || ch.kitchen?.main === 'replace_ceramic'));
-  const kitchenTile = !!(state.enabled.kitchen && ch.kitchen?.addons?.midway);
+  const kitchenTile = !!(state.enabled.kitchen && ch.kitchen?.tile && ch.kitchen.tile !== 'keep' && (kitchenSink || ch.kitchen.tile === 'tile_600'));
   const sashPartial = !!(state.enabled.sash && ch.sash?.main === 'partial');
   const sashFull = !!(state.enabled.sash && (ch.sash?.main === 'full_kcc' || ch.sash?.main === 'full_lx'));
   const entryShoe = !!(state.enabled.entry_tile && (ch.entry_tile?.shoe === 'shoe_new' || ch.entry_tile?.shoe === 'shoe_bench'));
@@ -1354,6 +1362,7 @@ function getVisualConfig() {
   const wallRoomsItem = findRadio('wall', 'rooms');
   const sashItem = findRadio('sash', 'main');
   const kitchenItem = findRadio('kitchen', 'main');
+  const kitchenTileItem = findRadio('kitchen', 'tile');
   const woodFrameItem = findRadio('wood', 'frame');
   const woodDoorItem = findRadio('wood', 'door');
   const bathMainItem = findRadio('bath_main', 'main');
@@ -1407,6 +1416,7 @@ function getVisualConfig() {
     sashColor: (!sashItem || sashItem.id === 'keep') ? '#6d4128' : (sashItem.style === 'new_prem' ? '#ffffff' : tone.sashNew),
     clearMasterGlass: !!(isOn('sash') && (sashItem?.includesAllGlass || sashAdd.master_glass)),
     kitchenStyle,
+    kitchenTileStyle: kitchenTileItem ? kitchenTileItem.style : 'old',
     woodColor: !woodUpdated ? '#6b3b24' : (woodFrameItem?.style === 'frameless' ? tone.wall : '#f4f2ee'),
     bathMainStyle,
     bathMainGlass: !!(bathMainStyle === 'porcelain' || bathMainStyle === 'hotel' || bmAdd.glass_part),
@@ -1912,6 +1922,17 @@ function render3D() {
   addWallSegment(drawList, -0.58, 4.58, -0.05, 5.14, 0.87, 0.40, '#1e293b', '#0f172a', 'rgba(255,255,255,0.2)', W, H, null, 0.84);
   // Lower-left 45° sink wing (offset inward from (-1.35,4.2) -> (0.15,2.7))
   addWallSegment(drawList, -0.92, 4.18, 0.25, 3.00, 0.84, 0.62, kTop, kCab, 'rgba(0,0,0,0.18)', W, H);
+  // 45° Kitchen Midway Wall Tile / Panel Backsplash (3D reflects 주방 벽타일!)
+  const kTileCol = vis.isBefore || vis.kitchenTileStyle === 'old'
+    ? '#dfd5c3'
+    : (vis.kitchenTileStyle === 'panel' ? '#faf9f6' : (vis.kitchenTileStyle === 'tile_600' ? vis.tone.floorTile : '#f5f2eb'));
+  const kTileStroke = vis.isBefore || vis.kitchenTileStyle === 'old'
+    ? 'rgba(130,105,80,0.35)'
+    : (vis.kitchenTileStyle === 'panel' ? 'rgba(0,0,0,0.06)' : 'rgba(120,115,105,0.22)');
+  // Cooktop side full midway backsplash (y=0.84..1.48)
+  addWallSegment(drawList, -1.21, 4.21, 0.02, 5.56, 1.48, 0.04, kTileCol, kTileCol, kTileStroke, W, H, null, 0.84);
+  // Sink side lower backsplash below window sill (y=0.84..1.05)
+  addWallSegment(drawList, 0.08, 2.83, -1.21, 4.12, 1.05, 0.04, kTileCol, kTileCol, kTileStroke, W, H, null, 0.84);
   // Sink basin
   addWallSegment(drawList, -0.55, 3.80, 0.02, 3.24, 0.87, 0.38, vis.kitchenStyle === 'old_4yr' ? '#94a3b8' : '#cbd5e1', '#64748b', 'rgba(0,0,0,0.25)', W, H, null, 0.84);
   // Small X duct box at corner of kitchen & lower balcony
