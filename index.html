@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0502';
+      var APP_VERSION = '20261222-0752';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -358,6 +358,9 @@
       <div class="flex items-center gap-1.5 overflow-x-auto thin-scroll">
         <button data-preset="myplan" class="preset-btn active text-xs font-semibold px-3 py-1 rounded-full shrink-0 cursor-pointer">
           내 계획 (필름+안방유리+5T장판)
+        </button>
+        <button data-preset="expert" class="preset-btn text-xs font-semibold px-3 py-1 rounded-full shrink-0 cursor-pointer">
+          ★ 30년차 전문가 최적화
         </button>
         <button data-preset="budget" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
           가성비 최소수리
@@ -1000,6 +1003,29 @@ const PRESETS = {
       bath_master: { main: 'full_600', addons: { shower_glass: true, nickel_led: false, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', fan: 'fan_byo', addons: { indirect_bar: true, pendant: true, euro_switch: false, breaker: false } },
       entry_tile: { door: 'slim_door', shoe: 'shoe_new', addons: { entry_600: true, entry_1200: false } },
+      balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
+      furniture: { addons: { master_wardrobe: true, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
+      aircon: { main: 'ac_4' }
+    },
+    clean: true, pipe: false
+  },
+  expert: {
+    label: '★ 30년차 전문가 최적화',
+    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, balcony: true, furniture: false, aircon: false },
+    choices: {
+      demo: {
+        floor_demo: 'vinyl_sand', bath_main_demo: 'full', bath_master_demo: 'overlay',
+        addons: { door_frame: true, molding_base: true, kitchen_sink: false, kitchen_tile: false, sash_partial: false, sash_full: false, entry_shoe: false, entry_tile: true, balcony_tile: false, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
+      },
+      sash: { main: 'film', addons: { master_glass: true, silicone: true, weatherstrip: false } },
+      kitchen: { main: 'film', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, midway: false, dishwasher: false, fridge_cab: false } },
+      floor: { living: 'vinyl_50', rooms: 'vinyl_22', addons: { leveling: true, door_trim: false } },
+      wall: { living: 'diamant', rooms: 'silk_std', addons: { prep_board: false } },
+      wood: { frame: 'frame_9mm', door: 'door_film', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
+      bath_main: { main: 'full_300', addons: { nickel_led: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
+      bath_master: { main: 'overlay_300', addons: { shower_glass: false, nickel_led: true, himpel: false, masonry_concealed: false } },
+      lighting: { main: 'downlight', fan: 'fan_byo', addons: { indirect_bar: true, pendant: false, euro_switch: false, breaker: false } },
+      entry_tile: { door: 'slim_door', shoe: 'shoe_film', addons: { entry_600: true, entry_1200: false } },
       balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
       furniture: { addons: { master_wardrobe: true, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
       aircon: { main: 'ac_4' }
