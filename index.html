@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0445';
+      var APP_VERSION = '20261222-0502';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -842,7 +842,7 @@ const CATEGORIES = [
     group: '전기·기타',
     colorVar: '--chart-6',
     roomFocus: 'kitchen',
-    hint: '기본 조명을 고르거나, 기본 등기구는 유지하고 실링팬·간접등·분전반만 단독 체크할 수도 있습니다.',
+    hint: '기본 조명, 거실 실링팬(자가구매 후 설치만 의뢰 vs 브랜드 일괄), 간접등·분전반을 자유롭게 조합하세요.',
     groups: [
       {
         id: 'main', title: '기본 조명 & 배선', type: 'radio',
@@ -853,11 +853,18 @@ const CATEGORIES = [
         ]
       },
       {
+        id: 'fan', title: '거실 실링팬 (3D 천장 즉시 반영)', type: 'radio',
+        items: [
+          { id: 'fan_none', label: '실링팬 미설치', short: '', sub: '설치 안 함', price: 0, weeks: 0.0, tag: '미설치' },
+          { id: 'fan_byo', label: '자가구매 실링팬 (10만) + 보강·설치만 의뢰', short: '실링팬(자가+설치)', sub: '직접 구매(10만) + 목공 천장보강·전기설치 공임(15만) 합산', price: 25, weeks: 0.05, tag: '가성비 추천' },
+          { id: 'fan_brand', label: '브랜드 실링팬 일괄 시공 (루씨에어 등 + 보강·설치)', short: '브랜드 실링팬', sub: '제품 공급 + 목공 천장보강 + 설치·A/S 일괄', price: 75, weeks: 0.1, tag: '프리미엄' }
+        ]
+      },
+      {
         id: 'addons', title: '추가 조명 · 전기 옵션 (복수 선택)', type: 'check',
         items: [
           { id: 'indirect_bar', label: '커튼박스 · 우물천장 간접조명 (T5/LED바)', short: '간접조명', sub: '은은한 호텔 무드 간접등 배선·시공', price: 45, weeks: 0.05 },
           { id: 'pendant', label: '식탁 펜던트 등 배선·설치', short: '식탁등', sub: '사선 주방 다이닝 포인트 조명', price: 25, weeks: 0.0 },
-          { id: 'fan', label: '거실 실링팬 (루씨에어 + 천장 보강 포함)', short: '실링팬', sub: '3D 거실 천장에 실링팬 바로 반영!', price: 75, weeks: 0.1 },
           { id: 'euro_switch', label: '융(JUNG) / 아테오 유럽형 스위치 업그레이드', short: '유럽형 스위치', sub: '거실·주방 주요 스위치 프리미엄 디자인 교체', price: 45, weeks: 0.0 },
           { id: 'breaker', label: '노후 분전반(두꺼비집) 교체 & 인덕션 전용선', short: '분전반·인덕션선', sub: '20년차 아파트 전기 안전·인덕션 3구 단독 배선', price: 40, weeks: 0.05 }
         ]
@@ -991,7 +998,7 @@ const PRESETS = {
       wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'full_600', addons: { shower_glass: true, nickel_led: false, himpel: false, masonry_concealed: false } },
-      lighting: { main: 'downlight', addons: { indirect_bar: true, pendant: true, fan: false, euro_switch: false, breaker: false } },
+      lighting: { main: 'downlight', fan: 'fan_byo', addons: { indirect_bar: true, pendant: true, euro_switch: false, breaker: false } },
       entry_tile: { door: 'slim_door', shoe: 'shoe_new', addons: { entry_600: true, entry_1200: false } },
       balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
       furniture: { addons: { master_wardrobe: true, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
@@ -1014,7 +1021,7 @@ const PRESETS = {
       wood: { frame: 'frame_film', door: 'door_film', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
       bath_main: { main: 'overlay_300', addons: { nickel_led: false, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'overlay_300', addons: { shower_glass: false, nickel_led: false, himpel: false, masonry_concealed: false } },
-      lighting: { main: 'basic_led', addons: { indirect_bar: false, pendant: false, fan: false, euro_switch: false, breaker: false } },
+      lighting: { main: 'basic_led', fan: 'fan_none', addons: { indirect_bar: false, pendant: false, euro_switch: false, breaker: false } },
       entry_tile: { door: 'no_door', shoe: 'shoe_film', addons: { entry_600: true, entry_1200: false } },
       balcony: { paint: 'elastic_bio', tile: 'keep', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
       furniture: { addons: { master_wardrobe: true, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
@@ -1037,7 +1044,7 @@ const PRESETS = {
       wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', addons: { baseboard: true, coffered: false, curtain_box: true, arch_gate: false } },
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: true, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'full_600', addons: { shower_glass: true, nickel_led: true, himpel: false, masonry_concealed: false } },
-      lighting: { main: 'downlight', addons: { indirect_bar: true, pendant: true, fan: false, euro_switch: false, breaker: true } },
+      lighting: { main: 'downlight', fan: 'fan_none', addons: { indirect_bar: true, pendant: true, euro_switch: false, breaker: true } },
       entry_tile: { door: 'slim_door', shoe: 'shoe_new', addons: { entry_600: true, entry_1200: false } },
       balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: true, storage: false, drain_insul: true, drying_rack: false } },
       furniture: { addons: { master_wardrobe: true, vanity: true, bed2_wardrobe: true, bed3_wardrobe: false } },
@@ -1060,7 +1067,7 @@ const PRESETS = {
       wood: { frame: 'frame_zero', door: 'door_abs', molding: 'molding_zero', addons: { baseboard: true, coffered: true, curtain_box: true, arch_gate: true } },
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: true, glass_part: false, masonry: true, concealed: true } },
       bath_master: { main: 'full_600', addons: { shower_glass: false, nickel_led: true, himpel: true, masonry_concealed: true } },
-      lighting: { main: 'downlight', addons: { indirect_bar: true, pendant: true, fan: true, euro_switch: true, breaker: true } },
+      lighting: { main: 'downlight', fan: 'fan_brand', addons: { indirect_bar: true, pendant: true, euro_switch: true, breaker: true } },
       entry_tile: { door: 'prem_door', shoe: 'shoe_bench', addons: { entry_600: true, entry_1200: true } },
       balcony: { paint: 'elastic_aero', tile: 'tile_600', addons: { turning_door: true, storage: true, drain_insul: true, drying_rack: true } },
       furniture: { addons: { master_wardrobe: true, vanity: true, bed2_wardrobe: true, bed3_wardrobe: true } },
@@ -1347,6 +1354,7 @@ function getVisualConfig() {
   const bathMainItem = findRadio('bath_main', 'main');
   const bathMasterItem = findRadio('bath_master', 'main');
   const lightItem = findRadio('lighting', 'main');
+  const lightFanItem = findRadio('lighting', 'fan');
   const entryDoorItem = findRadio('entry_tile', 'door');
   const entryShoeItem = findRadio('entry_tile', 'shoe');
   const acItem = findRadio('aircon', 'main');
@@ -1370,7 +1378,7 @@ function getVisualConfig() {
 
   let lightStyle = 'old_fluorescent';
   if (isOn('lighting')) {
-    if (lightAdd.fan) lightStyle = 'fan';
+    if (lightFanItem && lightFanItem.id !== 'fan_none') lightStyle = 'fan';
     else if (lightItem?.style === 'indirect' || lightAdd.indirect_bar) lightStyle = 'indirect';
     else if (lightItem && lightItem.id !== 'keep') lightStyle = 'basic';
   }
