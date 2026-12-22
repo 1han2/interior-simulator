@@ -8,6 +8,31 @@
   <meta property="og:title" content="서울숲 한신더휴 33평형 3D 리모델링 시뮬레이터" />
   <meta property="og:description" content="샷시 필름·안방유리 교체, 4년차 싱크대 필름, 5T 장판/강마루, 욕실·조명 공정별 실시간 견적 & 3D 뷰어" />
   <meta property="og:type" content="website" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <script>
+    (function () {
+      var APP_VERSION = '20261222-0436';
+      function checkUpdate() {
+        fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !data.v || data.v === APP_VERSION) return;
+            var url = new URL(window.location.href);
+            if (url.searchParams.get('v') !== data.v) {
+              url.searchParams.set('v', data.v);
+              window.location.replace(url.toString());
+            }
+          })
+          .catch(function () {});
+      }
+      checkUpdate();
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') checkUpdate();
+      });
+    })();
+  </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
