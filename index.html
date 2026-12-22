@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0436';
+      var APP_VERSION = '20261222-0445';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -352,7 +352,7 @@
           서울숲 한신더휴 33평형
         </h1>
         <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] shrink-0">
-          108.56㎡ · 확장형
+          108.56㎡ · 거실 확장
         </span>
       </div>
       <div class="flex items-center gap-1.5 overflow-x-auto thin-scroll">
@@ -392,8 +392,8 @@
               <button data-cam="master" class="cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0">안방·유리</button>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button id="btnExpand" title="거실·침실2 확장 vs 원래 비확장 도면 전환" class="text-xs px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--content)] text-[var(--primary)] font-semibold cursor-pointer transition">
-                확장형
+              <button id="btnExpand" title="거실만 확장 / 거실+침실2 확장 / 원도면(비확장) 전환" class="text-xs px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--content)] text-[var(--primary)] font-semibold cursor-pointer transition">
+                거실만 확장
               </button>
               <button id="btnMirror" title="동·호수별 좌우 대칭 반전" class="text-xs px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
                 좌우반전
@@ -591,6 +591,7 @@ const CATEGORIES = [
           { id: 'sash_full', label: '기존 샷시 전체 철거', short: '샷시 전체철거', sub: '창호 전체 교체 시 선택 (샷시 필름 시 미선택)', price: 80, weeks: 0.1 },
           { id: 'entry_shoe', label: '기존 신발장 철거', short: '신발장 철거', sub: '신발장 신규 제작 시 선택 (필름 시 미선택)', price: 15, weeks: 0.05 },
           { id: 'entry_tile', label: '기존 현관 바닥타일 철거', short: '현관타일 철거', sub: '현관 600/1200각 타일 교체 시 선택', price: 15, weeks: 0.05 },
+          { id: 'balcony_tile', label: '기존 베란다 바닥타일 철거 (3개소)', short: '베란다타일 철거', sub: '덧방 시공 시 미선택 · 기존 타일 들뜸/올철거 시만 선택', price: 35, weeks: 0.05 },
           { id: 'light_box', label: '기존 형광등 · 등박스 · 우물천장 철거', short: '등박스·조명 철거', sub: '20년차 천장 등박스 및 노후 등기구 철거', price: 25, weeks: 0.05 },
           { id: 'old_closet', label: '기존 노후 붙박이장 · 창고장 철거', short: '기존장 철거', sub: '안방·작은방 기존 장 철거 및 폐기', price: 35, weeks: 0.05 },
           { id: 'old_artwall', label: '기존 거실 아트월 · 가벽 철거', short: '아트월·가벽 철거', sub: '거실 기존 대리석/목공 아트월 철거', price: 40, weeks: 0.05 },
@@ -865,11 +866,11 @@ const CATEGORIES = [
   },
   {
     id: 'entry_tile',
-    name: '현관 · 중문 · 타일 · 탄성코트',
+    name: '현관 · 중문 · 신발장 · 현관타일',
     group: '전기·기타',
     colorVar: '--chart-6',
     roomFocus: 'bath',
-    hint: '중문 유무, 신발장(유지·필름·띄움·벤치), 현관 타일, 발코니 탄성코트를 각각 따로 고르세요.',
+    hint: '중문 유무, 신발장(유지·필름·띄움·벤치), 현관 바닥타일을 각각 따로 고르세요.',
     groups: [
       {
         id: 'door', title: '현관 중문', type: 'radio',
@@ -889,11 +890,46 @@ const CATEGORIES = [
         ]
       },
       {
-        id: 'addons', title: '타일 · 발코니 탄성코트 (복수 선택)', type: 'check',
+        id: 'addons', title: '현관 바닥 타일 (복수 선택)', type: 'check',
         items: [
           { id: 'entry_600', label: '현관 600각 포세린 타일 교체', short: '현관 600각', sub: '현관 바닥 + 디딤석 깔끔한 마감', price: 50, weeks: 0.1 },
-          { id: 'entry_1200', label: '현관 1200각 대형 타일 업그레이드', short: '1200각 업그레이드', sub: '줄눈 최소화된 대형 포세린 (600각 대비 추가)', price: 55, weeks: 0.05 },
-          { id: 'elastic', label: '안방·다용도 발코니 탄성코트 (바이오세라믹)', short: '발코니 탄성', sub: '결로·곰팡이 방지 세라믹 페인트', price: 85, weeks: 0.1 }
+          { id: 'entry_1200', label: '현관 1200각 대형 타일 업그레이드', short: '1200각 업그레이드', sub: '줄눈 최소화된 대형 포세린 (600각 대비 추가)', price: 55, weeks: 0.05 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'balcony',
+    name: '베란다 · 발코니 (3개소: 안방·침실2·다용도)',
+    group: '전기·기타',
+    colorVar: '--chart-6',
+    roomFocus: 'master',
+    hint: '거실만 확장된 구조라 안방·침실2·다용도실 총 3곳의 베란다가 남습니다. 탄성코트와 바닥 타일을 조합하세요! (3D 즉시 반영)',
+    groups: [
+      {
+        id: 'paint', title: '베란다 벽·천장 도장 (3개소)', type: 'radio',
+        items: [
+          { id: 'keep', label: '벽·천장 도장 안 함', short: '', sub: '기존 상태 유지', price: 0, weeks: 0.0, tag: '유지' },
+          { id: 'water_paint', label: '친환경 수성 페인트 (3개소)', short: '수성페인트', sub: '실속형 화이트 도장', price: 65, weeks: 0.1, tag: '실속' },
+          { id: 'elastic_bio', label: '바이오세라믹 탄성코트 (3개소)', short: '탄성코트(바이오)', sub: '20년차 구축 결로·곰팡이 방지 표준 탄성코트', price: 110, weeks: 0.15, tag: '트렌드 1위' },
+          { id: 'elastic_aero', label: '고급 에어로젤 · 규조토 탄성코트 (3개소)', short: '탄성코트(에어로젤)', sub: '단열·조습 기능 강화 프리미엄 탄성코트', price: 155, weeks: 0.15, tag: '단열 특화' }
+        ]
+      },
+      {
+        id: 'tile', title: '베란다 바닥 타일 (3개소 · 덧방 기준)', type: 'radio',
+        items: [
+          { id: 'keep', label: '베란다 타일 유지', short: '', sub: '기존 바닥 타일 유지', price: 0, weeks: 0.0, tag: '유지', style: 'old' },
+          { id: 'tile_300', label: '300×300 국산 자기질 타일 (3개소)', short: '베란다 300각타일', sub: '논슬립 깔끔한 무광 그레이/베이지 타일 덧방', price: 125, weeks: 0.2, tag: '표준 추천', style: 'tile300' },
+          { id: 'tile_600', label: '600각 포세린 / 우드타일 (3개소)', short: '베란다 600각타일', sub: '줄눈 적은 대형 포세린 또는 우드타일 고급 마감', price: 195, weeks: 0.25, tag: '고급 마감', style: 'tile600' }
+        ]
+      },
+      {
+        id: 'addons', title: '베란다 추가 옵션 (복수 선택)', type: 'check',
+        items: [
+          { id: 'turning_door', label: '단열 터닝도어 교체 (안방·다용도실 2짝)', short: '단열 터닝도어', sub: '거실 확장부·주방 다용도실 외풍 차단 필수 도어', price: 110, weeks: 0.1 },
+          { id: 'storage', label: '베란다 맞춤 창고장 / 세탁실 선반장', short: '베란다 창고장', sub: '안방·다용도실 틈새 수납장 제작', price: 65, weeks: 0.1 },
+          { id: 'drain_insul', label: '배수구 유가 트랩 교체 + 결로 단열 보수', short: '유가·결로보수', sub: '냄새 차단 유가 + 외벽 곰팡이 결로 부분 보수', price: 35, weeks: 0.05 },
+          { id: 'drying_rack', label: '전동 빨래건조대 설치 (안방 베란다)', short: '전동 건조대', sub: '천장 매립/부착형 리모컨 건조대', price: 35, weeks: 0.0 }
         ]
       }
     ]
@@ -911,7 +947,7 @@ const CATEGORIES = [
         items: [
           { id: 'master_wardrobe', label: '안방 붙박이장 (무광 PET · 약 11자)', short: '안방 붙박이장', sub: '안방 상단 벽면 깔끔한 매립형 붙박이장', price: 225, weeks: 0.2 },
           { id: 'vanity', label: '안방 맞춤 화장대 / 서랍장', short: '안방 화장대', sub: '붙박이장 연계 파우더 화장대', price: 65, weeks: 0.05 },
-          { id: 'bed2_wardrobe', label: '침실2 (확장방) 붙박이장', short: '침실2 붙박이장', sub: '자녀방·서재 맞춤 수납장', price: 165, weeks: 0.15 },
+          { id: 'bed2_wardrobe', label: '침실2 붙박이장', short: '침실2 붙박이장', sub: '자녀방·서재 맞춤 수납장', price: 165, weeks: 0.15 },
           { id: 'bed3_wardrobe', label: '침실3 (입구방) 붙박이장', short: '침실3 붙박이장', sub: '드레스룸/작은방 수납장', price: 155, weeks: 0.15 }
         ]
       }
@@ -930,7 +966,7 @@ const CATEGORIES = [
         items: [
           { id: 'ac_2', label: '2대 (거실 + 안방) + 단내림 목공', short: '에어컨 2대', sub: 'LG 휘센 / 삼성 무풍 천장형 2대', price: 430, weeks: 0.3, tag: '핵심 2대', style: 'ac2' },
           { id: 'ac_3', label: '3대 (거실 + 안방 + 작은방1) + 단내림', short: '에어컨 3대', sub: '주요 3공간 쾌적 냉방', price: 560, weeks: 0.4, tag: '3대 구성', style: 'ac2' },
-          { id: 'ac_4', label: '전실 4대 (거실·안방·침실2·침실3) + 단내림', short: '에어컨 4대', sub: '확장된 전 공간 배관·단내림 포함', price: 690, weeks: 0.5, tag: '전실 4대', style: 'ac4' }
+          { id: 'ac_4', label: '전실 4대 (거실·안방·침실2·침실3) + 단내림', short: '에어컨 4대', sub: '전 공간 배관·단내림 포함', price: 690, weeks: 0.5, tag: '전실 4대', style: 'ac4' }
         ]
       }
     ]
@@ -942,11 +978,11 @@ function cloneChoices(obj) { return JSON.parse(JSON.stringify(obj)); }
 const PRESETS = {
   myplan: {
     label: '내 계획 (필름+안방유리+5T장판)',
-    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: false, aircon: false },
+    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, balcony: true, furniture: false, aircon: false },
     choices: {
       demo: {
         floor_demo: 'vinyl_sand', bath_main_demo: 'full', bath_master_demo: 'full',
-        addons: { door_frame: true, molding_base: true, kitchen_sink: false, kitchen_tile: false, sash_partial: false, sash_full: false, entry_shoe: true, entry_tile: true, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
+        addons: { door_frame: true, molding_base: true, kitchen_sink: false, kitchen_tile: false, sash_partial: false, sash_full: false, entry_shoe: true, entry_tile: true, balcony_tile: false, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
       },
       sash: { main: 'film', addons: { master_glass: true, silicone: false, weatherstrip: false } },
       kitchen: { main: 'film', addons: { sink_bowl: true, faucet: true, hood: true, countertop: false, midway: false, dishwasher: false, fridge_cab: false } },
@@ -956,7 +992,8 @@ const PRESETS = {
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'full_600', addons: { shower_glass: true, nickel_led: false, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', addons: { indirect_bar: true, pendant: true, fan: false, euro_switch: false, breaker: false } },
-      entry_tile: { door: 'slim_door', shoe: 'shoe_new', addons: { entry_600: true, entry_1200: false, elastic: true } },
+      entry_tile: { door: 'slim_door', shoe: 'shoe_new', addons: { entry_600: true, entry_1200: false } },
+      balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
       furniture: { addons: { master_wardrobe: true, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
       aircon: { main: 'ac_4' }
     },
@@ -964,11 +1001,11 @@ const PRESETS = {
   },
   budget: {
     label: '가성비 최소수리',
-    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: false, aircon: false },
+    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, balcony: true, furniture: false, aircon: false },
     choices: {
       demo: {
         floor_demo: 'vinyl_sand', bath_main_demo: 'overlay', bath_master_demo: 'overlay',
-        addons: { door_frame: false, molding_base: true, kitchen_sink: false, kitchen_tile: false, sash_partial: false, sash_full: false, entry_shoe: false, entry_tile: true, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
+        addons: { door_frame: false, molding_base: true, kitchen_sink: false, kitchen_tile: false, sash_partial: false, sash_full: false, entry_shoe: false, entry_tile: true, balcony_tile: false, light_box: false, old_closet: false, old_artwall: false, waste_truck: true }
       },
       sash: { main: 'film', addons: { master_glass: true, silicone: false, weatherstrip: false } },
       kitchen: { main: 'film', addons: { sink_bowl: false, faucet: false, hood: false, countertop: false, midway: false, dishwasher: false, fridge_cab: false } },
@@ -978,7 +1015,8 @@ const PRESETS = {
       bath_main: { main: 'overlay_300', addons: { nickel_led: false, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'overlay_300', addons: { shower_glass: false, nickel_led: false, himpel: false, masonry_concealed: false } },
       lighting: { main: 'basic_led', addons: { indirect_bar: false, pendant: false, fan: false, euro_switch: false, breaker: false } },
-      entry_tile: { door: 'no_door', shoe: 'shoe_film', addons: { entry_600: true, entry_1200: false, elastic: true } },
+      entry_tile: { door: 'no_door', shoe: 'shoe_film', addons: { entry_600: true, entry_1200: false } },
+      balcony: { paint: 'elastic_bio', tile: 'keep', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
       furniture: { addons: { master_wardrobe: true, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
       aircon: { main: 'ac_2' }
     },
@@ -986,11 +1024,11 @@ const PRESETS = {
   },
   trend: {
     label: '요즘 33평 국룰',
-    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: true, aircon: false },
+    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, balcony: true, furniture: true, aircon: false },
     choices: {
       demo: {
         floor_demo: 'maru_std', bath_main_demo: 'full', bath_master_demo: 'full',
-        addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: false, entry_shoe: true, entry_tile: true, light_box: true, old_closet: true, old_artwall: false, waste_truck: true }
+        addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: false, entry_shoe: true, entry_tile: true, balcony_tile: false, light_box: true, old_closet: true, old_artwall: false, waste_truck: true }
       },
       sash: { main: 'film', addons: { master_glass: true, silicone: true, weatherstrip: true } },
       kitchen: { main: 'replace_eng', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, midway: true, dishwasher: false, fridge_cab: false } },
@@ -1000,7 +1038,8 @@ const PRESETS = {
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: true, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'full_600', addons: { shower_glass: true, nickel_led: true, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', addons: { indirect_bar: true, pendant: true, fan: false, euro_switch: false, breaker: true } },
-      entry_tile: { door: 'slim_door', shoe: 'shoe_new', addons: { entry_600: true, entry_1200: false, elastic: true } },
+      entry_tile: { door: 'slim_door', shoe: 'shoe_new', addons: { entry_600: true, entry_1200: false } },
+      balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: true, storage: false, drain_insul: true, drying_rack: false } },
       furniture: { addons: { master_wardrobe: true, vanity: true, bed2_wardrobe: true, bed3_wardrobe: false } },
       aircon: { main: 'ac_4' }
     },
@@ -1008,11 +1047,11 @@ const PRESETS = {
   },
   full: {
     label: '풀 올수리',
-    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, furniture: true, aircon: true },
+    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, balcony: true, furniture: true, aircon: true },
     choices: {
       demo: {
         floor_demo: 'maru_std', bath_main_demo: 'full', bath_master_demo: 'full',
-        addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: true, entry_shoe: true, entry_tile: true, light_box: true, old_closet: true, old_artwall: true, waste_truck: true }
+        addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: true, entry_shoe: true, entry_tile: true, balcony_tile: true, light_box: true, old_closet: true, old_artwall: true, waste_truck: true }
       },
       sash: { main: 'full_lx', addons: { master_glass: false, silicone: false, weatherstrip: false } },
       kitchen: { main: 'replace_ceramic', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, midway: true, dishwasher: true, fridge_cab: true } },
@@ -1022,7 +1061,8 @@ const PRESETS = {
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: true, glass_part: false, masonry: true, concealed: true } },
       bath_master: { main: 'full_600', addons: { shower_glass: false, nickel_led: true, himpel: true, masonry_concealed: true } },
       lighting: { main: 'downlight', addons: { indirect_bar: true, pendant: true, fan: true, euro_switch: true, breaker: true } },
-      entry_tile: { door: 'prem_door', shoe: 'shoe_bench', addons: { entry_600: true, entry_1200: true, elastic: true } },
+      entry_tile: { door: 'prem_door', shoe: 'shoe_bench', addons: { entry_600: true, entry_1200: true } },
+      balcony: { paint: 'elastic_aero', tile: 'tile_600', addons: { turning_door: true, storage: true, drain_insul: true, drying_rack: true } },
       furniture: { addons: { master_wardrobe: true, vanity: true, bed2_wardrobe: true, bed3_wardrobe: true } },
       aircon: { main: 'ac_4' }
     },
@@ -1030,7 +1070,7 @@ const PRESETS = {
   },
   original: {
     label: '20년전 원상',
-    enabled: { demo: false, sash: false, kitchen: false, floor: false, wall: false, wood: false, bath_main: false, bath_master: false, lighting: false, entry_tile: false, furniture: false, aircon: false },
+    enabled: { demo: false, sash: false, kitchen: false, floor: false, wall: false, wood: false, bath_main: false, bath_master: false, lighting: false, entry_tile: false, balcony: false, furniture: false, aircon: false },
     choices: {},
     clean: false, pipe: false
   }
@@ -1050,7 +1090,7 @@ const state = {
   pipe: false,
   tone: 'cream',
   mirror: false,
-  expanded: true,
+  expandMode: 'living', // 'living' (거실만 확장 - 실제) | 'both' (거실+침실2 확장) | 'none' (비확장 원도면)
   compareBefore: false,
   showLabels: true,
   wallMode: 'cutaway',
@@ -1139,6 +1179,7 @@ function syncDemoFromPlan() {
       sash_full: sashFull,
       entry_shoe: entryShoe,
       entry_tile: entryTile,
+      balcony_tile: !!state.choices.demo?.addons?.balcony_tile,
       light_box: lightBox,
       old_closet: !!state.choices.demo?.addons?.old_closet,
       old_artwall: !!state.choices.demo?.addons?.old_artwall,
@@ -1342,6 +1383,8 @@ function getVisualConfig() {
   const shoeMode = isOn('entry_tile') && entryShoeItem ? entryShoeItem.id : 'shoe_keep';
   const wallUpdated = isOn('wall') && ((wallLivingItem && wallLivingItem.id !== 'keep') || (wallRoomsItem && wallRoomsItem.id !== 'keep'));
   const woodUpdated = isOn('wood') && ((woodFrameItem && woodFrameItem.id !== 'frame_keep') || (woodDoorItem && woodDoorItem.id !== 'door_keep'));
+  const balcPaintItem = findRadio('balcony', 'paint');
+  const balcTileItem = findRadio('balcony', 'tile');
 
   return {
     isBefore, tone,
@@ -1360,6 +1403,8 @@ function getVisualConfig() {
     entryStyle,
     entryTile1200: !!(entryAdd.entry_1200),
     entryTileNew: !!(entryAdd.entry_600 || entryAdd.entry_1200),
+    balconyPaintNew: !!(balcPaintItem && balcPaintItem.id !== 'keep'),
+    balconyTileStyle: balcTileItem ? balcTileItem.style : 'old',
     shoeNew: shoeMode === 'shoe_new' || shoeMode === 'shoe_bench',
     shoeRefreshed: shoeMode !== 'shoe_keep',
     furnMaster: !!furnAdd.master_wardrobe,
@@ -1373,16 +1418,18 @@ function getVisualConfig() {
 function getRooms() {
   const mk = pts => pts.map(([x, z]) => [mx(x), z]);
   const rooms = [];
+  const isLivingExp = state.expandMode === 'living' || state.expandMode === 'both';
+  const isBed2Exp = state.expandMode === 'both';
 
-  // 1) Top-Left: 침실2 (3,000×3,300) + 좌측 발코니 (1,300×3,300)
-  if (state.expanded) {
+  // 1) Top-Left: 침실2 (3,000×3,300) + 좌측 베란다 (1,300×3,300) — 거실만 확장 시 침실2 베란다 존재!
+  if (isBed2Exp) {
     rooms.push({
       id: 'bed2', name: '침실2 (확장)', cat: 'floor', type: 'room', center: [mx(2.15), 7.35],
       poly: mk([[0.0,5.7],[4.3,5.7],[4.3,9.0],[0.0,9.0]])
     });
   } else {
     rooms.push({
-      id: 'balc_bed2', name: '발코니', cat: 'sash', type: 'balcony', center: [mx(0.65), 7.35],
+      id: 'balc_bed2', name: '침실2 베란다', cat: 'balcony', type: 'balcony', center: [mx(0.65), 7.35],
       poly: mk([[0.0,5.7],[1.3,5.7],[1.3,9.0],[0.0,9.0]])
     });
     rooms.push({
@@ -1405,13 +1452,13 @@ function getRooms() {
     poly: mk([[4.3,5.7],[6.5,5.7],[6.5,7.4],[4.3,7.4]])
   });
 
-  // 3) Top-Right: 안방 (3,600×4,500) + 안방 발코니 (1,700×3,700) + 우측상단 실외기실(X)
+  // 3) Top-Right: 안방 (3,600×4,500) + 안방 베란다 (1,700×3,700) + 우측상단 실외기실(X)
   rooms.push({
     id: 'master', name: '안방', cat: 'furniture', type: 'room', center: [mx(8.3), 6.75],
     poly: mk([[6.5,4.5],[10.1,4.5],[10.1,9.0],[6.5,9.0]])
   });
   rooms.push({
-    id: 'balc_master', name: '안방 발코니', cat: 'sash', type: 'balcony', center: [mx(10.95), 6.35],
+    id: 'balc_master', name: '안방 베란다', cat: 'balcony', type: 'balcony', center: [mx(10.95), 6.35],
     poly: mk([[10.1,4.5],[11.8,4.5],[11.8,8.2],[10.1,8.2]])
   });
   rooms.push({
@@ -1426,7 +1473,7 @@ function getRooms() {
   });
 
   // 5) Bottom-Right: 거실 (확장 시 5,300×4,500 / 비확장 시 3,600×4,500 + 발코니 1,700×4,500)
-  if (state.expanded) {
+  if (isLivingExp) {
     rooms.push({
       id: 'living', name: '거실 (확장)', cat: 'lighting', type: 'living', center: [mx(9.15), 2.25],
       poly: mk([[6.5,0.0],[11.8,0.0],[11.8,4.5],[6.5,4.5]])
@@ -1437,7 +1484,7 @@ function getRooms() {
       poly: mk([[6.5,0.0],[10.1,0.0],[10.1,4.5],[6.5,4.5]])
     });
     rooms.push({
-      id: 'balc_living', name: '거실 발코니', cat: 'sash', type: 'balcony', center: [mx(10.95), 2.25],
+      id: 'balc_living', name: '거실 베란다', cat: 'balcony', type: 'balcony', center: [mx(10.95), 2.25],
       poly: mk([[10.1,0.0],[11.8,0.0],[11.8,4.5],[10.1,4.5]])
     });
   }
@@ -1448,13 +1495,13 @@ function getRooms() {
     poly: mk([[5.0,0.0],[6.5,0.0],[6.5,1.4],[5.0,1.4]])
   });
 
-  // 7) Bottom-Left: 침실3 (3,300×2,700) + 좌측 하단 돌출 발코니/다용도실 (2,700+1,400)
+  // 7) Bottom-Left: 침실3 (3,300×2,700) + 좌측 하단 돌출 다용도 베란다 (2,700+1,400)
   rooms.push({
     id: 'bed3', name: '침실3', cat: 'floor', type: 'room', center: [mx(3.35), 1.35],
     poly: mk([[1.7,0.0],[5.0,0.0],[5.0,2.7],[1.7,2.7]])
   });
   rooms.push({
-    id: 'utility', name: '발코니(다용도)', cat: 'entry_tile', type: 'balcony', center: [mx(1.15), 0.75],
+    id: 'utility', name: '다용도 베란다', cat: 'balcony', type: 'balcony', center: [mx(1.15), 0.75],
     poly: mk([[0.15,2.7],[1.7,2.7],[1.7,-1.4],[0.7,-1.4],[0.7,1.5],[0.15,1.5]])
   });
 
@@ -1562,8 +1609,10 @@ function getFloorStyleForRoom(room, vis) {
   const t = vis.tone;
   if (room.type === 'shaft') return { base: '#94a3b8', line: '#64748b', pattern: 'cross' };
   if (room.type === 'balcony') {
-    const clean = !vis.isBefore && state.enabled.entry_tile && !!state.choices.entry_tile?.addons?.elastic;
-    return { base: clean ? '#d9d5ce' : '#bcb5a9', line: clean ? '#c1bcb2' : '#9f988c', pattern: 'tile300' };
+    if (vis.balconyTileStyle === 'tile600') return { base: '#e2ddd4', line: '#c8c2b7', pattern: 'tile600' };
+    if (vis.balconyTileStyle === 'tile300') return { base: '#d9d5ce', line: '#bdb7ad', pattern: 'tile300' };
+    const cleanPaint = vis.balconyPaintNew;
+    return { base: cleanPaint ? '#cdc6ba' : '#bcb5a9', line: cleanPaint ? '#b3aba0' : '#9f988c', pattern: 'tile300' };
   }
   if (room.type === 'entry') {
     if (!vis.entryTileNew) return { base: '#9e9283', line: '#7e7366', pattern: 'tile300' };
@@ -1782,11 +1831,13 @@ function render3D() {
     { t0: 0.14, t1: 0.86, y0: 0.42, y1: 1.95, type: 'window', frameCol: vis.sashColor, glassCol });
 
   // --- INTERIOR WALLS & DOORS ---
+  const isLivingExp = state.expandMode === 'living' || state.expandMode === 'both';
+  const isBed2Exp = state.expandMode === 'both';
   // 침실2 <-> 주방/식당 (door at right)
   addWallSegment(drawList, 0.0, 5.7, 4.3, 5.7, intH, 0.12, wTop, wCol, wStroke, W, H,
     { t0: 0.76, t1: 0.96, y0: 0, y1: 1.65, type: 'door', frameCol: vis.woodColor });
-  // Optional 침실2 non-extended inner sash
-  if (!state.expanded) {
+  // 침실2 비확장 시 내부 분합창 (거실만 확장 시 침실2 베란다 구분창 표시!)
+  if (!isBed2Exp) {
     addWallSegment(drawList, 1.3, 5.7, 1.3, 9.0, intH, 0.10, wTop, wCol, wStroke, W, H,
       { t0: 0.12, t1: 0.88, y0: 0.12, y1: 1.72, type: 'window', frameCol: vis.sashColor, glassCol });
   }
@@ -1814,7 +1865,7 @@ function render3D() {
   addWallSegment(drawList, 10.1, 4.5, 11.8, 4.5, intH, 0.12, wTop, wCol, wStroke, W, H,
     { t0: 0.25, t1: 0.78, y0: 0, y1: 1.68, type: 'door', frameCol: vis.sashColor });
   // 비확장 시 거실 분합창
-  if (!state.expanded) {
+  if (!isLivingExp) {
     addWallSegment(drawList, 10.1, 0.0, 10.1, 4.5, intH, 0.10, wTop, wCol, wStroke, W, H,
       { t0: 0.08, t1: 0.92, y0: 0.08, y1: 1.72, type: 'window', frameCol: vis.sashColor, glassCol });
   }
@@ -1881,7 +1932,7 @@ function render3D() {
   // Coffee table
   addBox(drawList, 7.90, 0.03, 1.85, 9.05, 0.34, 2.75, '#f6f3ee', '#dcd4c8', '#cec5b8', 'rgba(0,0,0,0.14)', W, H);
   // Sculptural Indoor Planter in sunlit living corner
-  if (state.expanded) {
+  if (isLivingExp) {
     addBox(drawList, 10.95, 0.02, 3.65, 11.45, 0.45, 4.15, '#e8e2d8', '#d6cfc3', '#c8c0b4', 'rgba(0,0,0,0.14)', W, H);
     addBox(drawList, 11.00, 0.45, 3.70, 11.40, 1.08, 4.10, '#6e8c68', '#5b7855', '#4e6949', 'rgba(0,0,0,0.14)', W, H);
   }
@@ -1901,9 +1952,13 @@ function render3D() {
     addBox(drawList, 6.72, 0.02, 8.26, 9.95, 1.72, 8.88, vis.tone.cabinet, shadeHex(vis.tone.cabinet, 0.94), shadeHex(vis.tone.cabinet, 0.89), 'rgba(0,0,0,0.16)', W, H);
   }
 
-  // 4) BEDROOM 2 (침실2, top-left)
-  addBox(drawList, 1.45, 0.02, 7.30, 3.15, 0.40, 8.75, '#eef2f6', '#d8dee6', '#cbd2dc', 'rgba(0,0,0,0.14)', W, H);
-  addBox(drawList, 0.25, 0.02, 5.95, 1.15, 0.72, 7.10, '#efeae1', '#d8d0c3', '#c8bfb2', 'rgba(0,0,0,0.14)', W, H);
+  // 4) BEDROOM 2 (침실2, top-left — adapts cleanly when 침실2 베란다 is kept!)
+  addBox(drawList, 1.55, 0.02, 7.35, 3.20, 0.40, 8.75, '#eef2f6', '#d8dee6', '#cbd2dc', 'rgba(0,0,0,0.14)', W, H);
+  if (isBed2Exp) {
+    addBox(drawList, 0.25, 0.02, 5.95, 1.15, 0.72, 7.10, '#efeae1', '#d8d0c3', '#c8bfb2', 'rgba(0,0,0,0.14)', W, H);
+  } else {
+    addBox(drawList, 1.48, 0.02, 5.88, 2.48, 0.72, 6.55, '#efeae1', '#d8d0c3', '#c8bfb2', 'rgba(0,0,0,0.14)', W, H);
+  }
   if (vis.furnBed2) {
     addBox(drawList, 3.55, 0.02, 6.75, 4.18, 1.72, 8.85, vis.tone.cabinet, shadeHex(vis.tone.cabinet, 0.94), shadeHex(vis.tone.cabinet, 0.88), 'rgba(0,0,0,0.16)', W, H);
   }
@@ -2627,10 +2682,13 @@ document.querySelectorAll('.cam-btn').forEach(btn => {
 });
 
 document.getElementById('btnExpand').addEventListener('click', (e) => {
-  state.expanded = !state.expanded;
-  e.target.textContent = state.expanded ? '확장형' : '원도면(비확장)';
-  e.target.classList.toggle('border-[var(--primary)]', state.expanded);
-  e.target.classList.toggle('text-[var(--primary)]', state.expanded);
+  const order = ['living', 'both', 'none'];
+  const labels = { living: '거실만 확장', both: '거실+침실2 확장', none: '원도면(비확장)' };
+  state.expandMode = order[(order.indexOf(state.expandMode) + 1) % order.length];
+  e.target.textContent = labels[state.expandMode];
+  const isExp = state.expandMode !== 'none';
+  e.target.classList.toggle('border-[var(--primary)]', isExp);
+  e.target.classList.toggle('text-[var(--primary)]', isExp);
 });
 
 document.getElementById('btnMirror').addEventListener('click', (e) => {
