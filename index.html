@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0755';
+      var APP_VERSION = '20261222-0759';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -652,8 +652,8 @@ const CATEGORIES = [
       {
         id: 'addons', title: '주방 세부 업그레이드 (복수 선택)', type: 'check',
         items: [
-          { id: 'sink_bowl', label: '백조 사각싱크볼 교체 (850~860)', short: '사각싱크볼', sub: '기존 원형/라운드볼 → 엠보 사각싱크볼 교체', price: 40, weeks: 0.05 },
-          { id: 'faucet', label: '무광니켈 거위목 수전 교체', short: '거위목 수전', sub: '폭포/일반 겸용 디자인 주방 수전', price: 25, weeks: 0.0 },
+          { id: 'sink_bowl', label: '백조 사각싱크볼 (자가구매 22만 + 설치 공임 13만)', short: '백조 사각볼(자가)', sub: '국내 1위 백조 사각볼 직접 구매 + 타공·실리콘 설치 의뢰', price: 35, weeks: 0.05 },
+          { id: 'faucet', label: '국산 KS 무광 거위목 수전 (자가구매 10만 + 설치 5만)', short: 'KS 거위목수전(자가)', sub: '대림·로얄·더존 등 KS인증 제품 자가구매 (초저가 누수 방지)', price: 15, weeks: 0.0 },
           { id: 'hood', label: '빌트인 히든 후드 교체 (하츠 등)', short: '히든후드', sub: '노출 후드 → 깔끔한 매립형 후드', price: 45, weeks: 0.05 },
           { id: 'countertop', label: '상판만 엔지니어드스톤(칸스톤) 교체', short: '상판교체', sub: '4년차 하부장 유지하면서 상판만 업그레이드', price: 160, weeks: 0.15 },
           { id: 'midway', label: '주방 벽(미드웨이) 600각 타일/판넬 시공', short: '주방벽 타일', sub: '깔끔한 600각 타일 또는 인테리어 판넬 마감', price: 50, weeks: 0.1 },
@@ -802,7 +802,9 @@ const CATEGORIES = [
       {
         id: 'addons', title: '욕실 세부 옵션 (복수 선택)', type: 'check',
         items: [
-          { id: 'nickel_led', label: '무광 니켈 수전 + LED 간접거울장 업그레이드', short: '무광수전·LED장', sub: '기본 크롬 수전 → 무광 니켈 + 간접등 거울장', price: 45, weeks: 0.0 },
+          { id: 'byo_faucet_cab', label: '자가구매: 국산 KS 무광수전 + 슬라이딩·LED 거울장', short: 'KS수전·거울장(자가)', sub: '대림·로얄 KS 무광수전(15만) + 닥터바스 등 거울장(13만) · 욕실팀 부착', price: 28, weeks: 0.0 },
+          { id: 'nickel_led', label: '업체 일괄: 무광 니켈 수전 + LED 간접거울장', short: '무광수전·LED장(일괄)', sub: '업체 자재 공급·시공 일괄 업그레이드', price: 45, weeks: 0.0 },
+          { id: 'damper_fan', label: '자가구매: 힘펠 전동댐퍼 정풍량 환풍기', short: '전동댐퍼 환풍기', sub: '20년차 구축 담배냄새·역류 차단 필수 (제품 5만 + 결선 1만)', price: 6, weeks: 0.0 },
           { id: 'himpel', label: '힘펠 휴젠뜨 (온풍·제습·환풍기)', short: '휴젠뜨', sub: '겨울철 따뜻한 욕실 + 결로/곰팡이 예방', price: 40, weeks: 0.0 },
           { id: 'glass_part', label: '욕조 대신 강화유리 샤워파티션 변경', short: '유리파티션', sub: '샤워부스형 개방감 구성', price: 20, weeks: 0.0 },
           { id: 'masonry', label: '조적 욕조 / 조적 파티션·선반 제작', short: '조적 시공', sub: '호텔식 타일 마감 조적 욕조·선반', price: 120, weeks: 0.2, styleOverride: 'hotel' },
@@ -831,8 +833,10 @@ const CATEGORIES = [
       {
         id: 'addons', title: '안방 욕실 세부 옵션 (복수 선택)', type: 'check',
         items: [
+          { id: 'byo_faucet_cab', label: '자가구매: 국산 KS 무광수전 + 슬라이딩·LED 거울장', short: 'KS수전·거울장(자가)', sub: '국산 KS 무광수전 + 온라인 거울장 직접 구매 · 욕실팀 부착', price: 22, weeks: 0.0 },
+          { id: 'nickel_led', label: '업체 일괄: 무광 니켈 수전 + LED 거울장', short: '무광수전·LED장(일괄)', sub: '업체 자재 공급·시공 일괄 업그레이드', price: 35, weeks: 0.0 },
+          { id: 'damper_fan', label: '자가구매: 힘펠 전동댐퍼 정풍량 환풍기', short: '전동댐퍼 환풍기', sub: '아랫집 냄새·역류 차단 전동댐퍼 환풍기 (제품 5만 + 결선 1만)', price: 6, weeks: 0.0 },
           { id: 'shower_glass', label: '투명 강화유리 샤워파티션', short: '유리파티션', sub: '물튀김 방지 슬림 유리 파티션', price: 35, weeks: 0.0 },
-          { id: 'nickel_led', label: '무광 니켈 수전 + LED 거울장 업그레이드', short: '무광수전·LED장', sub: '호텔식 무광 수전 + 간접조명 거울', price: 35, weeks: 0.0 },
           { id: 'himpel', label: '힘펠 휴젠뜨 설치', short: '휴젠뜨', sub: '안방 욕실 습기·냄새 빠른 건조', price: 40, weeks: 0.0 },
           { id: 'masonry_concealed', label: '조적 파티션 + 매립 수전', short: '조적+매립수전', sub: '프리미엄 호텔식 건식 감성', price: 135, weeks: 0.2, styleOverride: 'hotel' }
         ]
@@ -867,7 +871,8 @@ const CATEGORIES = [
         id: 'addons', title: '추가 조명 · 전기 옵션 (복수 선택)', type: 'check',
         items: [
           { id: 'indirect_bar', label: '커튼박스 · 우물천장 간접조명 (T5/LED바)', short: '간접조명', sub: '은은한 호텔 무드 간접등 배선·시공', price: 45, weeks: 0.05 },
-          { id: 'pendant', label: '식탁 펜던트 등 배선·설치', short: '식탁등', sub: '사선 주방 다이닝 포인트 조명', price: 25, weeks: 0.0 },
+          { id: 'pendant_byo', label: '자가구매 식탁등 (8만) + 전기 마감날 설치', short: '식탁등(자가)', sub: '쿠팡·이케아 등 직접 구매 + 전기 기사님 마감 날 함께 설치', price: 10, weeks: 0.0 },
+          { id: 'pendant', label: '업체 일괄: 식탁 펜던트 등 배선·설치', short: '식탁등(일괄)', sub: '사선 주방 다이닝 포인트 조명 공급·설치', price: 25, weeks: 0.0 },
           { id: 'euro_switch', label: '융(JUNG) / 아테오 유럽형 스위치 업그레이드', short: '유럽형 스위치', sub: '거실·주방 주요 스위치 프리미엄 디자인 교체', price: 45, weeks: 0.0 },
           { id: 'breaker', label: '노후 분전반(두꺼비집) 교체 & 인덕션 전용선', short: '분전반·인덕션선', sub: '20년차 아파트 전기 안전·인덕션 3구 단독 배선', price: 40, weeks: 0.05 }
         ]
@@ -1022,9 +1027,9 @@ const PRESETS = {
       floor: { living: 'vinyl_50', rooms: 'vinyl_22', addons: { leveling: true, door_trim: false } },
       wall: { living: 'diamant', rooms: 'silk_std', addons: { prep_board: false } },
       wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
-      bath_main: { main: 'full_300', addons: { nickel_led: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
-      bath_master: { main: 'overlay_300', addons: { shower_glass: false, nickel_led: true, himpel: false, masonry_concealed: false } },
-      lighting: { main: 'downlight', fan: 'fan_byo', addons: { indirect_bar: true, pendant: false, euro_switch: false, breaker: false } },
+      bath_main: { main: 'full_300', addons: { byo_faucet_cab: true, nickel_led: false, damper_fan: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
+      bath_master: { main: 'overlay_300', addons: { byo_faucet_cab: true, nickel_led: false, damper_fan: true, shower_glass: false, himpel: false, masonry_concealed: false } },
+      lighting: { main: 'downlight', fan: 'fan_byo', addons: { indirect_bar: true, pendant_byo: true, pendant: false, euro_switch: false, breaker: false } },
       entry_tile: { door: 'slim_door', shoe: 'shoe_film', addons: { entry_600: true, entry_1200: false } },
       balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
       furniture: { addons: { master_wardrobe: true, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
