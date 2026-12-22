@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0806';
+      var APP_VERSION = '20261222-0909';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -359,6 +359,9 @@
         <button data-preset="expert" class="preset-btn active text-xs font-semibold px-3 py-1 rounded-full shrink-0 cursor-pointer">
           ★ 30년차 전문가 최적화
         </button>
+        <button data-preset="threads27" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+          🧵 스레드 27종 공개
+        </button>
         <button data-preset="budget" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
           가성비 최소수리
         </button>
@@ -651,7 +654,7 @@ const CATEGORIES = [
         items: [
           { id: 'keep', label: '주방 벽타일 유지', short: '', sub: '기존 주방 벽타일 그대로 사용', price: 0, weeks: 0.0, tag: '유지', style: 'old' },
           { id: 'tile_300', label: '300×600각 세라믹/포세린 타일 (덧방 가능)', short: '주방 300×600타일', sub: '싱크대 유지 시 기존 타일 위 덧방 시공 가능 (상판 손상 최소화·실리콘 마감)', price: 45, weeks: 0.1, tag: '가성비 추천', style: 'tile_300' },
-          { id: 'tile_600', label: '600×600각 대형 포세린 타일', short: '주방 600각타일', sub: '줄눈 최소화·호텔식 무광 스톤 마감 (두께·평탄도에 따라 철거 권장)', price: 65, weeks: 0.1, tag: '트렌드 1위', style: 'tile_600' },
+          { id: 'tile_600', label: '600×600 / 800×800각 대형 포세린 타일', short: '주방 600~800각타일', sub: '줄눈 최소화·호텔식 무광 스톤 마감 (두께·평탄도에 따라 철거 권장)', price: 65, weeks: 0.1, tag: '트렌드 1위', style: 'tile_600' },
           { id: 'panel', label: '미드웨이 키친판넬 / 인조대리석 벽체', short: '주방 키친판넬', sub: '줄눈 ZERO · 기름때 청소 최강 · 기존 타일 위 덧방 가능', price: 75, weeks: 0.1, tag: '줄눈 제로', style: 'panel' }
         ]
       },
@@ -1015,6 +1018,30 @@ const PRESETS = {
       entry_tile: { door: 'slim_door', shoe: 'shoe_film', addons: { entry_600: true, entry_1200: false } },
       balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
       furniture: { addons: { master_wardrobe: true, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
+      aircon: { main: 'ac_4' }
+    },
+    clean: true, pipe: false
+  },
+  threads27: {
+    label: '🧵 스레드 27종 공개 (@allbarun_design)',
+    tone: 'oak',
+    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, balcony: true, furniture: false, aircon: false },
+    choices: {
+      demo: {
+        floor_demo: 'maru_std', bath_main_demo: 'full', bath_master_demo: 'full',
+        addons: { door_frame: true, molding_base: true, kitchen_sink: true, kitchen_tile: true, sash_partial: false, sash_full: true, entry_shoe: false, entry_tile: true, balcony_tile: false, light_box: true, old_closet: false, old_artwall: false, waste_truck: true }
+      },
+      sash: { main: 'full_kcc', addons: { master_glass: false, silicone: false, weatherstrip: false } },
+      kitchen: { main: 'replace_eng', tile: 'tile_600', addons: { sink_bowl: true, faucet: true, hood: true, countertop: false, dishwasher: false, fridge_cab: false } },
+      floor: { living: 'gangmaru_wide', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
+      wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: false } },
+      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', addons: { baseboard: true, coffered: true, curtain_box: true, arch_gate: false } },
+      bath_main: { main: 'full_600', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
+      bath_master: { main: 'full_600', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, shower_glass: true, himpel: false, masonry_concealed: false } },
+      lighting: { main: 'downlight', fan: 'fan_brand', addons: { indirect_bar: true, pendant_byo: false, pendant: true, euro_switch: false, breaker: true } },
+      entry_tile: { door: 'slim_door', shoe: 'shoe_film', addons: { entry_600: true, entry_1200: true } },
+      balcony: { paint: 'elastic_bio', tile: 'tile_300', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
+      furniture: { addons: { master_wardrobe: false, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
       aircon: { main: 'ac_4' }
     },
     clean: true, pipe: false
@@ -2691,6 +2718,10 @@ document.querySelectorAll('.preset-btn').forEach(btn => {
     state.choices = cloneChoices(p.choices);
     state.clean = p.clean;
     state.pipe = p.pipe;
+    if (p.tone && TONES[p.tone]) {
+      state.tone = p.tone;
+      document.querySelectorAll('#toneSwatches .swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.tone === p.tone));
+    }
     state.compareBefore = false;
     updateCompareBtn();
     updateAll();
