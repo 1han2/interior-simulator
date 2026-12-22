@@ -2205,15 +2205,16 @@ document.getElementById('btnCopyQuote').addEventListener('click', () => {
 window.addEventListener('themechange', () => {});
 
 
-// Open-web Light/Dark theme toggle
+// Open-web Light/Dark theme toggle (Always default to Day/Light mode; Dark mode optional)
 const themeBtn = document.getElementById("btnTheme");
 if (themeBtn) {
   const applyTheme = (dark) => {
     document.documentElement.classList.toggle("dark", dark);
     document.documentElement.classList.toggle("light", !dark);
-    themeBtn.textContent = dark ? "☾" : "☀︎";
+    themeBtn.textContent = dark ? "☀︎" : "☾";
+    themeBtn.title = dark ? "데이(라이트) 모드로 전환" : "다크 모드로 전환";
   };
-  applyTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  applyTheme(false);
   themeBtn.addEventListener("click", () => {
     applyTheme(!document.documentElement.classList.contains("dark"));
   });
