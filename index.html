@@ -139,9 +139,12 @@
 
     .canvas-grab {
       cursor: grab;
-      touch-action: none;
+      touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
+    }
+    .canvas-grab.free-orbit {
+      touch-action: none;
     }
     .canvas-grab:active { cursor: grabbing; }
 
@@ -340,7 +343,7 @@
           </div>
 
           <!-- 3D Canvas -->
-          <div class="relative w-full" style="height: clamp(340px, 50vh, 500px);">
+          <div class="relative w-full h-[270px] sm:h-[380px] lg:h-[470px]">
             <canvas id="sceneCanvas" class="w-full h-full block canvas-grab"></canvas>
 
             <!-- Top-left Status Badge -->
@@ -360,10 +363,10 @@
               <button id="toggleWalls" title="벽 높이 전환 (반절개/전체/낮은벽)" class="w-8 h-8 rounded-xl backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] text-[var(--foreground)] font-semibold text-xs cursor-pointer shadow-sm transition">벽</button>
             </div>
 
-            <!-- Bottom Swatches & Gesture Hint -->
-            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-              <div class="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] shadow-sm">
-                <span class="text-xs text-[var(--muted-foreground)] font-semibold">인테리어 톤</span>
+            <!-- Bottom Swatches & Mobile-Safe Controls -->
+            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
+              <div class="pointer-events-auto flex items-center gap-2 px-2.5 py-1 rounded-full backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] shadow-sm">
+                <span class="text-xs text-[var(--muted-foreground)] font-semibold">톤</span>
                 <div class="flex items-center gap-1.5" id="toneSwatches">
                   <button data-tone="cream" title="웜화이트 · 사하라 크림" class="swatch-btn active" style="background: linear-gradient(135deg, #f5f1e8 50%, #dfd5c5 50%);"></button>
                   <button data-tone="oak" title="화이트 · 내추럴 오크" class="swatch-btn" style="background: linear-gradient(135deg, #f8f7f4 50%, #cfb088 50%);"></button>
@@ -371,8 +374,16 @@
                   <button data-tone="walnut" title="크림 · 미드월넛 포인트" class="swatch-btn" style="background: linear-gradient(135deg, #f2ede4 50%, #967252 50%);"></button>
                 </div>
               </div>
-              <div class="px-3 py-1 rounded-full backdrop-blur-md bg-[var(--card)]/85 border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
-                드래그: 회전 · 두 손/휠: 줌 · 공간 탭: 옵션 열기
+              <div class="pointer-events-auto flex items-center gap-1.5">
+                <button id="btnFreeOrbit" title="모바일에서 상하 기울기까지 자유롭게 회전" class="lg:hidden px-2.5 py-1 rounded-full backdrop-blur-md bg-[var(--card)]/90 border border-[var(--card-border)] text-xs font-medium text-[var(--foreground)] shadow-sm cursor-pointer transition">
+                  좌우회전 · 스크롤
+                </button>
+                <button id="btnJumpOptions" class="lg:hidden px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shadow-sm cursor-pointer">
+                  옵션 보기 ↓
+                </button>
+                <div class="hidden lg:block px-3 py-1 rounded-full backdrop-blur-md bg-[var(--card)]/85 border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+                  드래그: 360° 회전 · 휠: 줌 · 공간 클릭: 옵션 열기
+                </div>
               </div>
             </div>
           </div>
@@ -383,7 +394,7 @@
       </section>
 
       <!-- RIGHT COLUMN: BIG SECTION COST LIST (Click any section to expand & pick options!) -->
-      <section class="lg:col-span-6 xl:col-span-5 space-y-2.5">
+      <section id="optionsSection" class="lg:col-span-6 xl:col-span-5 space-y-2.5 scroll-mt-24">
 
         <!-- Section List Header & Global Billing Controls -->
         <div class="studio-card rounded-2xl p-3.5 space-y-2.5">
@@ -1933,19 +1944,29 @@ window.addEventListener('mouseup', (e) => {
   mouseDown = false;
 });
 
-// Mobile / Touchpad Touch: Dedicated 1-finger smooth orbit + 2-finger pinch zoom!
-let touchMode = null; // 'orbit' | 'pinch'
+// Mobile Touch: Smart Direction-Locked Scroll & Orbit!
+// Default (freeOrbit=false): vertical swipe scrolls the page natively, horizontal swipe rotates 3D!
+let freeOrbit = false;
+let touchMode = null; // 'pending' | 'scroll' | 'orbit-x' | 'orbit-free' | 'pinch'
+let touchStart = { x: 0, y: 0 };
 let lastTouch = { x: 0, y: 0 };
 let touchMoved = 0;
 let lastPinchDist = 0;
 
 canvas.addEventListener('touchstart', (e) => {
-  e.preventDefault();
   if (e.touches.length === 1) {
-    touchMode = 'orbit';
+    touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    lastTouch = { ...touchStart };
     touchMoved = 0;
-    lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    if (freeOrbit) {
+      e.preventDefault();
+      touchMode = 'orbit-free';
+    } else {
+      // Do NOT preventDefault on touchstart so native vertical page scroll works immediately!
+      touchMode = 'pending';
+    }
   } else if (e.touches.length >= 2) {
+    e.preventDefault();
     touchMode = 'pinch';
     lastPinchDist = Math.hypot(
       e.touches[0].clientX - e.touches[1].clientX,
@@ -1959,15 +1980,40 @@ canvas.addEventListener('touchstart', (e) => {
 }, { passive: false });
 
 canvas.addEventListener('touchmove', (e) => {
-  e.preventDefault();
-  if (e.touches.length === 1 && touchMode === 'orbit') {
+  if (e.touches.length === 1) {
     const tx = e.touches[0].clientX, ty = e.touches[0].clientY;
     const dx = tx - lastTouch.x, dy = ty - lastTouch.y;
     touchMoved += Math.hypot(dx, dy);
-    cam.tYaw -= dx * 0.013;
-    cam.tPitch = Math.max(0.24, Math.min(1.52, cam.tPitch + dy * 0.011));
-    lastTouch = { x: tx, y: ty };
+
+    if (touchMode === 'pending') {
+      const adx = Math.abs(tx - touchStart.x);
+      const ady = Math.abs(ty - touchStart.y);
+      if (Math.max(adx, ady) > 7) {
+        if (ady >= adx * 0.85) {
+          touchMode = 'scroll'; // Let browser natively scroll vertically!
+          return;
+        } else {
+          touchMode = 'orbit-x'; // Lock to horizontal 3D spin!
+        }
+      } else {
+        return;
+      }
+    }
+
+    if (touchMode === 'scroll') return;
+
+    if (touchMode === 'orbit-x') {
+      if (e.cancelable) e.preventDefault();
+      cam.tYaw -= dx * 0.013;
+      lastTouch = { x: tx, y: ty };
+    } else if (touchMode === 'orbit-free') {
+      if (e.cancelable) e.preventDefault();
+      cam.tYaw -= dx * 0.013;
+      cam.tPitch = Math.max(0.24, Math.min(1.52, cam.tPitch + dy * 0.011));
+      lastTouch = { x: tx, y: ty };
+    }
   } else if (e.touches.length >= 2) {
+    if (e.cancelable) e.preventDefault();
     touchMode = 'pinch';
     const d = Math.hypot(
       e.touches[0].clientX - e.touches[1].clientX,
@@ -1987,19 +2033,38 @@ canvas.addEventListener('touchmove', (e) => {
 }, { passive: false });
 
 canvas.addEventListener('touchend', (e) => {
-  if (touchMode === 'orbit' && touchMoved < 8 && e.changedTouches.length === 1) {
+  if ((touchMode === 'pending' || touchMode === 'orbit-free') && touchMoved < 8 && e.changedTouches.length === 1) {
     handleRoomTap(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
   }
-  if (e.touches.length === 1) {
-    touchMode = 'orbit';
-    lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    touchMoved = 99;
-  } else if (e.touches.length === 0) {
+  if (e.touches.length === 0) {
     touchMode = null;
   }
 });
 
-// Wheel zoom (also handles trackpad pinch nicely)
+// Mobile Free-Orbit Toggle & Quick Scroll-to-Options Button
+const btnFreeOrbit = document.getElementById('btnFreeOrbit');
+if (btnFreeOrbit) {
+  btnFreeOrbit.addEventListener('click', () => {
+    freeOrbit = !freeOrbit;
+    canvas.classList.toggle('free-orbit', freeOrbit);
+    if (freeOrbit) {
+      btnFreeOrbit.textContent = '3D 자유회전 ON';
+      btnFreeOrbit.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+    } else {
+      btnFreeOrbit.textContent = '좌우회전 · 스크롤';
+      btnFreeOrbit.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+    }
+  });
+}
+const btnJumpOptions = document.getElementById('btnJumpOptions');
+if (btnJumpOptions) {
+  btnJumpOptions.addEventListener('click', () => {
+    const sec = document.getElementById('optionsSection');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+// Wheel zoom (desktop)
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
   cam.tDist = Math.max(7.5, Math.min(26, cam.tDist + e.deltaY * 0.012));
