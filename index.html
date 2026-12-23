@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261222-0926';
+      var APP_VERSION = '20261223-0104';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -361,6 +361,9 @@
         </button>
         <button data-preset="threads27" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
           🧵 스레드 27종 (우리집 적용)
+        </button>
+        <button data-preset="rocket" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+          🚀 로켓 견적
         </button>
         <button data-preset="budget" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
           가성비 최소수리
@@ -835,6 +838,7 @@ const CATEGORIES = [
         items: [
           { id: 'keep', label: '타일·방수 안 함 (아래 부분 옵션만 선택)', short: '', sub: '휴젠뜨·수전·파티션 등 부분 교체만 할 때 선택', price: 0, weeks: 0.0, tag: '부분교체', style: 'old_2003' },
           { id: 'overlay_300', label: '덧방 시공 + 300×600 타일', short: '덧방 300×600', sub: '도기·수전·거울장 교체 + 실속 타일 덧방', price: 240, weeks: 0.35, tag: '실속', style: 'std' },
+          { id: 'overlay_600', label: '덧방 시공 + 600×600각 포세린', short: '덧방 600각', sub: '기존 타일 위 600각 포세린 덧방 + 도기·수전·천장 교체 (방수비 절감)', price: 300, weeks: 0.4, tag: '덧방 고급', style: 'porcelain' },
           { id: 'full_300', label: '방수 + 300×600 세라믹 타일 (올철거 후)', short: '방수 300×600', sub: '방수층 재시공 + 300×600 타일 마감', price: 295, weeks: 0.45, tag: '방수 가성비', style: 'std' },
           { id: 'full_300_porc', label: '방수 + 300×600 무광 포세린 (아덱스 톤온톤 줄눈)', short: '방수 300×600 포세린', sub: '가로시공 + 아덱스 아이보리 메지 · 600각 감성 가성비 대안', price: 320, weeks: 0.45, tag: '가성비 1위', style: 'porcelain' },
           { id: 'full_600', label: '방수 + 600×600각 포세린 (졸리컷)', short: '방수 600각', sub: '거실 욕실과 통일감 있는 600각 대형 타일', price: 365, weeks: 0.5, tag: '트렌드 1위', style: 'porcelain' }
@@ -1048,6 +1052,30 @@ const PRESETS = {
     },
     clean: true, pipe: false
   },
+  rocket: {
+    label: '🚀 로켓 견적 (마루·600각·필름 기준)',
+    tone: 'oak',
+    enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, balcony: true, furniture: false, aircon: false },
+    choices: {
+      demo: {
+        floor_demo: 'maru_std', bath_main_demo: 'full', bath_master_demo: 'overlay',
+        addons: { door_frame: true, molding_base: true, kitchen_sink: false, kitchen_tile: true, sash_partial: false, sash_full: false, entry_shoe: true, entry_tile: true, balcony_tile: false, light_box: true, old_closet: false, old_artwall: false, waste_truck: true }
+      },
+      sash: { main: 'film', addons: { master_glass: false, silicone: false, weatherstrip: false } },
+      kitchen: { main: 'film', tile: 'tile_600', addons: { sink_bowl: false, faucet: false, hood: false, countertop: false, dishwasher: false, fridge_cab: false } },
+      floor: { living: 'gangmaru_wide', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
+      wall: { living: 'silk_std', rooms: 'silk_std', addons: { prep_board: false } },
+      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
+      bath_main: { main: 'full_600', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
+      bath_master: { main: 'overlay_600', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, shower_glass: false, himpel: false, masonry_concealed: false } },
+      lighting: { main: 'downlight', fan: 'fan_byo', addons: { indirect_bar: true, pendant_byo: false, pendant: false, euro_switch: false, breaker: false } },
+      entry_tile: { door: 'slim_door', shoe: 'shoe_new', addons: { entry_600: true, entry_1200: false } },
+      balcony: { paint: 'keep', tile: 'tile_600', addons: { turning_door: false, storage: false, drain_insul: false, drying_rack: false } },
+      furniture: { addons: { master_wardrobe: false, vanity: false, bed2_wardrobe: false, bed3_wardrobe: false } },
+      aircon: { main: 'ac_4' }
+    },
+    clean: false, pipe: false
+  },
   budget: {
     label: '가성비 최소수리',
     enabled: { demo: true, sash: true, kitchen: true, floor: true, wall: true, wood: true, bath_main: true, bath_master: true, lighting: true, entry_tile: true, balcony: true, furniture: false, aircon: false },
@@ -1198,10 +1226,10 @@ function syncDemoFromPlan() {
   const floorDemo = !hasFloor ? 'none' : (hasVinyl ? 'vinyl_sand' : 'maru_std');
 
   const bmMain = state.enabled.bath_main ? (ch.bath_main?.main || 'keep') : 'keep';
-  const bathMainDemo = bmMain === 'keep' ? 'none' : (bmMain === 'overlay_300' ? 'overlay' : 'full');
+  const bathMainDemo = bmMain === 'keep' ? 'none' : (bmMain.startsWith('overlay_') ? 'overlay' : 'full');
 
   const bmaMain = state.enabled.bath_master ? (ch.bath_master?.main || 'keep') : 'keep';
-  const bathMasterDemo = bmaMain === 'keep' ? 'none' : (bmaMain === 'overlay_300' ? 'overlay' : 'full');
+  const bathMasterDemo = bmaMain === 'keep' ? 'none' : (bmaMain.startsWith('overlay_') ? 'overlay' : 'full');
 
   const doorFrame = !!(state.enabled.wood && (ch.wood?.frame === 'frame_9mm' || ch.wood?.frame === 'frame_zero' || ch.wood?.door === 'door_abs'));
   const moldingBase = !!(state.enabled.wood && ((ch.wood?.molding && ch.wood.molding !== 'molding_none') || ch.wood?.addons?.baseboard));
