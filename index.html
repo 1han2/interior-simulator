@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261223-0104';
+      var APP_VERSION = '20261224-0657';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -783,10 +783,19 @@ const CATEGORIES = [
         ]
       },
       {
+        id: 'ceiling', title: '거실 우물천장 · 천장 작업 (별도 선택)', type: 'radio',
+        items: [
+          { id: 'keep', label: '우물천장 그대로 유지 (작업 안 함)', short: '', sub: '기존 천장 그대로 도배만 진행', price: 0, weeks: 0.0, tag: '유지' },
+          { id: 'well_trim', label: '우물천장 유지 + 안쪽 몰딩 제거·면정리', short: '우물 유지(몰딩제거)', sub: '거실 중앙 +10~15cm 층고·개방감 유지 + 체리 몰딩 제거·석고 각정리 (실링팬 강추)', price: 35, weeks: 0.1, tag: '실링팬 추천' },
+          { id: 'well_indirect', label: '우물천장 유지 + 간접등 날개 리폼', short: '우물 간접등리폼', sub: '안쪽 몰딩 제거 + T5 간접조명 숨김 날개 목공 (T5 조명은 전기 별도)', price: 55, weeks: 0.15, tag: '간접등 추천' },
+          { id: 'flat_fill', label: '우물천장 막고 평천장 평탄화', short: '평천장 평탄화', sub: '우물 구멍을 각재·석고보드로 막아 깔끔한 일자 평천장 마감', price: 75, weeks: 0.15, tag: '미니멀 평천장' },
+          { id: 'full_raise', label: '거실·주방 천장 전체 철거 후 층고 높이기', short: '천장 올재시공', sub: '천장 전체 재시공 + 스프링클러 조정 (배관 높이에 따라 +5~10cm 확보)', price: 350, weeks: 0.4, tag: '층고 +5~10cm' }
+        ]
+      },
+      {
         id: 'addons', title: '걸레받이 · 기타 목공 (복수 선택)', type: 'check',
         items: [
           { id: 'baseboard', label: '슬림 화이트 걸레받이 교체 (4~6cm)', short: '걸레받이', sub: '얇은 슬림 걸레받이 시공 (5T 장판 시공 시 추천)', price: 35, weeks: 0.1 },
-          { id: 'coffered', label: '거실 우물천장 평탄화 / 간접등 박스', short: '우물천장 목공', sub: '천장 평탄화 또는 간접조명용 목공 박스', price: 65, weeks: 0.15 },
           { id: 'curtain_box', label: '커튼박스 간접등 목공', short: '커튼박스 목공', sub: '거실·안방 커튼라인 LED 간접등 자리 제작', price: 35, weeks: 0.1 },
           { id: 'arch_gate', label: '아치 게이트 / 가벽 포인트 목공', short: '아치/가벽', sub: '주방·복도 포인트 아치 또는 냉장고 가벽', price: 65, weeks: 0.15 }
         ]
@@ -1017,7 +1026,7 @@ const PRESETS = {
       kitchen: { main: 'film', tile: 'tile_300', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'vinyl_50', rooms: 'vinyl_22', addons: { leveling: true, door_trim: false } },
       wall: { living: 'diamant', rooms: 'silk_std', addons: { prep_board: false } },
-      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
+      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', ceiling: 'well_trim', addons: { baseboard: true, curtain_box: false, arch_gate: false } },
       bath_main: { main: 'full_300', addons: { byo_faucet_cab: true, nickel_led: false, damper_fan: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'overlay_300', addons: { byo_faucet_cab: true, nickel_led: false, damper_fan: true, shower_glass: false, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', fan: 'fan_byo', addons: { indirect_bar: true, pendant_byo: true, pendant: false, euro_switch: false, breaker: false } },
@@ -1041,7 +1050,7 @@ const PRESETS = {
       kitchen: { main: 'film', tile: 'tile_600', addons: { sink_bowl: true, faucet: true, hood: true, countertop: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'gangmaru_wide', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
       wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: false } },
-      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', addons: { baseboard: true, coffered: true, curtain_box: true, arch_gate: false } },
+      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', ceiling: 'well_indirect', addons: { baseboard: true, curtain_box: true, arch_gate: false } },
       bath_main: { main: 'full_300_porc', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'full_300_porc', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, shower_glass: true, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', fan: 'fan_brand', addons: { indirect_bar: true, pendant_byo: false, pendant: true, euro_switch: false, breaker: true } },
@@ -1065,7 +1074,7 @@ const PRESETS = {
       kitchen: { main: 'film', tile: 'tile_600', addons: { sink_bowl: false, faucet: false, hood: false, countertop: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'gangmaru_wide', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
       wall: { living: 'silk_std', rooms: 'silk_std', addons: { prep_board: false } },
-      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
+      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_flat', ceiling: 'keep', addons: { baseboard: true, curtain_box: false, arch_gate: false } },
       bath_main: { main: 'full_600', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'overlay_600', addons: { byo_faucet_cab: false, nickel_led: true, damper_fan: true, shower_glass: false, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', fan: 'fan_byo', addons: { indirect_bar: true, pendant_byo: false, pendant: false, euro_switch: false, breaker: false } },
@@ -1088,7 +1097,7 @@ const PRESETS = {
       kitchen: { main: 'film', tile: 'keep', addons: { sink_bowl: false, faucet: false, hood: false, countertop: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'vinyl_22', rooms: 'vinyl_22', addons: { leveling: false, door_trim: false } },
       wall: { living: 'silk_std', rooms: 'silk_std', addons: { prep_board: false } },
-      wood: { frame: 'frame_film', door: 'door_film', molding: 'molding_flat', addons: { baseboard: true, coffered: false, curtain_box: false, arch_gate: false } },
+      wood: { frame: 'frame_film', door: 'door_film', molding: 'molding_flat', ceiling: 'keep', addons: { baseboard: true, curtain_box: false, arch_gate: false } },
       bath_main: { main: 'overlay_300', addons: { nickel_led: false, himpel: false, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'overlay_300', addons: { shower_glass: false, nickel_led: false, himpel: false, masonry_concealed: false } },
       lighting: { main: 'basic_led', fan: 'fan_none', addons: { indirect_bar: false, pendant: false, euro_switch: false, breaker: false } },
@@ -1111,7 +1120,7 @@ const PRESETS = {
       kitchen: { main: 'replace_eng', tile: 'tile_600', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, dishwasher: false, fridge_cab: false } },
       floor: { living: 'gangmaru_wide', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
       wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: false } },
-      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', addons: { baseboard: true, coffered: false, curtain_box: true, arch_gate: false } },
+      wood: { frame: 'frame_9mm', door: 'door_abs', molding: 'molding_minus', ceiling: 'well_indirect', addons: { baseboard: true, curtain_box: true, arch_gate: false } },
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: true, glass_part: false, masonry: false, concealed: false } },
       bath_master: { main: 'full_600', addons: { shower_glass: true, nickel_led: true, himpel: false, masonry_concealed: false } },
       lighting: { main: 'downlight', fan: 'fan_none', addons: { indirect_bar: true, pendant: true, euro_switch: false, breaker: true } },
@@ -1134,7 +1143,7 @@ const PRESETS = {
       kitchen: { main: 'replace_ceramic', tile: 'panel', addons: { sink_bowl: true, faucet: true, hood: false, countertop: false, dishwasher: true, fridge_cab: true } },
       floor: { living: 'porcelain', rooms: 'gangmaru_wide', addons: { leveling: false, door_trim: false } },
       wall: { living: 'diamant', rooms: 'diamant', addons: { prep_board: true } },
-      wood: { frame: 'frame_zero', door: 'door_abs', molding: 'molding_zero', addons: { baseboard: true, coffered: true, curtain_box: true, arch_gate: true } },
+      wood: { frame: 'frame_zero', door: 'door_abs', molding: 'molding_zero', ceiling: 'flat_fill', addons: { baseboard: true, curtain_box: true, arch_gate: true } },
       bath_main: { main: 'full_600', addons: { nickel_led: true, himpel: true, glass_part: false, masonry: true, concealed: true } },
       bath_master: { main: 'full_600', addons: { shower_glass: false, nickel_led: true, himpel: true, masonry_concealed: true } },
       lighting: { main: 'downlight', fan: 'fan_brand', addons: { indirect_bar: true, pendant: true, euro_switch: true, breaker: true } },
@@ -1239,7 +1248,7 @@ function syncDemoFromPlan() {
   const sashFull = !!(state.enabled.sash && (ch.sash?.main === 'full_kcc' || ch.sash?.main === 'full_lx'));
   const entryShoe = !!(state.enabled.entry_tile && (ch.entry_tile?.shoe === 'shoe_new' || ch.entry_tile?.shoe === 'shoe_bench'));
   const entryTile = !!(state.enabled.entry_tile && ch.entry_tile?.addons?.entry_600);
-  const lightBox = !!(state.enabled.wood && ch.wood?.addons?.coffered);
+  const lightBox = !!(state.enabled.wood && ch.wood?.ceiling && ch.wood.ceiling !== 'keep');
   const hasAnyDemo = floorDemo !== 'none' || bathMainDemo !== 'none' || bathMasterDemo !== 'none' || doorFrame || moldingBase || kitchenSink || kitchenTile || sashPartial || sashFull || entryShoe || entryTile || lightBox;
 
   state.enabled.demo = hasAnyDemo;
