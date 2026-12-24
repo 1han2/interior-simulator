@@ -13,7 +13,7 @@
   <meta http-equiv="Expires" content="0" />
   <script>
     (function () {
-      var APP_VERSION = '20261224-0657';
+      var APP_VERSION = '20261224-0702';
       function checkUpdate() {
         fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
@@ -38,59 +38,68 @@
   <style>
     
     :root {
-      --background: #f5f4f0;
-      --content: #efede8;
-      --card: #ffffff;
-      --sidebar: #f8f7f4;
-      --border: #e2dfd7;
-      --card-border: #e8e5de;
-      --foreground: #18181b;
-      --muted-foreground: #6b6860;
-      --placeholder: #9c988e;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --secondary: #e7e4dc;
-      --secondary-foreground: #18181b;
-      --accent: #dbeafe;
-      --link: #2563eb;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --chart-1: #3b82f6;
-      --chart-2: #f59e0b;
-      --chart-3: #10b981;
-      --chart-4: #8b5cf6;
-      --chart-5: #ec4899;
-      --chart-6: #06b6d4;
+      --background: #F2F4F6;
+      --content: #F2F4F6;
+      --sub-surface: #F9FAFB;
+      --card: #FFFFFF;
+      --sidebar: #F9FAFB;
+      --border: #E5E8EB;
+      --card-border: #ECEEF0;
+      --foreground: #191F28;
+      --muted-foreground: #6B7684;
+      --placeholder: #8B95A1;
+      --primary: #3182F6;
+      --primary-hover: #1B64DA;
+      --primary-soft: #E8F3FF;
+      --primary-foreground: #FFFFFF;
+      --secondary: #E5E8EB;
+      --secondary-foreground: #333D4B;
+      --accent: #E8F3FF;
+      --link: #3182F6;
+      --success: #03B26C;
+      --warning: #FF922B;
+      --error: #F04452;
+      --chart-1: #3182F6;
+      --chart-2: #FF922B;
+      --chart-3: #03B26C;
+      --chart-4: #7950F2;
+      --chart-5: #F06595;
+      --chart-6: #15AABF;
     }
     html.dark {
-      --background: #0f1116;
-      --content: #161922;
-      --card: #1c202b;
-      --sidebar: #141720;
-      --border: #2c3140;
-      --card-border: #262b38;
-      --foreground: #f4f4f6;
-      --muted-foreground: #9ca3af;
-      --placeholder: #6b7280;
-      --primary: #3b82f6;
-      --primary-foreground: #ffffff;
-      --secondary: #262b38;
-      --secondary-foreground: #f4f4f6;
-      --accent: #1e3a5f;
-      --link: #60a5fa;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --error: #ef4444;
-      --chart-1: #60a5fa;
-      --chart-2: #fbbf24;
-      --chart-3: #34d399;
-      --chart-4: #a78bfa;
-      --chart-5: #f472b6;
-      --chart-6: #22d3ee;
+      --background: #101012;
+      --content: #1B1B1F;
+      --sub-surface: #222227;
+      --card: #1C1C20;
+      --sidebar: #16161A;
+      --border: #2C2C32;
+      --card-border: #28282E;
+      --foreground: #F2F4F6;
+      --muted-foreground: #9EA6B2;
+      --placeholder: #6B7684;
+      --primary: #4593FC;
+      --primary-hover: #3182F6;
+      --primary-soft: rgba(69, 147, 252, 0.16);
+      --primary-foreground: #FFFFFF;
+      --secondary: #2C2C32;
+      --secondary-foreground: #E5E8EB;
+      --accent: rgba(69, 147, 252, 0.16);
+      --link: #64A8FF;
+      --success: #1AD189;
+      --warning: #FFA94D;
+      --error: #FF6B76;
+      --chart-1: #4593FC;
+      --chart-2: #FFA94D;
+      --chart-3: #20C997;
+      --chart-4: #9775FA;
+      --chart-5: #F783AC;
+      --chart-6: #3BC9DB;
     }
     body {
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      letter-spacing: -0.015em;
     }
 
     * { box-sizing: border-box; }
@@ -103,62 +112,65 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Elevated Studio Card Surface */
+    /* Toss-Style Clean Borderless Card */
     .studio-card {
-      background: linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, var(--foreground) 1%) 0%, var(--card) 100%);
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.14);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      background: var(--card);
+      border: 1px solid color-mix(in srgb, var(--card-border) 55%, transparent);
+      box-shadow: 0 2px 14px -4px rgba(25, 31, 40, 0.05);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    html.dark .studio-card {
+      border-color: var(--card-border);
+      box-shadow: 0 4px 18px -6px rgba(0, 0, 0, 0.35);
     }
 
     /* Floating Frosted Glass Header */
     .float-bar {
-      background: color-mix(in srgb, var(--card) 86%, transparent);
-      backdrop-filter: blur(20px) saturate(165%);
-      -webkit-backdrop-filter: blur(20px) saturate(165%);
-      border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-      box-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.16);
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 20px -8px rgba(25, 31, 40, 0.08);
     }
 
-    /* Tactile Jewelry-Grade Switch */
+    /* Toss-Style Tactile Toggle Switch */
     .remodel-switch {
       position: relative;
-      width: 44px;
-      height: 24px;
+      width: 48px;
+      height: 28px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--border) 90%, var(--foreground) 10%);
-      border: 1px solid var(--card-border);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
+      background: #D1D6DB;
+      border: none;
       cursor: pointer;
-      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: background 0.22s ease;
       flex-shrink: 0;
+    }
+    html.dark .remodel-switch {
+      background: #3A3A44;
     }
     .remodel-switch::after {
       content: "";
       position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 18px;
-      height: 18px;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: var(--card);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.30);
-      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      transition: transform 0.24s cubic-bezier(0.34, 1.45, 0.64, 1);
     }
     .remodel-switch[aria-checked="true"] {
       background: var(--primary);
-      border-color: var(--primary);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
     }
     .remodel-switch[aria-checked="true"]::after {
       transform: translateX(20px);
-      background: var(--primary-foreground);
     }
 
     .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
     .thin-scroll::-webkit-scrollbar-track { background: transparent; }
     .thin-scroll::-webkit-scrollbar-thumb {
-      background: color-mix(in srgb, var(--border) 90%, transparent);
+      background: color-mix(in srgb, var(--border) 95%, transparent);
       border-radius: 999px;
     }
 
@@ -173,108 +185,127 @@
     }
     .canvas-grab:active { cursor: grabbing; }
 
-    /* Bespoke Option Card with Radio Dot */
+    /* Toss-Style Option Card (Radio) */
     .opt-card {
-      border: 1px solid var(--card-border);
-      background: color-mix(in srgb, var(--content) 82%, var(--card));
-      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      border: 1.5px solid transparent;
+      background: var(--sub-surface);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
     }
     .opt-card:hover {
-      border-color: color-mix(in srgb, var(--primary) 70%, var(--border));
-      transform: translateY(-0.5px);
-      box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.14);
+      background: color-mix(in srgb, var(--primary) 5%, var(--sub-surface));
+    }
+    .opt-card:active {
+      transform: scale(0.99);
     }
     .opt-card.selected {
       border-color: var(--primary);
-      background: color-mix(in srgb, var(--primary) 9%, var(--card));
-      box-shadow: inset 0 0 0 1px var(--primary), 0 4px 14px -6px color-mix(in srgb, var(--primary) 35%, transparent);
+      background: var(--primary-soft);
     }
     .radio-dot {
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       border-radius: 999px;
-      border: 1.5px solid var(--muted-foreground);
+      border: 2px solid #C6CDD5;
+      background: var(--card);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
+      margin-top: 2px;
       transition: all 0.15s ease;
     }
+    html.dark .radio-dot { border-color: #4E5563; }
     .opt-card.selected .radio-dot {
       border-color: var(--primary);
       background: var(--primary);
-      box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--primary) 20%, transparent);
     }
     .opt-card.selected .radio-dot::after {
       content: "";
-      width: 5px;
-      height: 5px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--primary-foreground);
+      background: #FFFFFF;
     }
 
-    /* Modular Add-on Checkbox Card */
+    /* Toss-Style Add-on Checkbox Card */
     .chk-card {
-      border: 1px solid var(--card-border);
-      background: color-mix(in srgb, var(--content) 82%, var(--card));
-      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      border: 1.5px solid transparent;
+      background: var(--sub-surface);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
     }
     .chk-card:hover {
-      border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
+      background: color-mix(in srgb, var(--primary) 5%, var(--sub-surface));
+    }
+    .chk-card:active {
+      transform: scale(0.99);
     }
     .chk-card.checked {
       border-color: var(--primary);
-      background: color-mix(in srgb, var(--primary) 8%, var(--card));
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 60%, transparent);
+      background: var(--primary-soft);
     }
     .chk-box {
-      width: 16px;
-      height: 16px;
-      border-radius: 5px;
-      border: 1.5px solid var(--muted-foreground);
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #C6CDD5;
+      background: var(--card);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
+      margin-top: 2px;
       transition: all 0.14s ease;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       color: transparent;
     }
+    html.dark .chk-box { border-color: #4E5563; }
     .chk-card.checked .chk-box {
       border-color: var(--primary);
       background: var(--primary);
-      color: var(--primary-foreground);
+      color: #FFFFFF;
     }
 
+    /* Toss-Style Pill Chips */
     .preset-btn {
-      border: 1px solid var(--card-border);
+      border: none;
       background: var(--content);
-      color: var(--foreground);
-      transition: all 0.16s ease;
+      color: var(--secondary-foreground);
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
     .preset-btn:hover {
-      border-color: var(--primary);
-      transform: translateY(-0.5px);
+      background: color-mix(in srgb, var(--primary) 12%, var(--content));
+      color: var(--primary);
     }
+    .preset-btn:active { transform: scale(0.97); }
     .preset-btn.active {
       background: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
+      color: #FFFFFF;
       box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--primary) 55%, transparent);
     }
 
-    .swatch-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      border: 2px solid var(--card-border);
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    .toss-chip {
+      border: none;
+      background: var(--content);
+      color: var(--secondary-foreground);
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
-    .swatch-btn:hover { transform: scale(1.14); }
+    .toss-chip:hover {
+      background: color-mix(in srgb, var(--primary) 12%, var(--content));
+      color: var(--primary);
+    }
+    .toss-chip:active { transform: scale(0.97); }
+
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid var(--card);
+      box-shadow: 0 0 0 1px var(--border);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .swatch-btn:hover { transform: scale(1.12); }
     .swatch-btn.active {
       box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--primary);
     }
@@ -290,14 +321,14 @@
 
     @keyframes costPop {
       0% { transform: scale(1); }
-      40% { transform: scale(1.06); }
+      40% { transform: scale(1.05); }
       100% { transform: scale(1); }
     }
-    .cost-pop { animation: costPop 0.24s ease-out; }
+    .cost-pop { animation: costPop 0.22s ease-out; }
 
     @keyframes pulseHighlight {
-      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent); }
-      70% { box-shadow: 0 0 0 8px transparent; }
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 50%, transparent); }
+      70% { box-shadow: 0 0 0 10px transparent; }
       100% { box-shadow: 0 0 0 0 transparent; }
     }
     .card-flash { animation: pulseHighlight 0.9s ease-out; }
@@ -305,151 +336,151 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
 
-  <!-- 1. COMPACT 3-LINE FLOATING GLASS COST & GRAPH BAR -->
+  <!-- 1. COMPACT 3-LINE TOSS-STYLE FLOATING COST & GRAPH BAR -->
   <header class="sticky top-0 z-50 float-bar">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2 space-y-1.5">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 space-y-2">
       <!-- Line 1: Total Cost + Key Metrics + Copy -->
-      <div class="flex items-center justify-between gap-2 min-w-0">
-        <div class="flex items-baseline gap-1.5 min-w-0 overflow-x-auto whitespace-nowrap thin-scroll">
-          <span class="text-xs font-semibold tracking-tight text-[var(--muted-foreground)] shrink-0">총 비용</span>
-          <span id="totalCostNum" class="inline-block text-lg sm:text-xl font-extrabold font-mono tabular-nums tracking-tight text-[var(--primary)] shrink-0">0</span>
-          <span class="text-xs font-bold text-[var(--foreground)] shrink-0">만원</span>
-          <span id="vatBadge" class="text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] shrink-0">VAT 별도</span>
-          <span id="totalCostRange" class="hidden xl:inline text-xs text-[var(--muted-foreground)] font-mono tabular-nums shrink-0"></span>
-          <span class="hidden sm:inline text-[var(--card-border)]">·</span>
-          <span class="hidden sm:inline text-xs text-[var(--muted-foreground)] shrink-0">평당 <strong id="perPyeongCost" class="font-mono tabular-nums text-[var(--foreground)]">0만</strong></span>
-          <span class="text-[var(--card-border)]">·</span>
-          <span class="text-xs text-[var(--muted-foreground)] shrink-0">철거 <strong id="totalDemoCost" class="font-mono tabular-nums text-[var(--error)]">0만</strong></span>
-          <span class="hidden md:inline text-[var(--card-border)]">·</span>
-          <span class="hidden md:inline text-xs text-[var(--muted-foreground)] shrink-0">공기 <strong id="estWeeks" class="font-mono tabular-nums text-[var(--foreground)]">0주</strong></span>
-          <span class="hidden lg:inline text-[var(--card-border)]">·</span>
-          <span class="hidden lg:inline text-xs text-[var(--muted-foreground)] shrink-0">예비비10% <strong id="withReserveCost" class="font-mono tabular-nums text-[var(--warning)]">0만원</strong></span>
+      <div class="flex items-center justify-between gap-2.5 min-w-0">
+        <div class="flex items-baseline gap-2 min-w-0 overflow-x-auto whitespace-nowrap thin-scroll">
+          <span class="text-[13.5px] sm:text-sm font-semibold text-[var(--muted-foreground)] shrink-0">총 예상 비용</span>
+          <span id="totalCostNum" class="inline-block text-[23px] sm:text-[27px] font-extrabold tabular-nums tracking-[-0.03em] text-[var(--primary)] leading-none shrink-0">0</span>
+          <span class="text-[15px] sm:text-base font-bold text-[var(--foreground)] -ml-1 shrink-0">만원</span>
+          <span id="vatBadge" class="text-[12px] font-semibold px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--muted-foreground)] shrink-0">VAT 별도</span>
+          <span id="totalCostRange" class="hidden xl:inline text-[13px] text-[var(--muted-foreground)] tabular-nums shrink-0"></span>
+          <span class="hidden sm:inline text-[var(--border)]">·</span>
+          <span class="hidden sm:inline text-[13.5px] text-[var(--muted-foreground)] shrink-0">평당 <strong id="perPyeongCost" class="tabular-nums font-bold text-[var(--foreground)]">0만</strong></span>
+          <span class="text-[var(--border)]">·</span>
+          <span class="text-[13.5px] text-[var(--muted-foreground)] shrink-0">철거 <strong id="totalDemoCost" class="tabular-nums font-bold text-[var(--error)]">0만</strong></span>
+          <span class="hidden md:inline text-[var(--border)]">·</span>
+          <span class="hidden md:inline text-[13.5px] text-[var(--muted-foreground)] shrink-0">공기 <strong id="estWeeks" class="tabular-nums font-bold text-[var(--foreground)]">0주</strong></span>
+          <span class="hidden lg:inline text-[var(--border)]">·</span>
+          <span class="hidden lg:inline text-[13.5px] text-[var(--muted-foreground)] shrink-0">예비비10% <strong id="withReserveCost" class="tabular-nums font-bold text-[var(--warning)]">0만원</strong></span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <span id="floatModeLabel" class="hidden xl:inline text-xs font-medium text-[var(--muted-foreground)]">반셀프(0%) · VAT 별도</span>
-          <span id="floatActiveCount" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">0/11</span>
-          <button id="btnTheme" title="라이트/다크 테마 전환" class="text-xs font-medium px-2 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">☀︎</button>
-          <button id="btnCopyQuote" title="견적 내역 클립보드 복사" class="text-xs font-semibold px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer transition">
+          <span id="floatModeLabel" class="hidden xl:inline text-[13px] font-medium text-[var(--muted-foreground)] mr-1">반셀프(0%) · VAT 별도</span>
+          <span id="floatActiveCount" class="text-[13px] font-bold tabular-nums px-2.5 py-1 rounded-full bg-[var(--content)] text-[var(--muted-foreground)]">0/13</span>
+          <button id="btnTheme" title="라이트/다크 테마 전환" class="toss-chip text-[14px] font-semibold px-2.5 py-1.5 rounded-xl cursor-pointer">☀︎</button>
+          <button id="btnCopyQuote" title="견적 내역 클립보드 복사" class="text-[13.5px] font-bold px-3.5 py-1.5 rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white cursor-pointer transition active:scale-[0.97]">
             견적 복사
           </button>
         </div>
       </div>
 
       <!-- Line 2: Segmented Stacked Cost Graph Bar -->
-      <div id="stackedBar" class="w-full h-2 rounded-full overflow-hidden flex gap-[1.5px] bg-[var(--content)] p-[1px] border border-[var(--card-border)]"></div>
+      <div id="stackedBar" class="w-full h-2.5 rounded-full overflow-hidden flex gap-[2px] bg-[var(--content)] p-[1.5px]"></div>
 
       <!-- Line 3: Compact Category Summary Legend -->
-      <div id="barLegend" class="flex items-center gap-x-3 text-xs overflow-x-auto whitespace-nowrap thin-scroll"></div>
+      <div id="barLegend" class="flex items-center gap-x-3.5 text-[13px] overflow-x-auto whitespace-nowrap thin-scroll"></div>
     </div>
   </header>
 
-  <main class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3.5 space-y-3.5">
+  <main class="max-w-[1440px] mx-auto px-3.5 sm:px-6 py-4 sm:py-5 space-y-4">
 
     <!-- Apartment Title & Quick Presets Strip -->
-    <div class="studio-card rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+    <div class="studio-card rounded-[24px] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <h1 class="text-sm font-bold tracking-tight text-[var(--foreground)] truncate">
+        <h1 class="text-[18px] sm:text-[20px] font-extrabold tracking-[-0.025em] text-[var(--foreground)] truncate">
           서울숲 한신더휴 33평형
         </h1>
-        <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] shrink-0">
+        <span class="text-[13px] font-semibold px-2.5 py-1 rounded-lg bg-[var(--content)] text-[var(--muted-foreground)] shrink-0">
           108.56㎡ · 거실 확장
         </span>
       </div>
-      <div class="flex items-center gap-1.5 overflow-x-auto thin-scroll">
-        <button data-preset="expert" class="preset-btn active text-xs font-semibold px-3 py-1 rounded-full shrink-0 cursor-pointer">
+      <div class="flex items-center gap-2 overflow-x-auto thin-scroll pb-0.5">
+        <button data-preset="expert" class="preset-btn active text-[14px] font-bold px-4 py-2 rounded-full shrink-0 cursor-pointer">
           ★ 30년차 전문가 최적화
         </button>
-        <button data-preset="threads27" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+        <button data-preset="threads27" class="preset-btn text-[14px] font-semibold px-4 py-2 rounded-full shrink-0 cursor-pointer">
           🧵 스레드 27종 (우리집 적용)
         </button>
-        <button data-preset="rocket" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+        <button data-preset="rocket" class="preset-btn text-[14px] font-semibold px-4 py-2 rounded-full shrink-0 cursor-pointer">
           🚀 로켓 견적
         </button>
-        <button data-preset="budget" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+        <button data-preset="budget" class="preset-btn text-[14px] font-semibold px-4 py-2 rounded-full shrink-0 cursor-pointer">
           가성비 최소수리
         </button>
-        <button data-preset="trend" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+        <button data-preset="trend" class="preset-btn text-[14px] font-semibold px-4 py-2 rounded-full shrink-0 cursor-pointer">
           요즘 33평 국룰
         </button>
-        <button data-preset="full" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+        <button data-preset="full" class="preset-btn text-[14px] font-semibold px-4 py-2 rounded-full shrink-0 cursor-pointer">
           풀 올수리
         </button>
-        <button data-preset="original" class="preset-btn text-xs font-medium px-3 py-1 rounded-full shrink-0 cursor-pointer">
+        <button data-preset="original" class="preset-btn text-[14px] font-semibold px-4 py-2 rounded-full shrink-0 cursor-pointer">
           20년전 원상
         </button>
       </div>
     </div>
 
     <!-- Main Two-Column Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
       <!-- LEFT COLUMN: Real 108㎡ 3D Interactive Floor Plan -->
-      <section class="lg:col-span-6 xl:col-span-7 space-y-4 lg:sticky lg:top-[92px]">
+      <section class="lg:col-span-6 xl:col-span-7 space-y-4 lg:sticky lg:top-[106px]">
 
         <!-- 3D Viewport Card -->
-        <div class="studio-card rounded-2xl overflow-hidden">
+        <div class="studio-card rounded-[24px] overflow-hidden">
           <!-- Camera & Plan Controls -->
-          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[var(--card-border)] bg-[var(--card)]/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[var(--card-border)]">
             <div class="flex items-center gap-1.5 overflow-x-auto thin-scroll">
-              <button data-cam="iso" class="cam-btn text-xs font-semibold px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0">3D 전체</button>
-              <button data-cam="top" class="cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0">평면도</button>
-              <button data-cam="kitchen" class="cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0">사선주방·거실</button>
-              <button data-cam="bath" class="cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0">욕실·현관</button>
-              <button data-cam="master" class="cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0">안방·유리</button>
+              <button data-cam="iso" class="cam-btn text-[13.5px] font-bold px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-white cursor-pointer shrink-0 transition">3D 전체</button>
+              <button data-cam="top" class="cam-btn text-[13.5px] font-semibold px-3.5 py-1.5 rounded-full bg-[var(--content)] text-[var(--secondary-foreground)] hover:text-[var(--primary)] cursor-pointer shrink-0 transition">평면도</button>
+              <button data-cam="kitchen" class="cam-btn text-[13.5px] font-semibold px-3.5 py-1.5 rounded-full bg-[var(--content)] text-[var(--secondary-foreground)] hover:text-[var(--primary)] cursor-pointer shrink-0 transition">사선주방·거실</button>
+              <button data-cam="bath" class="cam-btn text-[13.5px] font-semibold px-3.5 py-1.5 rounded-full bg-[var(--content)] text-[var(--secondary-foreground)] hover:text-[var(--primary)] cursor-pointer shrink-0 transition">욕실·현관</button>
+              <button data-cam="master" class="cam-btn text-[13.5px] font-semibold px-3.5 py-1.5 rounded-full bg-[var(--content)] text-[var(--secondary-foreground)] hover:text-[var(--primary)] cursor-pointer shrink-0 transition">안방·유리</button>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button id="btnExpand" title="거실만 확장 / 거실+침실2 확장 / 원도면(비확장) 전환" class="text-xs px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--content)] text-[var(--primary)] font-semibold cursor-pointer transition">
+              <button id="btnExpand" title="거실만 확장 / 거실+침실2 확장 / 원도면(비확장) 전환" class="text-[13px] px-3 py-1.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary)] font-bold cursor-pointer transition">
                 거실만 확장
               </button>
-              <button id="btnMirror" title="동·호수별 좌우 대칭 반전" class="text-xs px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+              <button id="btnMirror" title="동·호수별 좌우 대칭 반전" class="toss-chip text-[13px] font-semibold px-3 py-1.5 rounded-full cursor-pointer">
                 좌우반전
               </button>
-              <button id="btnCompare" title="20년전 원상과 즉시 비교" class="text-xs px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+              <button id="btnCompare" title="20년전 원상과 즉시 비교" class="toss-chip text-[13px] font-semibold px-3 py-1.5 rounded-full cursor-pointer">
                 원상 비교
               </button>
             </div>
           </div>
 
           <!-- 3D Canvas -->
-          <div class="relative w-full h-[270px] sm:h-[380px] lg:h-[470px]">
+          <div class="relative w-full h-[280px] sm:h-[390px] lg:h-[480px]">
             <canvas id="sceneCanvas" class="w-full h-full block canvas-grab"></canvas>
 
             <!-- Top-left Status Badge -->
-            <div class="absolute top-3 left-3 pointer-events-none flex flex-col gap-1.5 max-w-[74%]">
-              <div id="viewModeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md bg-[var(--card)]/85 border border-[var(--card-border)] text-[var(--foreground)] shadow-sm w-fit">
-                <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            <div class="absolute top-3.5 left-3.5 pointer-events-none flex flex-col gap-1.5 max-w-[74%]">
+              <div id="viewModeBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[13px] font-bold backdrop-blur-md bg-[var(--card)]/90 border border-[var(--card-border)] text-[var(--foreground)] shadow-sm w-fit">
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span>
                 <span id="viewModeText">리모델링 적용 미리보기</span>
               </div>
-              <div id="hoverRoomBadge" class="hidden px-3 py-1 rounded-full text-xs font-medium backdrop-blur-md bg-[var(--card)]/92 border border-[var(--primary)] text-[var(--foreground)] shadow-sm w-fit"></div>
+              <div id="hoverRoomBadge" class="hidden px-3.5 py-1.5 rounded-full text-[13px] font-semibold backdrop-blur-md bg-[var(--card)]/95 border border-[var(--primary)] text-[var(--foreground)] shadow-sm w-fit"></div>
             </div>
 
             <!-- Top-right Quick Buttons -->
-            <div class="absolute top-3 right-3 flex flex-col gap-1.5">
-              <button id="zoomIn" aria-label="확대" class="w-8 h-8 rounded-xl backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] font-bold text-sm cursor-pointer shadow-sm transition">+</button>
-              <button id="zoomOut" aria-label="축소" class="w-8 h-8 rounded-xl backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)] font-bold text-sm cursor-pointer shadow-sm transition">−</button>
-              <button id="toggleLabels" title="공간 이름 표시" class="w-8 h-8 rounded-xl backdrop-blur-md bg-[var(--card)]/88 border border-[var(--primary)] text-[var(--primary)] font-semibold text-xs cursor-pointer shadow-sm transition">명</button>
-              <button id="toggleWalls" title="벽 높이 전환 (반절개/전체/낮은벽)" class="w-8 h-8 rounded-xl backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] text-[var(--foreground)] font-semibold text-xs cursor-pointer shadow-sm transition">벽</button>
+            <div class="absolute top-3.5 right-3.5 flex flex-col gap-2">
+              <button id="zoomIn" aria-label="확대" class="w-9 h-9 rounded-xl backdrop-blur-md bg-[var(--card)]/92 border border-[var(--card-border)] text-[var(--foreground)] hover:text-[var(--primary)] font-bold text-base cursor-pointer shadow-sm transition">+</button>
+              <button id="zoomOut" aria-label="축소" class="w-9 h-9 rounded-xl backdrop-blur-md bg-[var(--card)]/92 border border-[var(--card-border)] text-[var(--foreground)] hover:text-[var(--primary)] font-bold text-base cursor-pointer shadow-sm transition">−</button>
+              <button id="toggleLabels" title="공간 이름 표시" class="w-9 h-9 rounded-xl backdrop-blur-md bg-[var(--card)]/92 border border-[var(--primary)] text-[var(--primary)] font-bold text-[13px] cursor-pointer shadow-sm transition">명</button>
+              <button id="toggleWalls" title="벽 높이 전환 (반절개/전체/낮은벽)" class="w-9 h-9 rounded-xl backdrop-blur-md bg-[var(--card)]/92 border border-[var(--card-border)] text-[var(--foreground)] font-bold text-[13px] cursor-pointer shadow-sm transition">벽</button>
             </div>
 
             <!-- Bottom Swatches & Mobile-Safe Controls -->
-            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
-              <div class="pointer-events-auto flex items-center gap-2 px-2.5 py-1 rounded-full backdrop-blur-md bg-[var(--card)]/88 border border-[var(--card-border)] shadow-sm">
-                <span class="text-xs text-[var(--muted-foreground)] font-semibold">톤</span>
-                <div class="flex items-center gap-1.5" id="toneSwatches">
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <div class="pointer-events-auto flex items-center gap-2.5 px-3 py-1.5 rounded-full backdrop-blur-md bg-[var(--card)]/92 border border-[var(--card-border)] shadow-sm">
+                <span class="text-[13px] text-[var(--muted-foreground)] font-bold">톤</span>
+                <div class="flex items-center gap-2" id="toneSwatches">
                   <button data-tone="cream" title="웜화이트 · 사하라 크림" class="swatch-btn active" style="background: linear-gradient(135deg, #f5f1e8 50%, #dfd5c5 50%);"></button>
                   <button data-tone="oak" title="화이트 · 내추럴 오크" class="swatch-btn" style="background: linear-gradient(135deg, #f8f7f4 50%, #cfb088 50%);"></button>
                   <button data-tone="greige" title="그레이지 · 모던 스톤" class="swatch-btn" style="background: linear-gradient(135deg, #eceae6 50%, #beb8ae 50%);"></button>
                   <button data-tone="walnut" title="크림 · 미드월넛 포인트" class="swatch-btn" style="background: linear-gradient(135deg, #f2ede4 50%, #967252 50%);"></button>
                 </div>
               </div>
-              <div class="pointer-events-auto flex items-center gap-1.5">
-                <button id="btnFreeOrbit" title="모바일에서 상하 기울기까지 자유롭게 회전" class="lg:hidden px-2.5 py-1 rounded-full backdrop-blur-md bg-[var(--card)]/90 border border-[var(--card-border)] text-xs font-medium text-[var(--foreground)] shadow-sm cursor-pointer transition">
+              <div class="pointer-events-auto flex items-center gap-2">
+                <button id="btnFreeOrbit" title="모바일에서 상하 기울기까지 자유롭게 회전" class="lg:hidden px-3.5 py-1.5 rounded-full backdrop-blur-md bg-[var(--card)]/92 border border-[var(--card-border)] text-[13px] font-semibold text-[var(--foreground)] shadow-sm cursor-pointer transition">
                   좌우회전 · 스크롤
                 </button>
-                <button id="btnJumpOptions" class="lg:hidden px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shadow-sm cursor-pointer">
+                <button id="btnJumpOptions" class="lg:hidden px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-white text-[13px] font-bold shadow-sm cursor-pointer">
                   옵션 보기 ↓
                 </button>
-                <div class="hidden lg:block px-3 py-1 rounded-full backdrop-blur-md bg-[var(--card)]/85 border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+                <div class="hidden lg:block px-3.5 py-1.5 rounded-full backdrop-blur-md bg-[var(--card)]/90 border border-[var(--card-border)] text-[13px] text-[var(--muted-foreground)] font-medium">
                   드래그: 360° 회전 · 휠: 줌 · 공간 클릭: 옵션 열기
                 </div>
               </div>
@@ -457,82 +488,82 @@
           </div>
 
           <!-- Active Material Strip -->
-          <div id="specSummaryBar" class="px-4 py-2.5 border-t border-[var(--card-border)] bg-[var(--content)]/80 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]"></div>
+          <div id="specSummaryBar" class="px-5 py-3 border-t border-[var(--card-border)] bg-[var(--sub-surface)] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] text-[var(--muted-foreground)]"></div>
         </div>
       </section>
 
       <!-- RIGHT COLUMN: BIG SECTION COST LIST (Click any section to expand & pick options!) -->
-      <section id="optionsSection" class="lg:col-span-6 xl:col-span-5 space-y-2.5 scroll-mt-24">
+      <section id="optionsSection" class="lg:col-span-6 xl:col-span-5 space-y-3 scroll-mt-28">
 
         <!-- Section List Header & Global Billing Controls -->
-        <div class="studio-card rounded-2xl p-3.5 space-y-2.5">
+        <div class="studio-card rounded-[24px] p-5 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-bold tracking-tight text-[var(--foreground)]">큰 섹션별 비용</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">스위치로 켜고 끄고, 섹션을 눌러 세부 자재를 고르세요.</p>
+              <h2 class="text-[18px] font-extrabold tracking-[-0.02em] text-[var(--foreground)]">공정별 비용</h2>
+              <p class="text-[14px] text-[var(--muted-foreground)] mt-0.5">스위치로 켜고 끄고, 항목을 눌러 세부 자재를 고르세요.</p>
             </div>
-            <button id="btnToggleAll" class="text-xs font-semibold px-3 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer shrink-0 transition">
+            <button id="btnToggleAll" class="toss-chip text-[13.5px] font-bold px-3.5 py-2 rounded-xl cursor-pointer shrink-0">
               모두 펼치기
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--card-border)]">
-            <div class="inline-flex rounded-full border border-[var(--card-border)] bg-[var(--content)] p-0.5 text-xs">
-              <button id="modeSelf" class="px-3 py-1 rounded-full font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--card-border)]">
+            <div class="inline-flex rounded-2xl bg-[var(--content)] p-1 text-[14px]">
+              <button id="modeSelf" class="px-4 py-1.5 rounded-xl font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer transition">
                 반셀프/직영 (0%)
               </button>
-              <button id="modeTurnkey" class="px-3 py-1 rounded-full font-medium text-[var(--muted-foreground)] cursor-pointer transition">
+              <button id="modeTurnkey" class="px-4 py-1.5 rounded-xl font-semibold text-[var(--muted-foreground)] cursor-pointer transition">
                 턴키 (+10%)
               </button>
             </div>
-            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--foreground)] cursor-pointer select-none">
-              <input id="chkVat" type="checkbox" class="accent-[var(--primary)] w-3.5 h-3.5 cursor-pointer" />
+            <label class="inline-flex items-center gap-2 text-[14px] font-semibold text-[var(--foreground)] cursor-pointer select-none">
+              <input id="chkVat" type="checkbox" class="accent-[var(--primary)] w-4 h-4 cursor-pointer rounded" />
               <span>부가세(10%) 포함</span>
             </label>
           </div>
         </div>
 
         <!-- Collapsible Big Section Cards -->
-        <div id="sectionList" class="space-y-2"></div>
+        <div id="sectionList" class="space-y-3"></div>
 
         <!-- Common & Building Facility Section -->
-        <div class="studio-card rounded-2xl overflow-hidden">
-          <button id="commonHeader" type="button" class="w-full flex items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer hover:bg-[var(--content)]/45 transition">
+        <div class="studio-card rounded-[24px] overflow-hidden">
+          <button id="commonHeader" type="button" class="w-full flex items-center justify-between gap-3 px-5 py-4 text-left cursor-pointer hover:bg-[var(--sub-surface)] transition">
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[var(--muted-foreground)] shrink-0"></span>
-                <span class="text-sm font-bold text-[var(--foreground)]">공통 · 보양 · 입주청소 · 감리비</span>
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--muted-foreground)] shrink-0"></span>
+                <span class="text-[16px] sm:text-[17px] font-bold tracking-[-0.02em] text-[var(--foreground)]">공통 · 보양 · 입주청소 · 감리비</span>
               </div>
-              <div id="commonSummaryLine" class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 pl-4">
+              <div id="commonSummaryLine" class="text-[14px] text-[var(--muted-foreground)] truncate mt-1 pl-5">
                 엘리베이터 보양·입주청소
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span id="commonCostBadge" class="font-mono tabular-nums text-sm font-extrabold text-[var(--foreground)]">0만원</span>
-              <svg id="commonChev" class="chev w-4 h-4 text-[var(--muted-foreground)]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+              <span id="commonCostBadge" class="tabular-nums text-[16px] sm:text-[17px] font-extrabold text-[var(--foreground)]">0만원</span>
+              <svg id="commonChev" class="chev w-5 h-5 text-[var(--muted-foreground)]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
             </div>
           </button>
-          <div id="commonBody" class="hidden drawer-anim px-4 pb-3.5 pt-2.5 border-t border-[var(--card-border)] space-y-2.5 bg-[var(--content)]/30">
-            <div id="commonAutoDesc" class="text-xs text-[var(--muted-foreground)] bg-[var(--card)] rounded-xl p-2.5 border border-[var(--card-border)]"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] cursor-pointer text-xs hover:border-[var(--primary)]/60 transition">
+          <div id="commonBody" class="hidden drawer-anim px-5 pb-5 pt-3 border-t border-[var(--card-border)] space-y-3 bg-[var(--card)]">
+            <div id="commonAutoDesc" class="text-[14px] leading-relaxed text-[var(--muted-foreground)] bg-[var(--sub-surface)] rounded-2xl p-3.5"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-[var(--sub-surface)] cursor-pointer hover:bg-[var(--primary-soft)]/50 transition">
                 <div>
-                  <div class="font-semibold text-[var(--foreground)]">입주청소 (33평)</div>
-                  <div class="text-[var(--muted-foreground)]">공사 완료 후 전문 청소</div>
+                  <div class="text-[15px] font-bold text-[var(--foreground)]">입주청소 (33평)</div>
+                  <div class="text-[13.5px] text-[var(--muted-foreground)] mt-0.5">공사 완료 후 전문 청소</div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="font-mono tabular-nums font-semibold text-[var(--foreground)]">+50만</span>
-                  <input id="chkClean" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4 cursor-pointer" />
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <span class="tabular-nums text-[15px] font-bold text-[var(--foreground)]">+50만</span>
+                  <input id="chkClean" type="checkbox" checked class="accent-[var(--primary)] w-5 h-5 cursor-pointer" />
                 </div>
               </label>
-              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] cursor-pointer text-xs hover:border-[var(--primary)]/60 transition">
+              <label class="flex items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-[var(--sub-surface)] cursor-pointer hover:bg-[var(--primary-soft)]/50 transition">
                 <div>
-                  <div class="font-semibold text-[var(--foreground)]">분배기·배관 점검/교체</div>
-                  <div class="text-[var(--muted-foreground)]">20년차 구축 누수 예방</div>
+                  <div class="text-[15px] font-bold text-[var(--foreground)]">분배기·배관 점검/교체</div>
+                  <div class="text-[13.5px] text-[var(--muted-foreground)] mt-0.5">20년차 구축 누수 예방</div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="font-mono tabular-nums font-semibold text-[var(--foreground)]">+75만</span>
-                  <input id="chkPipe" type="checkbox" class="accent-[var(--primary)] w-4 h-4 cursor-pointer" />
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <span class="tabular-nums text-[15px] font-bold text-[var(--foreground)]">+75만</span>
+                  <input id="chkPipe" type="checkbox" class="accent-[var(--primary)] w-5 h-5 cursor-pointer" />
                 </div>
               </label>
             </div>
@@ -544,7 +575,7 @@
   </main>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-2xl bg-[var(--foreground)] text-[var(--background)] text-[14px] font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50">
     견적 내역이 클립보드에 복사되었습니다.
   </div>
 
@@ -2186,17 +2217,17 @@ function render3D() {
   // 4) Room Labels
   if (state.showLabels) {
     ctx.save();
-    ctx.font = '600 12px -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif';
+    ctx.font = '700 13px "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const r of rooms) {
       if (!r.name) continue;
       const p = project(r.center[0], 0.12, r.center[1], W, H);
       if (!p) continue;
-      const tw = ctx.measureText(r.name).width + 12, th = 20;
-      const rx = p.x - tw / 2, ry = p.y - th / 2, rad = 6;
-      ctx.fillStyle = state.hoveredRoom === r.id ? primCol : (isLight ? 'rgba(255,255,255,0.86)' : 'rgba(15,23,42,0.80)');
-      ctx.strokeStyle = state.hoveredRoom === r.id ? primCol : 'rgba(148,163,184,0.35)';
+      const tw = ctx.measureText(r.name).width + 16, th = 24;
+      const rx = p.x - tw / 2, ry = p.y - th / 2, rad = 8;
+      ctx.fillStyle = state.hoveredRoom === r.id ? primCol : (isLight ? 'rgba(255,255,255,0.92)' : 'rgba(28,28,32,0.88)');
+      ctx.strokeStyle = state.hoveredRoom === r.id ? primCol : 'rgba(139,149,161,0.28)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(rx + rad, ry); ctx.lineTo(rx + tw - rad, ry); ctx.quadraticCurveTo(rx + tw, ry, rx + tw, ry + rad);
@@ -2214,7 +2245,7 @@ function render3D() {
   const frontP = project(mx(12.6), 0, 4.5, W, H);
   if (frontP) {
     ctx.save();
-    ctx.font = '600 12px sans-serif';
+    ctx.font = '700 13px "Pretendard", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = mutedCol;
     ctx.fillText('▶ 전면 채광', frontP.x, frontP.y);
@@ -2235,7 +2266,7 @@ function pointInPoly(px, py, pts) {
 }
 
 // ============================================================================
-// 4. COLLAPSIBLE BIG-SECTION ACCORDION UI
+// 4. COLLAPSIBLE BIG-SECTION ACCORDION UI (TOSS-STYLE HIGH READABILITY)
 // ============================================================================
 function fmt(n) { return n.toLocaleString('ko-KR'); }
 
@@ -2253,16 +2284,16 @@ function renderSections() {
 
     const card = document.createElement('div');
     card.id = `card-${cat.id}`;
-    card.className = `studio-card rounded-2xl overflow-hidden ${
-      isOpen ? 'border-[var(--primary)]/70' : (isOn ? '' : 'opacity-70')
+    card.className = `studio-card rounded-[24px] overflow-hidden ${
+      isOpen ? 'ring-1 ring-[var(--primary)]/35' : (isOn ? '' : 'opacity-65')
     }`;
 
     // Summary Row (Switch + Title + Current Mix Summary + Cost + Expand Chevron)
     const row = document.createElement('div');
-    row.className = 'flex items-center justify-between gap-2.5 px-4 py-3 cursor-pointer select-none hover:bg-[var(--content)]/45 transition';
+    row.className = 'flex items-center justify-between gap-3 px-5 py-4 cursor-pointer select-none hover:bg-[var(--sub-surface)] transition';
 
     const leftPart = document.createElement('div');
-    leftPart.className = 'flex items-center gap-3 min-w-0 flex-1';
+    leftPart.className = 'flex items-center gap-3.5 min-w-0 flex-1';
 
     const sw = document.createElement('button');
     sw.type = 'button';
@@ -2281,10 +2312,10 @@ function renderSections() {
     titleWrap.className = 'min-w-0 flex-1';
     titleWrap.innerHTML = `
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full shrink-0" style="background:var(${cat.colorVar})"></span>
-        <span class="text-sm font-bold tracking-tight text-[var(--foreground)] truncate">${cat.name}</span>
+        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:var(${cat.colorVar})"></span>
+        <span class="text-[16px] sm:text-[17px] font-bold tracking-[-0.02em] text-[var(--foreground)] truncate">${cat.name}</span>
       </div>
-      <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 pl-4">
+      <div class="text-[13.5px] sm:text-[14px] text-[var(--muted-foreground)] truncate mt-1 pl-[18px]">
         ${isOn ? costInfo.summary : '미시공 (기존 유지)'}
       </div>
     `;
@@ -2297,11 +2328,11 @@ function renderSections() {
     rightPart.className = 'flex items-center gap-2 shrink-0';
     rightPart.innerHTML = `
       <div class="text-right">
-        <div class="font-mono tabular-nums text-sm font-extrabold ${priceColor}">
+        <div class="tabular-nums text-[16px] sm:text-[17px] font-extrabold tracking-[-0.02em] ${priceColor}">
           ${isOn ? `${fmt(costInfo.total)}만원` : '0원'}
         </div>
       </div>
-      <svg class="chev ${isOpen ? 'open' : ''} w-4 h-4 text-[var(--muted-foreground)]" viewBox="0 0 20 20" fill="currentColor">
+      <svg class="chev ${isOpen ? 'open' : ''} w-5 h-5 text-[var(--muted-foreground)]" viewBox="0 0 20 20" fill="currentColor">
         <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
       </svg>
     `;
@@ -2318,26 +2349,26 @@ function renderSections() {
     // Expandable Modular Mix-and-Match Drawer
     if (isOpen) {
       const body = document.createElement('div');
-      body.className = 'drawer-anim px-4 pb-4 pt-2.5 border-t border-[var(--card-border)] space-y-3 bg-[var(--content)]/30';
+      body.className = 'drawer-anim px-5 pb-5 pt-3 border-t border-[var(--card-border)] space-y-4 bg-[var(--card)]';
 
       if (!isOn) {
         const offBanner = document.createElement('div');
-        offBanner.className = 'text-xs px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]';
+        offBanner.className = 'text-[14px] font-medium px-4 py-3 rounded-2xl bg-[var(--sub-surface)] text-[var(--muted-foreground)]';
         offBanner.textContent = '현재 미시공 상태입니다. 아래 옵션을 누르면 자동으로 켜집니다.';
         body.appendChild(offBanner);
       }
 
       const hintRow = document.createElement('div');
-      hintRow.className = 'flex flex-wrap items-center justify-between gap-2';
+      hintRow.className = 'flex flex-wrap items-center justify-between gap-2.5';
       const hint = document.createElement('p');
-      hint.className = 'text-xs text-[var(--muted-foreground)] leading-relaxed flex-1 min-w-[200px]';
+      hint.className = 'text-[13.5px] sm:text-[14px] text-[var(--muted-foreground)] leading-relaxed flex-1 min-w-[200px]';
       hint.textContent = cat.hint;
       hintRow.appendChild(hint);
 
       if (cat.hasAutoSyncDemo) {
         const syncBtn = document.createElement('button');
         syncBtn.type = 'button';
-        syncBtn.className = 'text-xs font-semibold px-2.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--primary)]/60 text-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] cursor-pointer transition shrink-0';
+        syncBtn.className = 'text-[13.5px] font-bold px-3.5 py-2 rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] hover:bg-[var(--primary)] hover:text-white cursor-pointer transition shrink-0 active:scale-[0.97]';
         syncBtn.textContent = '선택 공정에 맞춰 자동 체크';
         syncBtn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -2349,11 +2380,11 @@ function renderSections() {
 
       for (const grp of cat.groups) {
         const grpWrap = document.createElement('div');
-        grpWrap.className = 'space-y-1.5';
+        grpWrap.className = 'space-y-2';
 
         const grpTitle = document.createElement('div');
-        grpTitle.className = 'text-[11px] font-bold tracking-wide text-[var(--muted-foreground)] flex items-center justify-between px-0.5';
-        grpTitle.innerHTML = `<span>${grp.title}</span><span class="opacity-75 font-medium">${grp.type === 'radio' ? '택 1' : '복수 선택'}</span>`;
+        grpTitle.className = 'text-[13.5px] font-bold text-[var(--muted-foreground)] flex items-center justify-between px-1';
+        grpTitle.innerHTML = `<span>${grp.title}</span><span class="text-[12.5px] font-semibold px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--muted-foreground)]">${grp.type === 'radio' ? '택 1' : '복수 선택'}</span>`;
         grpWrap.appendChild(grpTitle);
 
         if (grp.type === 'radio') {
@@ -2362,19 +2393,19 @@ function renderSections() {
             const isSel = isOn && curSel === item.id;
             const optEl = document.createElement('button');
             optEl.type = 'button';
-            optEl.className = `opt-card w-full text-left rounded-xl px-3 py-2.5 flex items-start justify-between gap-2.5 cursor-pointer ${isSel ? 'selected' : ''}`;
+            optEl.className = `opt-card w-full text-left rounded-[16px] px-4 py-3.5 flex items-start justify-between gap-3 cursor-pointer ${isSel ? 'selected' : ''}`;
             optEl.innerHTML = `
-              <div class="flex items-start gap-2.5 min-w-0">
+              <div class="flex items-start gap-3 min-w-0">
                 <span class="radio-dot"></span>
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="text-xs font-bold text-[var(--foreground)]">${item.label}</span>
-                    ${item.tag ? `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${item.tag}</span>` : ''}
+                    <span class="text-[15px] font-bold leading-snug text-[var(--foreground)]">${item.label}</span>
+                    ${item.tag ? `<span class="text-[12px] font-bold px-2 py-0.5 rounded-md ${isSel ? 'bg-[var(--card)] text-[var(--primary)]' : 'bg-[var(--card)] text-[var(--muted-foreground)]'}">${item.tag}</span>` : ''}
                   </div>
-                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">${item.sub}</div>
+                  <div class="text-[13.5px] text-[var(--muted-foreground)] mt-1 leading-relaxed">${item.sub}</div>
                 </div>
               </div>
-              <div class="font-mono tabular-nums text-xs font-bold ${isSel ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'} shrink-0 pt-0.5">
+              <div class="tabular-nums text-[15px] font-extrabold ${isSel ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'} shrink-0 pt-0.5">
                 ${item.price === 0 ? '0원' : `${fmt(item.price)}만원`}
               </div>
             `;
@@ -2395,19 +2426,19 @@ function renderSections() {
             const chkEl = document.createElement('button');
             chkEl.type = 'button';
             chkEl.disabled = includedInFullSash;
-            chkEl.className = `chk-card w-full text-left rounded-xl px-3 py-2.5 flex items-start justify-between gap-2.5 ${includedInFullSash ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'} ${isChecked ? 'checked' : ''}`;
+            chkEl.className = `chk-card w-full text-left rounded-[16px] px-4 py-3.5 flex items-start justify-between gap-3 ${includedInFullSash ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'} ${isChecked ? 'checked' : ''}`;
             chkEl.innerHTML = `
-              <div class="flex items-start gap-2.5 min-w-0">
+              <div class="flex items-start gap-3 min-w-0">
                 <span class="chk-box">${isChecked || includedInFullSash ? '✓' : ''}</span>
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="text-xs font-bold text-[var(--foreground)]">${item.label}</span>
-                    ${includedInFullSash ? `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">전체 교체에 포함됨</span>` : ''}
+                    <span class="text-[15px] font-bold leading-snug text-[var(--foreground)]">${item.label}</span>
+                    ${includedInFullSash ? `<span class="text-[12px] font-semibold px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--muted-foreground)]">전체 교체에 포함됨</span>` : ''}
                   </div>
-                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug">${item.sub}</div>
+                  <div class="text-[13.5px] text-[var(--muted-foreground)] mt-1 leading-relaxed">${item.sub}</div>
                 </div>
               </div>
-              <div class="font-mono tabular-nums text-xs font-bold ${isChecked ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'} shrink-0 pt-0.5">
+              <div class="tabular-nums text-[15px] font-extrabold ${isChecked ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'} shrink-0 pt-0.5">
                 ${includedInFullSash ? '포함' : `+${fmt(item.price)}만`}
               </div>
             `;
@@ -2486,10 +2517,10 @@ function renderSummaryAndCharts() {
     return cat ? getCategoryCost(cat).summary : fb;
   };
   document.getElementById('specSummaryBar').innerHTML = [
-    `<span><strong class="text-[var(--foreground)]">철거:</strong> ${state.enabled.demo ? `${fmt(est.demoTotal)}만` : '없음'}</span>`,
-    `<span><strong class="text-[var(--foreground)]">바닥:</strong> ${getShort('floor', '기존 원목마루')}</span>`,
-    `<span><strong class="text-[var(--foreground)]">도어·몰딩:</strong> ${getShort('wood', '기존 유지')}</span>`,
-    `<span><strong class="text-[var(--foreground)]">샷시:</strong> ${getShort('sash', '기존 유지')}</span>`
+    `<span><strong class="text-[var(--foreground)] font-bold">철거:</strong> ${state.enabled.demo ? `${fmt(est.demoTotal)}만` : '없음'}</span>`,
+    `<span><strong class="text-[var(--foreground)] font-bold">바닥:</strong> ${getShort('floor', '기존 원목마루')}</span>`,
+    `<span><strong class="text-[var(--foreground)] font-bold">도어·몰딩:</strong> ${getShort('wood', '기존 유지')}</span>`,
+    `<span><strong class="text-[var(--foreground)] font-bold">샷시:</strong> ${getShort('sash', '기존 유지')}</span>`
   ].join('<span class="opacity-30">|</span>');
 
   // Segmented Stacked Cost Bar
@@ -2506,7 +2537,7 @@ function renderSummaryAndCharts() {
   const preVatTotal = est.directSum + est.mgmtFee;
 
   if (preVatTotal === 0) {
-    legend.innerHTML = '<span class="text-[var(--muted-foreground)]">오른쪽 스위치를 켜면 섹션별 비용 비중이 표시됩니다.</span>';
+    legend.innerHTML = '<span class="text-[var(--muted-foreground)]">오른쪽 스위치를 켜면 공정별 비용 비중이 표시됩니다.</span>';
   } else {
     for (const [grp, val] of Object.entries(est.groupTotals)) {
       if (val <= 0) continue;
@@ -2521,9 +2552,9 @@ function renderSummaryAndCharts() {
       const leg = document.createElement('div');
       leg.className = 'inline-flex items-center gap-1.5 shrink-0';
       leg.innerHTML = `
-        <span class="w-2 h-2 rounded-full shrink-0" style="background:${groupColors[grp]}"></span>
-        <span class="text-[var(--muted-foreground)]">${grp}</span>
-        <span class="font-mono tabular-nums font-semibold text-[var(--foreground)]">${fmt(val)}만</span>
+        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${groupColors[grp]}"></span>
+        <span class="text-[var(--muted-foreground)] font-medium">${grp}</span>
+        <span class="tabular-nums font-bold text-[var(--foreground)]">${fmt(val)}만</span>
         <span class="text-[var(--muted-foreground)] opacity-75">(${pct.toFixed(0)}%)</span>
       `;
       legend.appendChild(leg);
@@ -2539,11 +2570,11 @@ function updateAll() {
   const btnT = document.getElementById('modeTurnkey');
   const btnS = document.getElementById('modeSelf');
   if (state.contractMode === 'turnkey') {
-    btnT.className = 'px-3 py-1 rounded-full font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition';
-    btnS.className = 'px-3 py-1 rounded-full font-medium text-[var(--muted-foreground)] cursor-pointer transition';
+    btnT.className = 'px-4 py-1.5 rounded-xl font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer transition';
+    btnS.className = 'px-4 py-1.5 rounded-xl font-semibold text-[var(--muted-foreground)] cursor-pointer transition';
   } else {
-    btnS.className = 'px-3 py-1 rounded-full font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition';
-    btnT.className = 'px-3 py-1 rounded-full font-medium text-[var(--muted-foreground)] cursor-pointer transition';
+    btnS.className = 'px-4 py-1.5 rounded-xl font-bold bg-[var(--card)] text-[var(--foreground)] shadow-sm cursor-pointer transition';
+    btnT.className = 'px-4 py-1.5 rounded-xl font-semibold text-[var(--muted-foreground)] cursor-pointer transition';
   }
   document.getElementById('chkClean').checked = state.clean;
   document.getElementById('chkPipe').checked = state.pipe;
@@ -2779,8 +2810,8 @@ document.querySelectorAll('.cam-btn').forEach(btn => {
     cam.tTargetZ = p.tz;
     document.querySelectorAll('.cam-btn').forEach(b => {
       b.className = (b === btn)
-        ? 'cam-btn text-xs font-semibold px-2.5 py-1 rounded-full border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0 transition'
-        : 'cam-btn text-xs font-medium px-2.5 py-1 rounded-full border border-[var(--card-border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer shrink-0 transition';
+        ? 'cam-btn text-[13.5px] font-bold px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-white cursor-pointer shrink-0 transition'
+        : 'cam-btn text-[13.5px] font-semibold px-3.5 py-1.5 rounded-full bg-[var(--content)] text-[var(--secondary-foreground)] hover:text-[var(--primary)] cursor-pointer shrink-0 transition';
     });
   });
 });
@@ -2791,14 +2822,16 @@ document.getElementById('btnExpand').addEventListener('click', (e) => {
   state.expandMode = order[(order.indexOf(state.expandMode) + 1) % order.length];
   e.target.textContent = labels[state.expandMode];
   const isExp = state.expandMode !== 'none';
-  e.target.classList.toggle('border-[var(--primary)]', isExp);
-  e.target.classList.toggle('text-[var(--primary)]', isExp);
+  e.target.className = isExp
+    ? 'text-[13px] px-3 py-1.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary)] font-bold cursor-pointer transition'
+    : 'toss-chip text-[13px] font-semibold px-3 py-1.5 rounded-full cursor-pointer';
 });
 
 document.getElementById('btnMirror').addEventListener('click', (e) => {
   state.mirror = !state.mirror;
-  e.target.classList.toggle('border-[var(--primary)]', state.mirror);
-  e.target.classList.toggle('text-[var(--primary)]', state.mirror);
+  e.target.className = state.mirror
+    ? 'text-[13px] px-3 py-1.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary)] font-bold cursor-pointer transition'
+    : 'toss-chip text-[13px] font-semibold px-3 py-1.5 rounded-full cursor-pointer';
   cam.tTargetX = 11.8 - cam.tTargetX;
 });
 
@@ -2807,11 +2840,11 @@ function updateCompareBtn() {
   const txt = document.getElementById('viewModeText');
   const dot = document.querySelector('#viewModeBadge span:first-child');
   if (state.compareBefore) {
-    btn.classList.add('bg-[var(--warning)]', 'text-[var(--background)]', 'border-[var(--warning)]');
+    btn.className = 'text-[13px] font-bold px-3 py-1.5 rounded-full bg-[var(--warning)] text-white cursor-pointer transition';
     txt.textContent = '20년전 원상 (체리목·원목마루·무늬유리) 비교 중';
     dot.style.background = 'var(--warning)';
   } else {
-    btn.classList.remove('bg-[var(--warning)]', 'text-[var(--background)]', 'border-[var(--warning)]');
+    btn.className = 'toss-chip text-[13px] font-semibold px-3 py-1.5 rounded-full cursor-pointer';
     txt.textContent = `리모델링 미리보기 · ${TONES[state.tone].name}`;
     dot.style.background = 'var(--success)';
   }
